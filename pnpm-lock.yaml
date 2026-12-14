@@ -248,35 +248,35 @@ importers:
   .:
     dependencies:
       '@aiao/rxdb':
-        specifier: 0.0.28
-        version: 0.0.28(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(vitest@4.1.11)
       '@aiao/rxdb-adapter-pglite':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
       '@aiao/rxdb-adapter-sqlite-core':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/rxdb-adapter-wa-sqlite':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/rxdb-angular':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb-plugin-graph@0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.28(vitest@4.1.11))(@aiao/utils@0.0.28)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(ngxtension@7.3.1(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb-plugin-graph@0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.29(vitest@4.1.11))(@aiao/utils@0.0.29)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(ngxtension@7.3.1(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)
       '@aiao/rxdb-devtools':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/rxdb-plugin-history':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
       '@aiao/rxdb-plugin-storage':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb-adapter-sqlite-core@0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb-devtools@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb-adapter-sqlite-core@0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb-devtools@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/rxdb-plugin-working-tree':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/utils':
-        specifier: 0.0.28
-        version: 0.0.28
+        specifier: 0.0.29
+        version: 0.0.29
       '@angular/common':
         specifier: 22.3.3
         version: 22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -349,19 +349,25 @@ importers:
         version: link:packages/rxdb-plugin-bom
       '@analogjs/vite-plugin-angular':
         specifier: ^3.1.0
-        version: 3.1.0(@angular/build@22.3.1(da954455fd63a1a4c6a5587ef3e12e1f))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
+        version: 3.1.0(@angular/build@22.3.1(0c7d8ae64b5916ed62fbf630f7584965))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
       '@analogjs/vitest-angular':
         specifier: ^3.1.0
-        version: 3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(da954455fd63a1a4c6a5587ef3e12e1f))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)))(@angular-devkit/architect@0.2203.1(chokidar@6.0.0))(@angular-devkit/schematics@22.3.1(chokidar@6.0.0))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vitest@4.1.11)
+        version: 3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(0c7d8ae64b5916ed62fbf630f7584965))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)))(@angular-devkit/architect@0.2203.1(chokidar@6.0.0))(@angular-devkit/schematics@22.3.1(chokidar@6.0.0))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vitest@4.1.11)
       '@angular/build':
         specifier: 22.3.1
-        version: 22.3.1(da954455fd63a1a4c6a5587ef3e12e1f)
+        version: 22.3.1(0c7d8ae64b5916ed62fbf630f7584965)
+      '@angular/compiler-cli':
+        specifier: 22.3.3
+        version: 22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.66.0)
+      '@eslint/js':
+        specifier: ^10.0.1
+        version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       '@nx/angular':
         specifier: 24.1.1
-        version: 24.1.1(196ece8a05edfbd55912636a93825a2b)
+        version: 24.1.1(ac6f3de21ca61fc74585885772f6946e)
       '@nx/devkit':
         specifier: 24.1.1
         version: 24.1.1(nx@24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
@@ -370,7 +376,7 @@ importers:
         version: 24.1.1(@babel/traverse@7.29.18(supports-color@10.2.2))(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(nx@24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(supports-color@10.2.2)
       '@nx/eslint-plugin':
         specifier: 24.1.1
-        version: 24.1.1(aa1c80003ec47ee73d3d68509348fe1b)
+        version: 24.1.1(d1ca4bc4b9daa05940a3c22065945fb6)
       '@nx/js':
         specifier: 24.1.1
         version: 24.1.1(@babel/traverse@7.29.18(supports-color@10.2.2))(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(nx@24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
@@ -403,7 +409,19 @@ importers:
         version: 0.5.24
       '@testing-library/react':
         specifier: 16.3.3
-        version: 16.3.3(@testing-library/dom@10.4.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      '@types/pg':
+        specifier: ^8.23.1
+        version: 8.23.1
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       '@typescript-eslint/parser':
         specifier: ^8.75.0
         version: 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
@@ -431,6 +449,9 @@ importers:
       '@vue/test-utils':
         specifier: ^2.6.0
         version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
+      angular-eslint:
+        specifier: 22.8.0
+        version: 22.8.0(chokidar@6.0.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-eslint@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
@@ -445,7 +466,7 @@ importers:
         version: 3.3.2
       ng-packagr:
         specifier: 22.3.0
-        version: 22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+        version: 22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
       nx:
         specifier: 24.1.1
         version: 24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
@@ -460,13 +481,13 @@ importers:
         version: 1.0.0(prettier@3.10.2)
       prettier-plugin-organize-imports:
         specifier: ^4.3.0
-        version: 4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+        version: 4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
       prettier-plugin-sort-json:
         specifier: ^4.3.0
         version: 4.3.0(prettier@3.10.2)
       prettier-plugin-tailwindcss:
         specifier: ^0.8.1
-        version: 0.8.1(prettier-plugin-organize-attributes@1.0.0(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(prettier@3.10.2)
+        version: 0.8.1(prettier-plugin-organize-attributes@1.0.0(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))))(prettier@3.10.2)
       sass:
         specifier: ^1.109.0
         version: 1.109.0
@@ -484,10 +505,13 @@ importers:
         version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)
       vite-plugin-dts:
         specifier: ~5.1.2
-        version: 5.1.2(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
+        version: 5.1.2(@vue/language-core@3.3.14)(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
       vitest:
         specifier: 4.1.11
         version: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
+      vue-tsc:
+        specifier: ~3.3.14
+        version: 3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
       wrangler:
         specifier: 4.173.1
         version: 4.173.1(@types/node@26.6.12)(vitest@4.1.11)
@@ -495,20 +519,20 @@ importers:
   apps/aiao-bom:
     dependencies:
       '@aiao/rxdb':
-        specifier: 0.0.28
-        version: 0.0.28(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(vitest@4.1.11)
       '@aiao/rxdb-adapter-wa-sqlite':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../../packages/rxdb-plugin-bom
       '@aiao/rxdb-plugin-history':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
       '@aiao/rxdb-plugin-working-tree':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@visactor/vtable':
         specifier: 1.26.9
         version: 1.26.9
@@ -534,24 +558,24 @@ importers:
   packages/rxdb-plugin-bom:
     dependencies:
       '@aiao/rxdb':
-        specifier: ^0.0.28
-        version: 0.0.28(vitest@4.1.11)
+        specifier: ^0.0.29
+        version: 0.0.29(vitest@4.1.11)
       '@aiao/utils':
-        specifier: 0.0.28
-        version: 0.0.28
+        specifier: ^0.0.29
+        version: 0.0.29
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
     devDependencies:
       '@aiao/rxdb-adapter-pglite':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
       '@aiao/rxdb-adapter-wa-sqlite':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/rxdb-plugin-history':
-        specifier: 0.0.28
-        version: 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
       pg:
         specifier: 8.23.1
         version: 8.23.1
@@ -566,8 +590,8 @@ importers:
         version: 7.8.2
     devDependencies:
       '@aiao/rxdb':
-        specifier: 0.0.28
-        version: 0.0.28(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(vitest@4.1.11)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../rxdb-plugin-bom
@@ -594,8 +618,8 @@ importers:
         version: 7.8.2
     devDependencies:
       '@aiao/rxdb':
-        specifier: 0.0.28
-        version: 0.0.28(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(vitest@4.1.11)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../rxdb-plugin-bom
@@ -610,8 +634,8 @@ importers:
         version: 7.8.2
     devDependencies:
       '@aiao/rxdb':
-        specifier: 0.0.28
-        version: 0.0.28(vitest@4.1.11)
+        specifier: 0.0.29
+        version: 0.0.29(vitest@4.1.11)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../rxdb-plugin-bom
@@ -655,28 +679,28 @@ packages:
     resolution: {integrity: sha512-NtOF+ZFG6L1LIADoPAWy3yKMJgUOMlnB26eF/Qo9G5rMT6QkorqjJ03jX+i0t0Qm8fpC6ZkL7cInn92r6cmngA==}
     engines: {node: '>=22'}
 
-  '@aiao/rxdb-adapter-encrypted@0.0.28':
-    resolution: {integrity: sha512-GIdE/NoxlKtOsAvHXWOajY5ZbM13jNdZT91xim+2HClkqOt/eQhAhnWkSbwD+h5Icn6Tt+B2ZQwSUulSH1uJOQ==}
+  '@aiao/rxdb-adapter-encrypted@0.0.29':
+    resolution: {integrity: sha512-c22uvJAnPHujZG1Uu/BKXxeoHKhgEiwGyiClqUZMICtjdzqcTx0U0NNBShQ4pCKO8JbtnGQvA2V4HBATwbc3wQ==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
       rxjs: ^7.8.0
 
-  '@aiao/rxdb-adapter-pglite@0.0.28':
-    resolution: {integrity: sha512-N3FQGK5eOmt/fDy5hhreod1bi9/BhnexGeKdE5WXspa/AYtB7N5krPORXOKu9UdbXg8LOXcjjsebDV9WBZ0eFg==}
+  '@aiao/rxdb-adapter-pglite@0.0.29':
+    resolution: {integrity: sha512-JD6yscuZJcuTAbaMzD8T5hggNnrz6jlXf1oLXWeILGq9s4H3Zb0CHUwDMtziOp9jvN0QTb2Mmo3tiecIxrFpHw==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
-      '@aiao/rxdb-plugin-tree': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
+      '@aiao/rxdb-plugin-tree': ^0.0.29
     peerDependenciesMeta:
       '@aiao/rxdb-plugin-tree':
         optional: true
 
-  '@aiao/rxdb-adapter-sqlite-core@0.0.28':
-    resolution: {integrity: sha512-+dZ2cU1ivkk8jDq68Ie7w3svjOk7XqG8wi2flYkCpjhlMgg5UNe3LOAdKY+cLTuv+ErCm+k47yhpLfI91Cpz0w==}
+  '@aiao/rxdb-adapter-sqlite-core@0.0.29':
+    resolution: {integrity: sha512-/p7f/NEAwpnqkYFdMAcErbgJ+SSApfc+Qgjt2/FxNuHu429utPgvDcPnxjSG5qGTDTOs7qqzWo2vc6pKuXCbsw==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
-      '@aiao/rxdb-plugin-history': ^0.0.28
-      '@aiao/rxdb-plugin-tree': ^0.0.28
-      '@aiao/rxdb-test': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
+      '@aiao/rxdb-plugin-history': ^0.0.29
+      '@aiao/rxdb-plugin-tree': ^0.0.29
+      '@aiao/rxdb-test': ^0.0.29
       vitest: 4.1.11
     peerDependenciesMeta:
       '@aiao/rxdb-plugin-history':
@@ -688,53 +712,53 @@ packages:
       vitest:
         optional: true
 
-  '@aiao/rxdb-adapter-wa-sqlite@0.0.28':
-    resolution: {integrity: sha512-DC9ysGRWA624cXxL06rPvcASxFI0KVgHVJ5QQF1YI1PNdW6psR7C78ilQEnu9rYIz9bA7Iq+3uyfreeApni1Pw==}
+  '@aiao/rxdb-adapter-wa-sqlite@0.0.29':
+    resolution: {integrity: sha512-syoYdvYtwYmwPc7epV2fTsFG6DgVJDroGhWhXlasdLImc5SGzcpMyP0FlFGTRkVODQwABnsdFFSB3uTCJNdTKg==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
 
-  '@aiao/rxdb-angular@0.0.28':
-    resolution: {integrity: sha512-WJjtKO9ro7RerMz4as5hx/zfeU8oJZzVj4CiDnNcs768/XM9vqoeo9/FuKOQUM4+a655QZKvIxg5uhRNidiEPQ==}
+  '@aiao/rxdb-angular@0.0.29':
+    resolution: {integrity: sha512-VO+2cILnxdMHQ7swTZwJjl4Qt68QyzWisA0lQPWoohcckXS3EssNSUKe+jeLNb6atME8oxr6znQNab2afYqCEA==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
-      '@aiao/rxdb-plugin-graph': ^0.0.28
-      '@aiao/utils': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
+      '@aiao/rxdb-plugin-graph': ^0.0.29
+      '@aiao/utils': ^0.0.29
       '@angular/core': 22.3.3
       '@angular/platform-browser': 22.3.3
       ngxtension: ^7.0.1
       rxjs: ^7.8.2
 
-  '@aiao/rxdb-client-generator@0.0.28':
-    resolution: {integrity: sha512-T6uFb4gMRGCVP2HWxmB9X5fUUa1xfHDo5X2RkqhcXn362x1mddB292zkxOHYAgVuvuroqPQERx2qAt68vZX/7w==}
+  '@aiao/rxdb-client-generator@0.0.29':
+    resolution: {integrity: sha512-EFkSOVbzuDr//WFuizpKSj/iTmqPNPD95C+R8qy41svqW21rrd+HT5826FGz2NeEO3wCAN6OleAeMwVdbjsPgA==}
     hasBin: true
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
 
-  '@aiao/rxdb-devtools@0.0.28':
-    resolution: {integrity: sha512-o+UbXv5054lDC6BOHJTnymSuL57uVQO3KXFrMprGeSyomUwg3LFmo+StDVjZOd1aB7VsPXv1jNUYakeBxbQm7Q==}
+  '@aiao/rxdb-devtools@0.0.29':
+    resolution: {integrity: sha512-d71F4Cj23wVfyECfduHPjVNFS3+J6fYzgY4amaTRMEd61ijr1Fe6ZQHjdzihkBPme2TLDjFx0Sf8UKpQgcAE8Q==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
       vitest: 4.1.11
     peerDependenciesMeta:
       vitest:
         optional: true
 
-  '@aiao/rxdb-plugin-graph@0.0.28':
-    resolution: {integrity: sha512-b+bphCidi+V46U1kw0EJMwIEpX3fQ2PFzGiU6DTY1mIpGi963wuM5B+A8gD+T3OD7/EuEYzhw/u82PLvnS8dDQ==}
+  '@aiao/rxdb-plugin-graph@0.0.29':
+    resolution: {integrity: sha512-GWifSb05grXeBAhAxVhZcyQl547ouxkaIQv8S/W2jEhcINKt/uBuTCXL+aXvOXuivEKqvHARfsGx8kEwJBGacQ==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
 
-  '@aiao/rxdb-plugin-history@0.0.28':
-    resolution: {integrity: sha512-fcWhcTphjhuSiT53bMuimElzSadHm4pE0XhYkeMXmH6b68AcEjDP9u+q9+yKvqsxNbZdobw4L+KHTkzbMxNv6g==}
+  '@aiao/rxdb-plugin-history@0.0.29':
+    resolution: {integrity: sha512-4LaDg/MCQxsc9vyhegTRON8EJ91Ls1qEr36RT1yPQknCQq6ulo8Y/ZqaMIbccy2eXPhBBWhFJ4ARI+ZuL3kFCA==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
 
-  '@aiao/rxdb-plugin-storage@0.0.28':
-    resolution: {integrity: sha512-IHQW9d3NPlbCrL/MKm9nVJVtfN07EjKC/xexDIpXkY8fIK8Mx1bEnP+rS0v/S80JL5yg5TEGJGY0MTOc1aJS4g==}
+  '@aiao/rxdb-plugin-storage@0.0.29':
+    resolution: {integrity: sha512-gnSg6/jpw/wrPcQDulnK2X2he52yrVCYxn6SUJHHI5l2vBT9Do8c0feZ2S8PFaTG1dmMI6hEb5XhudMC51LGqg==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
-      '@aiao/rxdb-adapter-sqlite-core': ^0.0.28
-      '@aiao/rxdb-devtools': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
+      '@aiao/rxdb-adapter-sqlite-core': ^0.0.29
+      '@aiao/rxdb-devtools': ^0.0.29
       vitest: 4.1.11
     peerDependenciesMeta:
       '@aiao/rxdb-adapter-sqlite-core':
@@ -744,25 +768,25 @@ packages:
       vitest:
         optional: true
 
-  '@aiao/rxdb-plugin-working-tree@0.0.28':
-    resolution: {integrity: sha512-XWbd8v+8LLtBEGH918+l6HuICsWJIpUazRxxtUBoD7xYHPxVcopOZeyN7u/ttLK+lnd2TF3zJWVqjgaYHK106A==}
+  '@aiao/rxdb-plugin-working-tree@0.0.29':
+    resolution: {integrity: sha512-niJyzwzsQdje0xvWiJu9hffCxZgU9YuvcO0DW4BEdVm/gMCE2x+kS29Xki5ySSwhQrSFPrQc/IiK0O2174DHiA==}
     peerDependencies:
-      '@aiao/rxdb': ^0.0.28
+      '@aiao/rxdb': ^0.0.29
       vitest: 4.1.11
     peerDependenciesMeta:
       vitest:
         optional: true
 
-  '@aiao/rxdb@0.0.28':
-    resolution: {integrity: sha512-O3wVNHobhQn16xmxotYX4vCQSM8JRnxhgXUJOiudGLXYEjk98BsLSvunSe7ACVEfQSWYv+TCwCNbl/9lwi2tjQ==}
+  '@aiao/rxdb@0.0.29':
+    resolution: {integrity: sha512-7Y5w5A3mETJuGf/w+6QEoaMQ9dJoC/sJKCR6TyEsUMH2eQK8FSrQJet55aTDfkMEd7PESdHL7TLzu3PCUw3/2Q==}
     peerDependencies:
       vitest: 4.1.11
     peerDependenciesMeta:
       vitest:
         optional: true
 
-  '@aiao/utils@0.0.28':
-    resolution: {integrity: sha512-S0khwJD2qF6FhoMmtiHDqs4GWoP4yGnTYf5sNskSkA+R6PiBAJI95gCV2k9KxMWXCv81MZYpD5QUJ0dFqvRZgQ==}
+  '@aiao/utils@0.0.29':
+    resolution: {integrity: sha512-8m5bIKAwHIddBZHMSnCIhkRjW0+9c83C9FwunLvULnNT51onRRBqwZ+UezfuIQRisGT2CcI3sDhxuFfFdAB1kg==}
 
   '@ampproject/remapping@2.3.0':
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
@@ -812,6 +836,47 @@ packages:
   '@angular-devkit/schematics@22.3.1':
     resolution: {integrity: sha512-9v05yHYpYJirxkDi82CLQztRj7OxX6iiUoisAtQaec0ROGlgMJJb6Wr7WcVH87MCAqIGEdDJQyF6DmwAjbgAIw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
+
+  '@angular-eslint/builder@22.8.0':
+    resolution: {integrity: sha512-A6DocmcoqdVwWDeSQ3h/qdj/v2lly2Yu4l0ccC2J46JR93k89bdHaj8DwM1pel7KyGyOYPnNw95iwr7T4GEUSA==}
+    peerDependencies:
+      eslint: ^9.0.0 || ^10.0.0
+      typescript: 6.0.3
+
+  '@angular-eslint/bundled-angular-compiler@22.8.0':
+    resolution: {integrity: sha512-2L6Lw5D8YbgH6wzfnLA+tctPO9vHPBbSaQwIJvIRKZZyECOwZNigY4O852T5OJjzma6YeQemBzyzI8vJuE5DwA==}
+
+  '@angular-eslint/eslint-plugin-template@22.8.0':
+    resolution: {integrity: sha512-1ksCx0c90wFyJF5wizxlZNYIJbDye7B5+3hYBq6HdiLbV7fijlETm9fs8fNX6ZsJ5oBG7JHiUqqSP03t4amhlw==}
+    peerDependencies:
+      '@angular-eslint/template-parser': 22.8.0
+      '@typescript-eslint/types': ^8.0.0
+      '@typescript-eslint/utils': ^8.0.0
+      eslint: ^9.0.0 || ^10.0.0
+      typescript: 6.0.3
+
+  '@angular-eslint/eslint-plugin@22.8.0':
+    resolution: {integrity: sha512-KAyqA0OHfUBnDOUpya1lWmi/35iNG3bn6Of8kQ3Aingy+opRkyTIK8sfXAZg6H0devD4+n/3amtX1z6IrhXBqQ==}
+    peerDependencies:
+      '@typescript-eslint/utils': ^8.0.0
+      eslint: ^9.0.0 || ^10.0.0
+      typescript: 6.0.3
+
+  '@angular-eslint/schematics@22.8.0':
+    resolution: {integrity: sha512-XIP3qgWO7MGGs1sIeLDCALxlmoZCexE8q7nhTsjsiw7Du5jKWf7iCrMi+FEuvaZvfxvw0LzpVIiPY91wh0RZOQ==}
+
+  '@angular-eslint/template-parser@22.8.0':
+    resolution: {integrity: sha512-kiH1eWsrsOybZEPi0Mt9qbu9uZlFDczmdvZLxO3w/e4MUcIA1mYkAWLjd/3cVXkeMG5bjUQx0GIYiboAJ4t9Ng==}
+    peerDependencies:
+      eslint: ^9.0.0 || ^10.0.0
+      typescript: 6.0.3
+
+  '@angular-eslint/utils@22.8.0':
+    resolution: {integrity: sha512-FNpRUt1BhBA+OWtMMiSM+0dspPS5leZpCME7q4+PWdnnttGTp79d3NBvili+NWqqfBIf/+EXvCRmO1gO0GdMDg==}
+    peerDependencies:
+      '@typescript-eslint/utils': ^8.0.0
+      eslint: ^9.0.0 || ^10.0.0
+      typescript: 6.0.3
 
   '@angular/build@22.3.1':
     resolution: {integrity: sha512-RRLnTil++4bPt6NXZhyJAkcaRJbJQ79Rp08jBJkVTQXT3UiG/eGiPAOF04j+hUh2wOsy/Quj9B3DKzFWRCl/yA==}
@@ -1877,6 +1942,15 @@ packages:
   '@eslint/core@1.2.1':
     resolution: {integrity: sha512-MwcE1P+AZ4C6DWlpin/OmOA54mmIZ/+xZuJiQd4SyB29oAJjN30UW9wkKNptW2ctp4cEsvhlLY/CsQ1uoHDloQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@eslint/js@10.0.1':
+    resolution: {integrity: sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+    peerDependencies:
+      eslint: ^10.0.0
+    peerDependenciesMeta:
+      eslint:
+        optional: true
 
   '@eslint/object-schema@3.0.5':
     resolution: {integrity: sha512-vqTaUEgxzm+YDSdElad6PiRoX4t8VGDjCtt05zn4nU810UIx/uNEV7/lZJ6KwFThKZOzOxzXy48da+No7HZaMw==}
@@ -4005,6 +4079,9 @@ packages:
   '@types/esquery@1.5.4':
     resolution: {integrity: sha512-yYO4Q8H+KJHKW1rEeSzHxcZi90durqYgWVfnh5K6ZADVBjBv2e1NEveYX5yT2bffgN7RqzH3k9930m+i2yBoMA==}
 
+  '@types/esrecurse@4.3.1':
+    resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
+
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
@@ -4028,6 +4105,17 @@ packages:
 
   '@types/parse-json@4.0.2':
     resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
+
+  '@types/pg@8.23.1':
+    resolution: {integrity: sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==}
+
+  '@types/react-dom@19.3.0':
+    resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
+    peerDependencies:
+      '@types/react': ^19.3.0
+
+  '@types/react@19.3.3':
+    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
   '@types/stats.js@0.17.4':
     resolution: {integrity: sha512-jIBvWWShCvlBqBNIZt0KAshWpvSjhkwkEu4ZUcASoAvhmrgAUI2t1dXrjSL4xXVLB4FznPrIsX3nKXFl/Dt4vA==}
@@ -4275,8 +4363,19 @@ packages:
   '@vitest/utils@4.1.11':
     resolution: {integrity: sha512-zTCVGpyFsGWBhllOyKlTw/vnr6D9qxsfSDyfbyZmTyjHw5N/VuvzHpHoQjm2ZJzn4RJgx5w4r7V0er69CmLgPQ==}
 
+  '@volar/language-core@2.4.30':
+    resolution: {integrity: sha512-73fjwEV8wat6aOZ6U/y/hqtE30ocrIWECg67b0txGczOMNw+MffLmvJ5fnFfN9drVUEYZzLdaNo6VAy6G6avMw==}
+
   '@volar/language-core@2.4.33':
     resolution: {integrity: sha512-L9ca3VBXO/2kmch+W9DZScEPbtRgHMG1bI+ok9an6bRrV3faaLZMO6pv+H65VHkO2DGWXeRMu+06kl6TYrm7DA==}
+
+  '@volar/language-service@2.4.30':
+    resolution: {integrity: sha512-w/xDsASiqC71ggCOm7sTDXDNk/l72XEptodeRC68tgZ0e5QM4hM3zAqBGC7mBctvhrpYwKfMG+t9xcUo2hEFtA==}
+    peerDependencies:
+      typescript: 6.0.3
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@volar/language-service@2.4.33':
     resolution: {integrity: sha512-efPlcF4VtcrPtj7XhhnNSF0eXfdowo2Kw/vLMD9Hn71dQzaWi/hNsLQ9vChZyMV7dK74jnL2jU9vtD/vkDslBw==}
@@ -4286,8 +4385,19 @@ packages:
       typescript:
         optional: true
 
+  '@volar/source-map@2.4.30':
+    resolution: {integrity: sha512-zym1ob/KwDDyN+0jGVtxwbxJSRRnUvv5HspCtz3yEfVVdCG4/dzxJktMGPAgemqRuVs81O0o/y0q3qOUErR8kg==}
+
   '@volar/source-map@2.4.33':
     resolution: {integrity: sha512-wyixlrG2LrwZ3SdQSMn5MZV4++j5BjD7Q0gxaHW1I3XBjXfMN5Dvs7vQvaJJu5n6+xFi0ruGyZK5sprlcYzCsw==}
+
+  '@volar/typescript@2.4.30':
+    resolution: {integrity: sha512-/DgA5tgYFPfrLFuSjIMXMGHk1LQv2+P8eny6+BhGNzFJELWIW7UZlc56ZLIRFhLsPpMfIFxM8/HvOPBggrjTZg==}
+    peerDependencies:
+      typescript: 6.0.3
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@volar/typescript@2.4.33':
     resolution: {integrity: sha512-SIcmP2yg3JHT5E+D1CfXVbC1yZM0l+Hg+KJKPg11Otlh8rjVwZbB3jqCY38l9hA/HacFkdt/6txLGfnewC+dNw==}
@@ -4314,6 +4424,9 @@ packages:
     peerDependencies:
       eslint: '>= 8.21.0'
       prettier: '>= 3.0.0'
+
+  '@vue/language-core@3.3.14':
+    resolution: {integrity: sha512-kRB+3hHg0c+BdD1XLAvwjVMQd5pC05zijSlPDRI3ERvC/s04JlRs5upy2KjeMg/9m9oD5zuMVh9yVvkKfZqoJg==}
 
   '@vue/reactivity@3.5.47':
     resolution: {integrity: sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==}
@@ -4467,6 +4580,16 @@ packages:
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
 
+  alien-signals@3.2.1:
+    resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
+
+  angular-eslint@22.8.0:
+    resolution: {integrity: sha512-9dgIJ/NZ2zgF+IW1Ux3AFXlk0q2Fib8WbZP3wbIJdnrpqtmgaMR6S4VMu2rAsdyAhawHwv9f6bUnZdVeze9fJA==}
+    peerDependencies:
+      eslint: ^9.0.0 || ^10.0.0
+      typescript: 6.0.3
+      typescript-eslint: ^8.0.0
+
   ansi-escapes@7.3.0:
     resolution: {integrity: sha512-BvU8nYgGQBxcmMuEeUEmNTvrMVjJNSH7RgW24vXexN4Ven6qCvy4TntnvlnwnMLTVlcRQQdbRY8NKnaIoeWDNg==}
     engines: {node: '>=18'}
@@ -4501,6 +4624,10 @@ packages:
   aria-query@5.3.0:
     resolution: {integrity: sha512-b0P0sZPKtyu8HkeRAfCq0IfURZK+SuwMjY1UXGBU27wpAiTwQAIlq56IbIO+ytk/JjS1fMR14ee5WBBfKi5J6A==}
 
+  aria-query@5.3.2:
+    resolution: {integrity: sha512-COROpnaoap1E2F000S62r6A60uHZnmlvomhfyT2DlTcrY1OrBKn2UhH7qn5wTC9zMvD0AY7csdPSNwKP+7WiQw==}
+    engines: {node: '>= 0.4'}
+
   array-source@0.0.4:
     resolution: {integrity: sha512-frNdc+zBn80vipY+GdcJkLEbMWj3xmzArYApmUGxoiV8uAu/ygcs9icPdsGdA26h0MkHUMW6EN2piIvVx+M5Mw==}
 
@@ -4520,6 +4647,10 @@ packages:
   axe-core@4.14.1:
     resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
+
+  axobject-query@4.1.0:
+    resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
+    engines: {node: '>= 0.4'}
 
   babel-plugin-const-enum@1.2.0:
     resolution: {integrity: sha512-o1m/6iyyFnp9MRsK1dHF3bneqyf3AlM2q3A/YbgQr2pCat6B6XJVDv2TXqzfY2RYUi4mak6WAksSBPlyYGx9dg==}
@@ -5042,6 +5173,10 @@ packages:
       '@typescript-eslint/parser':
         optional: true
 
+  eslint-scope@9.1.2:
+    resolution: {integrity: sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
   eslint-scope@9.1.3:
     resolution: {integrity: sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
@@ -5075,6 +5210,10 @@ packages:
   esquery@1.7.0:
     resolution: {integrity: sha512-Ap6G0WQwcU/LHsvLwON1fAQX9Zp0A2Y6Y/cJBl9r/JbW90Zyg4/zbG6zzKa2OTALELarYHmKu0GhpM5EO+7T0g==}
     engines: {node: '>=0.10'}
+
+  esrecurse@4.3.0:
+    resolution: {integrity: sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==}
+    engines: {node: '>=4.0'}
 
   estraverse@5.3.0:
     resolution: {integrity: sha512-MMdARuVEQziNTeJD8DgMqmhwR11BRQ/cBP+pLtYdSTnf3MIO8fFeiINEbX36ZdNlfU/7A9f3gUw49B3oQsvwBA==}
@@ -5376,6 +5515,10 @@ packages:
 
   ignore@7.0.12:
     resolution: {integrity: sha512-/8UvqAPU9DGTI9k4mxtf49U37Isfwr8Uts96+SBHIkFxPJnHS0Ew4f00sM4Scd8V8EjM0jUNtVDdv1kPdt35lg==}
+    engines: {node: '>= 4'}
+
+  ignore@7.0.14:
+    resolution: {integrity: sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==}
     engines: {node: '>= 4'}
 
   ignore@7.0.17:
@@ -5774,6 +5917,9 @@ packages:
 
   msgpackr@1.12.1:
     resolution: {integrity: sha512-4EUH9tQHnMmEgzW/MdAP0KIfa1T9AF+htl0ffe2n5vb2EKn9y2co8ccpgWko6S52Jy1PQZKwRnx5/KkYjtd9MQ==}
+
+  muggle-string@0.4.1:
+    resolution: {integrity: sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==}
 
   mute-stream@3.0.0:
     resolution: {integrity: sha512-dkEJPVvun4FryqBmZ5KhDo0K9iDXAwn08tMLDinNdRBNPcYEDiWYysLcc6k3mjTMlbP9KyylvRpd4wFtwrT9rw==}
@@ -6723,6 +6869,10 @@ packages:
     resolution: {integrity: sha512-vavAMRXOgBVNF6nyEEmL3DBK19iRpDcoIwW+swQ+CbGiu7lju6t+JklA1MHweoWtadgt4ISVUsXLyDq34ddcwA==}
     engines: {node: '>=4'}
 
+  strip-json-comments@3.1.1:
+    resolution: {integrity: sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==}
+    engines: {node: '>=8'}
+
   supports-color@10.2.2:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
     engines: {node: '>=18'}
@@ -7123,6 +7273,12 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
+  vue-tsc@3.3.14:
+    resolution: {integrity: sha512-URAu2H9AuMZMg9GCgnqbaHHHd8pBZRAwNV2e2yYS8VDsoTVXHiOSo663OS6DkEvauQ2yixn5TPFJ9WV9QIspkA==}
+    hasBin: true
+    peerDependencies:
+      typescript: 6.0.3
+
   vue@3.5.47:
     resolution: {integrity: sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==}
     peerDependencies:
@@ -7369,36 +7525,36 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@aiao/rxdb-adapter-encrypted@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(rxjs@7.8.2)':
+  '@aiao/rxdb-adapter-encrypted@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(rxjs@7.8.2)':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
       rxjs: 7.8.2
 
-  '@aiao/rxdb-adapter-pglite@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))':
+  '@aiao/rxdb-adapter-pglite@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/rxdb-adapter-encrypted': 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(rxjs@7.8.2)
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/rxdb-adapter-encrypted': 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(rxjs@7.8.2)
+      '@aiao/utils': 0.0.29
       '@electric-sql/pglite': 0.5.12
       rxjs: 7.8.2
       type-fest: 5.10.0
 
-  '@aiao/rxdb-adapter-sqlite-core@0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)':
+  '@aiao/rxdb-adapter-sqlite-core@0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/rxdb-adapter-encrypted': 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(rxjs@7.8.2)
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/rxdb-adapter-encrypted': 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(rxjs@7.8.2)
+      '@aiao/utils': 0.0.29
       comlink: 4.4.2
       rxjs: 7.8.2
     optionalDependencies:
-      '@aiao/rxdb-plugin-history': 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
+      '@aiao/rxdb-plugin-history': 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
       vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/rxdb-adapter-wa-sqlite@0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)':
+  '@aiao/rxdb-adapter-wa-sqlite@0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/rxdb-adapter-sqlite-core': 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/rxdb-adapter-sqlite-core': 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
+      '@aiao/utils': 0.0.29
       wa-sqlite: https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994
     transitivePeerDependencies:
       - '@aiao/rxdb-plugin-history'
@@ -7406,37 +7562,37 @@ snapshots:
       - '@aiao/rxdb-test'
       - vitest
 
-  '@aiao/rxdb-angular@0.0.28(@aiao/rxdb-plugin-graph@0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.28(vitest@4.1.11))(@aiao/utils@0.0.28)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(ngxtension@7.3.1(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@aiao/rxdb-angular@0.0.29(@aiao/rxdb-plugin-graph@0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.29(vitest@4.1.11))(@aiao/utils@0.0.29)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(ngxtension@7.3.1(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/rxdb-plugin-graph': 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/rxdb-plugin-graph': 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
+      '@aiao/utils': 0.0.29
       '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)
       '@angular/platform-browser': 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
       ngxtension: 7.3.1(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2)
       rxjs: 7.8.2
       tslib: 2.9.1
 
-  '@aiao/rxdb-client-generator@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))':
+  '@aiao/rxdb-client-generator@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/utils': 0.0.29
       glob: 13.0.7
       jiti: 2.7.0
       ts-morph: 28.0.0
 
-  '@aiao/rxdb-devtools@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)':
+  '@aiao/rxdb-devtools@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
     optionalDependencies:
       vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/rxdb-plugin-graph@0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)':
+  '@aiao/rxdb-plugin-graph@0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/rxdb-adapter-sqlite-core': 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
-      '@aiao/rxdb-client-generator': 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/rxdb-adapter-sqlite-core': 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
+      '@aiao/rxdb-client-generator': 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
+      '@aiao/utils': 0.0.29
       rxjs: 7.8.2
     transitivePeerDependencies:
       - '@aiao/rxdb-plugin-history'
@@ -7444,44 +7600,43 @@ snapshots:
       - '@aiao/rxdb-test'
       - vitest
 
-  '@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))':
+  '@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/utils': 0.0.29
       rxjs: 7.8.2
 
-  '@aiao/rxdb-plugin-storage@0.0.28(@aiao/rxdb-adapter-sqlite-core@0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb-devtools@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)':
+  '@aiao/rxdb-plugin-storage@0.0.29(@aiao/rxdb-adapter-sqlite-core@0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb-devtools@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)':
     dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/utils': 0.0.28
-      rxjs: 7.8.2
-    optionalDependencies:
-      '@aiao/rxdb-adapter-sqlite-core': 0.0.28(@aiao/rxdb-plugin-history@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11)))(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
-      '@aiao/rxdb-devtools': 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)
-      vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
-
-  '@aiao/rxdb-plugin-working-tree@0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))(vitest@4.1.11)':
-    dependencies:
-      '@aiao/rxdb': 0.0.28(vitest@4.1.11)
-      '@aiao/rxdb-plugin-history': 0.0.28(@aiao/rxdb@0.0.28(vitest@4.1.11))
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/utils': 0.0.29
       rxjs: 7.8.2
     optionalDependencies:
+      '@aiao/rxdb-adapter-sqlite-core': 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
+      '@aiao/rxdb-devtools': 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/rxdb@0.0.28(vitest@4.1.11)':
+  '@aiao/rxdb-plugin-working-tree@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)':
     dependencies:
-      '@aiao/utils': 0.0.28
+      '@aiao/rxdb': 0.0.29(vitest@4.1.11)
+      '@aiao/rxdb-plugin-history': 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
+      '@aiao/utils': 0.0.29
+      rxjs: 7.8.2
+    optionalDependencies:
+      vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
+
+  '@aiao/rxdb@0.0.29(vitest@4.1.11)':
+    dependencies:
+      '@aiao/utils': 0.0.29
       rxjs: 7.8.2
       type-fest: 5.10.0
       uuid: 14.0.3
     optionalDependencies:
       vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/utils@0.0.28':
+  '@aiao/utils@0.0.29':
     dependencies:
       fastest-levenshtein: 1.0.16
-      ms: 2.1.3
       rxjs: 7.8.2
       ts-xor: 1.3.0
 
@@ -7490,7 +7645,7 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(da954455fd63a1a4c6a5587ef3e12e1f))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))':
+  '@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(0c7d8ae64b5916ed62fbf630f7584965))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))':
     dependencies:
       es-toolkit: 1.54.0
       magic-string: 0.30.21
@@ -7500,15 +7655,15 @@ snapshots:
       rolldown: 1.5.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@angular/build': 22.3.1(da954455fd63a1a4c6a5587ef3e12e1f)
+      '@angular/build': 22.3.1(0c7d8ae64b5916ed62fbf630f7584965)
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  '@analogjs/vitest-angular@3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(da954455fd63a1a4c6a5587ef3e12e1f))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)))(@angular-devkit/architect@0.2203.1(chokidar@6.0.0))(@angular-devkit/schematics@22.3.1(chokidar@6.0.0))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vitest@4.1.11)':
+  '@analogjs/vitest-angular@3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(0c7d8ae64b5916ed62fbf630f7584965))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)))(@angular-devkit/architect@0.2203.1(chokidar@6.0.0))(@angular-devkit/schematics@22.3.1(chokidar@6.0.0))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vitest@4.1.11)':
     dependencies:
-      '@analogjs/vite-plugin-angular': 3.1.0(@angular/build@22.3.1(da954455fd63a1a4c6a5587ef3e12e1f))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
+      '@analogjs/vite-plugin-angular': 3.1.0(@angular/build@22.3.1(0c7d8ae64b5916ed62fbf630f7584965))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
       oxc-transform: 0.124.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
       vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
     optionalDependencies:
@@ -7546,7 +7701,70 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@angular/build@22.3.1(da954455fd63a1a4c6a5587ef3e12e1f)':
+  '@angular-eslint/builder@22.8.0(chokidar@6.0.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@angular-devkit/architect': 0.2203.1(chokidar@6.0.0)
+      '@angular-devkit/core': 22.3.1(chokidar@6.0.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+    transitivePeerDependencies:
+      - chokidar
+
+  '@angular-eslint/bundled-angular-compiler@22.8.0': {}
+
+  '@angular-eslint/eslint-plugin-template@22.8.0(@angular-eslint/template-parser@22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@typescript-eslint/types@8.75.0)(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@angular-eslint/bundled-angular-compiler': 22.8.0
+      '@angular-eslint/template-parser': 22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@angular-eslint/utils': 22.8.0(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      aria-query: 5.3.2
+      axobject-query: 4.1.0
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+
+  '@angular-eslint/eslint-plugin@22.8.0(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@angular-eslint/bundled-angular-compiler': 22.8.0
+      '@angular-eslint/utils': 22.8.0(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      ts-api-utils: 2.5.0(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+
+  '@angular-eslint/schematics@22.8.0(@angular-eslint/template-parser@22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@typescript-eslint/types@8.75.0)(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(chokidar@6.0.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@angular-devkit/core': 22.3.1(chokidar@6.0.0)
+      '@angular-devkit/schematics': 22.3.1(chokidar@6.0.0)
+      '@angular-eslint/eslint-plugin': 22.8.0(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@angular-eslint/eslint-plugin-template': 22.8.0(@angular-eslint/template-parser@22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@typescript-eslint/types@8.75.0)(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      ignore: 7.0.14
+      semver: 7.8.6
+      strip-json-comments: 3.1.1
+    transitivePeerDependencies:
+      - '@angular-eslint/template-parser'
+      - '@typescript-eslint/types'
+      - '@typescript-eslint/utils'
+      - chokidar
+      - eslint
+      - typescript
+
+  '@angular-eslint/template-parser@22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@angular-eslint/bundled-angular-compiler': 22.8.0
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      eslint-scope: 9.1.2
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+
+  '@angular-eslint/utils@22.8.0(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@angular-eslint/bundled-angular-compiler': 22.8.0
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+
+  '@angular/build@22.3.1(0c7d8ae64b5916ed62fbf630f7584965)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.2203.1(chokidar@6.0.0)
@@ -7570,7 +7788,7 @@ snapshots:
       picomatch: 4.0.7
       piscina: 5.3.2
       rolldown: 1.3.1
-      rolldown-plugin-dts: 0.30.1(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(rolldown@1.3.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      rolldown-plugin-dts: 0.30.1(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(rolldown@1.3.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
       sass: 1.108.2
       sass-embedded: 1.104.1
       semver: 7.8.6
@@ -7586,7 +7804,7 @@ snapshots:
       '@oxc-parser/binding-wasm32-wasi': 0.158.0
       less: 4.9.1(supports-color@10.2.2)
       lmdb: 3.5.9
-      ng-packagr: 22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      ng-packagr: 22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
       postcss: 8.5.35
       vitest: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -8760,6 +8978,10 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
 
+  '@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))':
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+
   '@eslint/object-schema@3.0.5': {}
 
   '@eslint/plugin-kit@0.7.3':
@@ -9165,7 +9387,7 @@ snapshots:
       '@node-rs/xxhash-win32-ia32-msvc': 1.7.8
       '@node-rs/xxhash-win32-x64-msvc': 1.7.8
 
-  '@nx/angular@24.1.1(196ece8a05edfbd55912636a93825a2b)':
+  '@nx/angular@24.1.1(ac6f3de21ca61fc74585885772f6946e)':
     dependencies:
       '@angular-devkit/core': 22.3.1(chokidar@6.0.0)
       '@angular-devkit/schematics': 22.3.1(chokidar@6.0.0)
@@ -9183,9 +9405,9 @@ snapshots:
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-      '@angular/build': 22.3.1(da954455fd63a1a4c6a5587ef3e12e1f)
+      '@angular/build': 22.3.1(0c7d8ae64b5916ed62fbf630f7584965)
       '@nx/playwright': 24.1.1(@babel/traverse@7.29.18(supports-color@10.2.2))(@playwright/test@1.66.0)(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(nx@24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
-      ng-packagr: 22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      ng-packagr: 22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@nx/jest'
@@ -9209,7 +9431,7 @@ snapshots:
       tslib: 2.9.1
       yargs-parser: 21.1.1
 
-  '@nx/eslint-plugin@24.1.1(aa1c80003ec47ee73d3d68509348fe1b)':
+  '@nx/eslint-plugin@24.1.1(d1ca4bc4b9daa05940a3c22065945fb6)':
     dependencies:
       '@nx/devkit': 24.1.1(nx@24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
       '@nx/js': 24.1.1(@babel/traverse@7.29.18(supports-color@10.2.2))(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(nx@24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
@@ -9224,6 +9446,7 @@ snapshots:
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
+      '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
       eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
@@ -10258,12 +10481,15 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.19
       '@testing-library/dom': 10.4.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
   '@ts-morph/common@0.29.1':
     dependencies:
@@ -10329,6 +10555,8 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
 
+  '@types/esrecurse@4.3.1': {}
+
   '@types/estree@1.0.11': {}
 
   '@types/gensync@1.0.5': {}
@@ -10339,7 +10567,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 18.19.130
+      '@types/node': 26.6.12
       form-data: 4.0.7
 
   '@types/node@18.19.130':
@@ -10351,6 +10579,20 @@ snapshots:
       undici-types: 8.9.0
 
   '@types/parse-json@4.0.2': {}
+
+  '@types/pg@8.23.1':
+    dependencies:
+      '@types/node': 26.6.12
+      pg-protocol: 1.16.1
+      pg-types: 2.2.0
+
+  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+    dependencies:
+      '@types/react': 19.3.3
+
+  '@types/react@19.3.3':
+    dependencies:
+      csstype: 3.2.4
 
   '@types/stats.js@0.17.4': {}
 
@@ -10723,9 +10965,22 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.1
 
+  '@volar/language-core@2.4.30':
+    dependencies:
+      '@volar/source-map': 2.4.30
+
   '@volar/language-core@2.4.33':
     dependencies:
       '@volar/source-map': 2.4.33
+
+  '@volar/language-service@2.4.30(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@volar/language-core': 2.4.30
+      vscode-languageserver-protocol: 3.18.7
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
 
   '@volar/language-service@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
     dependencies:
@@ -10736,7 +10991,18 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
 
+  '@volar/source-map@2.4.30': {}
+
   '@volar/source-map@2.4.33': {}
+
+  '@volar/typescript@2.4.30(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
+    dependencies:
+      '@volar/language-core': 2.4.30
+      '@volar/language-service': 2.4.30(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      path-browserify: 1.0.1
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
 
   '@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))':
     dependencies:
@@ -10785,6 +11051,16 @@ snapshots:
       prettier: 3.10.2
     transitivePeerDependencies:
       - '@types/eslint'
+
+  '@vue/language-core@3.3.14':
+    dependencies:
+      '@volar/language-core': 2.4.30
+      '@vue/compiler-dom': 3.5.47
+      '@vue/shared': 3.5.47
+      alien-signals: 3.2.1
+      muggle-string: 0.4.1
+      path-browserify: 1.0.1
+      picomatch: 4.0.7
 
   '@vue/reactivity@3.5.47':
     dependencies:
@@ -10912,6 +11188,27 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
+  alien-signals@3.2.1: {}
+
+  angular-eslint@22.8.0(chokidar@6.0.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-eslint@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)):
+    dependencies:
+      '@angular-devkit/core': 22.3.1(chokidar@6.0.0)
+      '@angular-devkit/schematics': 22.3.1(chokidar@6.0.0)
+      '@angular-eslint/builder': 22.8.0(chokidar@6.0.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@angular-eslint/eslint-plugin': 22.8.0(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@angular-eslint/eslint-plugin-template': 22.8.0(@angular-eslint/template-parser@22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@typescript-eslint/types@8.75.0)(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@angular-eslint/schematics': 22.8.0(@angular-eslint/template-parser@22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@typescript-eslint/types@8.75.0)(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(chokidar@6.0.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@angular-eslint/template-parser': 22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+      typescript-eslint: 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - chokidar
+      - supports-color
+
   ansi-escapes@7.3.0:
     dependencies:
       environment: 1.1.0
@@ -10936,6 +11233,8 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
+  aria-query@5.3.2: {}
+
   array-source@0.0.4: {}
 
   assertion-error@2.0.1: {}
@@ -10951,6 +11250,8 @@ snapshots:
   asynckit@0.4.0: {}
 
   axe-core@4.14.1: {}
+
+  axobject-query@4.1.0: {}
 
   babel-plugin-const-enum@1.2.0(@babel/core@7.29.19(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
@@ -11467,6 +11768,13 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
 
+  eslint-scope@9.1.2:
+    dependencies:
+      '@types/esrecurse': 4.3.1
+      '@types/estree': 1.0.11
+      esrecurse: 4.3.0
+      estraverse: 5.3.0
+
   eslint-scope@9.1.3:
     dependencies:
       '@types/estree': 1.0.11
@@ -11526,6 +11834,10 @@ snapshots:
       eslint-visitor-keys: 3.4.3
 
   esquery@1.7.0:
+    dependencies:
+      estraverse: 5.3.0
+
+  esrecurse@4.3.0:
     dependencies:
       estraverse: 5.3.0
 
@@ -11835,6 +12147,8 @@ snapshots:
   ignore@5.3.2: {}
 
   ignore@7.0.12: {}
+
+  ignore@7.0.14: {}
 
   ignore@7.0.17: {}
 
@@ -12205,6 +12519,8 @@ snapshots:
       msgpackr-extract: 3.0.7
     optional: true
 
+  muggle-string@0.4.1: {}
+
   mute-stream@3.0.0: {}
 
   nanoid@3.3.20: {}
@@ -12229,7 +12545,7 @@ snapshots:
       sax: 1.6.1
     optional: true
 
-  ng-packagr@22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)):
+  ng-packagr@22.3.0(@angular/compiler-cli@22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(supports-color@10.2.2)(tslib@2.9.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))):
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular/compiler-cli': 22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
@@ -12245,7 +12561,7 @@ snapshots:
       ora: 10.0.0
       postcss: 8.5.35
       rolldown: 1.5.0
-      rolldown-plugin-dts: 0.30.5(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(rolldown@1.5.0)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      rolldown-plugin-dts: 0.30.5(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(rolldown@1.5.0)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
       rxjs: 7.8.2
       sass: 1.109.0
       sass-embedded: 1.104.1
@@ -12761,21 +13077,23 @@ snapshots:
     dependencies:
       prettier: 3.10.2
 
-  prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)):
+  prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))):
     dependencies:
       prettier: 3.10.2
       typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+    optionalDependencies:
+      vue-tsc: 3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
 
   prettier-plugin-sort-json@4.3.0(prettier@3.10.2):
     dependencies:
       prettier: 3.10.2
 
-  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-organize-attributes@1.0.0(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(prettier@3.10.2):
+  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-organize-attributes@1.0.0(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))))(prettier@3.10.2):
     dependencies:
       prettier: 3.10.2
     optionalDependencies:
       prettier-plugin-organize-attributes: 1.0.0(prettier@3.10.2)
-      prettier-plugin-organize-imports: 4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      prettier-plugin-organize-imports: 4.3.0(prettier@3.10.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))
 
   prettier@3.10.2: {}
 
@@ -12895,7 +13213,7 @@ snapshots:
       onetime: 7.0.0
       signal-exit: 4.1.0
 
-  rolldown-plugin-dts@0.30.1(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(rolldown@1.3.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)):
+  rolldown-plugin-dts@0.30.1(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(rolldown@1.3.1)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))):
     dependencies:
       dts-resolver: 3.0.0(oxc-resolver@11.25.0)
       get-tsconfig: 5.0.0-beta.6
@@ -12904,12 +13222,14 @@ snapshots:
       yuku: 0.27.0
     optionalDependencies:
       '@volar/typescript': 2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@vue/language-core': 3.3.14
       typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+      vue-tsc: 3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
       - oxc-resolver
 
-  rolldown-plugin-dts@0.30.5(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(oxc-resolver@11.25.0)(rolldown@1.5.0)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)):
+  rolldown-plugin-dts@0.30.5(@volar/typescript@2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@vue/language-core@3.3.14)(oxc-resolver@11.25.0)(rolldown@1.5.0)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))):
     dependencies:
       dts-resolver: 3.0.0(oxc-resolver@11.25.0)
       get-tsconfig: 5.0.0-beta.7
@@ -12918,7 +13238,9 @@ snapshots:
       yuku: 0.30.1
     optionalDependencies:
       '@volar/typescript': 2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@vue/language-core': 3.3.14
       typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+      vue-tsc: 3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
       - oxc-resolver
@@ -13321,6 +13643,8 @@ snapshots:
 
   strip-bom@3.0.0: {}
 
+  strip-json-comments@3.1.1: {}
+
   supports-color@10.2.2: {}
 
   supports-color@7.2.0:
@@ -13463,7 +13787,7 @@ snapshots:
 
   universal-user-agent@7.0.3: {}
 
-  unplugin-dts@1.1.2(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)):
+  unplugin-dts@1.1.2(@vue/language-core@3.3.14)(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)):
     dependencies:
       '@rollup/pluginutils': 5.6.1
       '@volar/typescript': 2.4.33(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
@@ -13476,6 +13800,7 @@ snapshots:
       typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
       unplugin: 2.3.11
     optionalDependencies:
+      '@vue/language-core': 3.3.14
       esbuild: 0.28.2
       rolldown: 1.5.0
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)
@@ -13514,9 +13839,9 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite-plugin-dts@5.1.2(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)):
+  vite-plugin-dts@5.1.2(@vue/language-core@3.3.14)(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)):
     dependencies:
-      unplugin-dts: 1.1.2(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
+      unplugin-dts: 1.1.2(@vue/language-core@3.3.14)(esbuild@0.28.2)(rolldown@1.5.0)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
     optionalDependencies:
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -13619,6 +13944,12 @@ snapshots:
       semver: 7.8.6
     transitivePeerDependencies:
       - supports-color
+
+  vue-tsc@3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)):
+    dependencies:
+      '@volar/typescript': 2.4.30(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
+      '@vue/language-core': 3.3.14
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
 
   vue@3.5.47(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)):
     dependencies:

@@ -14,16 +14,16 @@
     "graph": "nx graph"
   },
   "dependencies": {
-    "@aiao/rxdb": "0.0.28",
-    "@aiao/rxdb-adapter-pglite": "0.0.28",
-    "@aiao/rxdb-adapter-sqlite-core": "0.0.28",
-    "@aiao/rxdb-adapter-wa-sqlite": "0.0.28",
-    "@aiao/rxdb-angular": "0.0.28",
-    "@aiao/rxdb-devtools": "0.0.28",
-    "@aiao/rxdb-plugin-history": "0.0.28",
-    "@aiao/rxdb-plugin-storage": "0.0.28",
-    "@aiao/rxdb-plugin-working-tree": "0.0.28",
-    "@aiao/utils": "0.0.28",
+    "@aiao/rxdb": "0.0.29",
+    "@aiao/rxdb-adapter-pglite": "0.0.29",
+    "@aiao/rxdb-adapter-sqlite-core": "0.0.29",
+    "@aiao/rxdb-adapter-wa-sqlite": "0.0.29",
+    "@aiao/rxdb-angular": "0.0.29",
+    "@aiao/rxdb-devtools": "0.0.29",
+    "@aiao/rxdb-plugin-history": "0.0.29",
+    "@aiao/rxdb-plugin-storage": "0.0.29",
+    "@aiao/rxdb-plugin-working-tree": "0.0.29",
+    "@aiao/utils": "0.0.29",
     "@angular/common": "22.3.3",
     "@angular/compiler": "22.3.3",
     "@angular/core": "22.3.3",
@@ -52,7 +52,9 @@
     "@analogjs/vite-plugin-angular": "^3.1.0",
     "@analogjs/vitest-angular": "^3.1.0",
     "@angular/build": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
     "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
     "@nx/angular": "24.1.1",
     "@nx/devkit": "24.1.1",
     "@nx/eslint": "24.1.1",
@@ -68,6 +70,10 @@
     "@swc/core": "1.16.30",
     "@swc/helpers": "0.5.24",
     "@testing-library/react": "16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@visactor/vtable": "1.26.9",
     "@visactor/vtable-editors": "1.26.9",
@@ -77,6 +83,7 @@
     "@vitest/coverage-v8": "4.1.11",
     "@vue/eslint-config-prettier": "10.2.0",
     "@vue/test-utils": "^2.6.0",
+    "angular-eslint": "22.8.0",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "happy-dom": "21.0.4",
@@ -96,6 +103,7 @@
     "vite": "8.4.2",
     "vite-plugin-dts": "~5.1.2",
     "vitest": "4.1.11",
+    "vue-tsc": "~3.3.14",
     "wrangler": "4.173.1"
   },
   "engines": {
@@ -106,5 +114,8 @@
     "packages/*",
     "apps/*"
   ],
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.16.1",
+  "nx": {
+    "includedScripts": []
+  }
 }

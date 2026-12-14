@@ -6,11 +6,11 @@
     "name": "aiao-bom"
   },
   "dependencies": {
-    "@aiao/rxdb": "0.0.28",
-    "@aiao/rxdb-adapter-wa-sqlite": "0.0.28",
+    "@aiao/rxdb": "0.0.29",
+    "@aiao/rxdb-adapter-wa-sqlite": "0.0.29",
     "@aiao/rxdb-plugin-bom": "workspace:*",
-    "@aiao/rxdb-plugin-history": "0.0.28",
-    "@aiao/rxdb-plugin-working-tree": "0.0.28",
+    "@aiao/rxdb-plugin-history": "0.0.29",
+    "@aiao/rxdb-plugin-working-tree": "0.0.29",
     "@visactor/vtable": "1.26.9",
     "@visactor/vtable-editors": "1.26.9",
     "three": "0.187.0"
