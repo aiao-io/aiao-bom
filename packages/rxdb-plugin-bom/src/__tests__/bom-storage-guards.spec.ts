@@ -25,6 +25,7 @@ import {
 } from '../entities.js';
 import { loadHistory } from '../resolve/history-loader.js';
 import { BomPublishValidationError, BomWriteProtocolError } from '../types.js';
+import { nextLineNo } from './line-no.js';
 import { createBomTestAdapter, disposeBomTestAdapter, type BomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -85,7 +86,7 @@ for (const backend of BACKENDS) {
     const addOccurrence = async (header: BomHeader, ecn?: BomEcn): Promise<BomLineOccurrence> => {
       const line = new BomLine();
       line.headerId = header.id;
-      line.lineNo = 10 + Math.floor(Math.random() * 100000);
+      line.lineNo = nextLineNo();
       if (ecn) line.ecnInId = ecn.id;
       await line.save();
       const occurrence = new BomLineOccurrence();

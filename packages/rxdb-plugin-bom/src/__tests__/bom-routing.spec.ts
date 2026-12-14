@@ -28,6 +28,7 @@ import {
   BomWriteProtocolError,
   normalizeBomError
 } from '../types.js';
+import { nextLineNo } from './line-no.js';
 import { createBomTestAdapter, disposeBomTestAdapter, type BomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -107,7 +108,7 @@ const addOccurrence = async (
 ): Promise<BomLineOccurrence> => {
   const line = new BomLine();
   line.headerId = header.id;
-  line.lineNo = 10 + Math.floor(Math.random() * 100000);
+  line.lineNo = nextLineNo();
   await line.save();
   const occurrence = new BomLineOccurrence();
   occurrence.lineId = line.id;
@@ -144,7 +145,7 @@ const addEcnOccurrence = async (
 ): Promise<BomLineOccurrence> => {
   const line = new BomLine();
   line.headerId = header.id;
-  line.lineNo = 10 + Math.floor(Math.random() * 100000);
+  line.lineNo = nextLineNo();
   line.ecnInId = ecn.id;
   await line.save();
   const occurrence = new BomLineOccurrence();

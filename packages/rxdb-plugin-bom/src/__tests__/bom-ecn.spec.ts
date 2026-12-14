@@ -7,17 +7,12 @@
  */
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-/** 单调递增行号（随机行号会与既有 fixture 行相撞，UNIQUE (headerId, lineNo) 偶发拒绝）。 */
-let lineNoCounter = 10_000;
-const nextLineNo = (): number => {
-  lineNoCounter += 1;
-  return lineNoCounter;
-};
 
 import { BomEcn, BomHeader, BomItem, BomLine, BomLineOccurrence } from '../entities.js';
 import { ecnImpact } from '../resolve/ecn.js';
 import { loadHistory } from '../resolve/history-loader.js';
 import { resolveBom } from '../resolve/resolver.js';
+import { nextLineNo } from './line-no.js';
 import { createBomTestAdapter, disposeBomTestAdapter, type BomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -348,7 +343,7 @@ describe('US-515 ECN 变更管理', () => {
           // 第二个成员补足合计 1（发布校验）
           const secondLine = new BomLine();
           secondLine.headerId = draftHeader.id;
-          secondLine.lineNo = 30 + Math.floor(Math.random() * 1000);
+          secondLine.lineNo = nextLineNo();
           await secondLine.save();
           const second = new BomLineOccurrence();
           second.lineId = secondLine.id;

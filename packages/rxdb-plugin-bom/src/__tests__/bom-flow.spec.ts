@@ -7,17 +7,12 @@
  */
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-/** 单调递增行号（随机行号会与既有 fixture 行相撞，UNIQUE (headerId, lineNo) 偶发拒绝）。 */
-let lineNoCounter = 10_000;
-const nextLineNo = (): number => {
-  lineNoCounter += 1;
-  return lineNoCounter;
-};
 
 import { BomHeader, BomItem, BomLine, BomLineOccurrence } from '../entities.js';
 import { explodeBom } from '../quantity/explosion.js';
 import { loadHistory } from '../resolve/history-loader.js';
 import { BomPublishValidationError, BomQuantityError } from '../types.js';
+import { nextLineNo } from './line-no.js';
 import { createBomTestAdapter, disposeBomTestAdapter, type BomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
