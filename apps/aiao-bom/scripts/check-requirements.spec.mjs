@@ -204,6 +204,15 @@ test('rxdb 平台故事镜像索引缺失时明确报错，不当成空集', asy
   );
 });
 
+test('rxdb 平台故事镜像索引不是合法 JSON 时报一条带文件名的错误', async t => {
+  const f = await fixture(t);
+  await f.put('requirements/external/rxdb-platform-stories.json', '[{"id":"US-030",');
+  assert.match(
+    (await checkRequirements(f)).errors.join('\n'),
+    /requirements\/external\/rxdb-platform-stories\.json: 不是合法 JSON/
+  );
+});
+
 test('rxdb 平台故事镜像索引格式错误时阻断', async t => {
   const f = await fixture(t);
   await f.put('requirements/external/rxdb-platform-stories.json', '{"id":"US-030"}');

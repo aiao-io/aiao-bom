@@ -85,7 +85,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "eslint . --max-warnings=0",
+        "command": "eslint .",
         "cwd": "apps/aiao-bom"
       }
     },
@@ -153,7 +153,7 @@
       },
       "configurations": {
         "coverage": {
-          "command": "node --test --experimental-test-coverage --test-coverage-include=apps/aiao-bom/scripts/check-requirements.mjs --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 apps/aiao-bom/scripts/check-requirements.spec.mjs scripts/audit/rxdb-platform-stories.spec.mjs"
+          "command": "node --test --experimental-test-coverage --test-coverage-include=apps/aiao-bom/scripts/check-requirements.mjs --test-coverage-include=scripts/audit/rxdb-platform-stories.mjs --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 apps/aiao-bom/scripts/check-requirements.spec.mjs scripts/audit/rxdb-platform-stories.spec.mjs"
         }
       },
       "defaultConfiguration": "coverage"

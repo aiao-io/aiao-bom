@@ -211,7 +211,13 @@ async function mirroredPlatformIds(workspaceRoot, errors) {
     );
     return [];
   }
-  const index = JSON.parse(text);
+  let index;
+  try {
+    index = JSON.parse(text);
+  } catch (error) {
+    errors.push(`${RXDB_STORY_INDEX}: 不是合法 JSON（${error.message}）`);
+    return [];
+  }
   const valid = Array.isArray(index) && index.every(entry => /^US-\d{3}$/.test(entry?.id));
   if (!valid) {
     errors.push(`${RXDB_STORY_INDEX}: 必须是 [{id: "US-XXX", title, path, url}] 列表`);
