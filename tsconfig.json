@@ -1,0 +1,31 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0"
+  },
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/rxdb-plugin-bom"
+    },
+    {
+      "path": "./packages/rxdb-plugin-bom-angular"
+    },
+    {
+      "path": "./packages/rxdb-plugin-bom-react"
+    },
+    {
+      "path": "./packages/rxdb-plugin-bom-vue"
+    },
+    {
+      "path": "./apps/aiao-bom-e2e"
+    },
+    {
+      "path": "./apps/aiao-bom"
+    },
+    {
+      "path": "./modules/bom-workspace"
+    }
+  ]
+}

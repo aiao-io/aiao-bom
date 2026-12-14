@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "composite": true,
+    "customConditions": ["@aiao/source"],
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "forceConsistentCasingInFileNames": true,
+    "importHelpers": true,
+    "isolatedModules": true,
+    "lib": ["es2025", "dom", "WebWorker"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmitOnError": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "paths": {
+      "@aiao/rxdb-plugin-storage/devtools-desktop": [
+        "./packages/rxdb-plugin-storage/src/devtools-desktop-filesystem.ts"
+      ],
+      "@aiao/rxdb-plugin-storage/devtools-desktop-snapshot": [
+        "./packages/rxdb-plugin-storage/src/devtools-desktop-snapshot.ts"
+      ],
+      "@aiao/rxdb-plugin-working-tree/testing": [
+        "./packages/rxdb-plugin-working-tree/src/working-tree/testing/index.ts"
+      ],
+      "@modules/bom-workspace": ["./modules/bom-workspace/src/index.ts"],
+      "@aiao/rxdb-plugin-bom": ["./packages/rxdb-plugin-bom/src/index.ts"],
+      "@aiao/rxdb-plugin-bom/testing": ["./packages/rxdb-plugin-bom/src/testing/index.ts"],
+      "@aiao/rxdb-plugin-bom-angular": ["./packages/rxdb-plugin-bom-angular/src/index.ts"],
+      "@aiao/rxdb-plugin-bom-react": ["./packages/rxdb-plugin-bom-react/src/index.ts"],
+      "@aiao/rxdb-plugin-bom-vue": ["./packages/rxdb-plugin-bom-vue/src/index.ts"]
+    },
+    "resolveJsonModule": true,
+    "skipDefaultLibCheck": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2025",
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"]
+  }
+}
