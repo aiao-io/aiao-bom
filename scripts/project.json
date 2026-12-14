@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "//": "仓库根 scripts/ 下的工具脚本（e2e 静态服务器、需求一致性、镜像索引生成、发布链接、体积预算），单测用 node:test。",
+  "name": "scripts",
+  "projectType": "library",
+  "sourceRoot": "scripts",
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/**/*"],
+      "options": {
+        "command": "node --test 'scripts/**/*.spec.mjs'"
+      }
+    }
+  }
+}
