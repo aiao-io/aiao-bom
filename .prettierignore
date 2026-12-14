@@ -44,3 +44,6 @@ apps/aiao-bom/public/data/
 apps/aiao-bom/requirements/evidence/
 apps/aiao-bom/requirements/plans/aiao-bom-data-audit-2026-11-13.json
 apps/aiao-bom/public/draco/
+
+# 从 rxdb 迁来的演示存档，原样保存，不参与格式检查（也不在 workspace 与 CI 里）。
+examples/rxdb-dev-demos/
