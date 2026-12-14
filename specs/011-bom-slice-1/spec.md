@@ -3,15 +3,15 @@
 **Feature Branch**: `claude/bom-related-work-77235b`
 **Created**: 2026-10-13
 **Status**: Implemented
-**Input**: owner 解锁 epic-009（2026-10-12），第 0 步样本与决策复核已就位；按 [epic 首轮可开工切片](../../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 1 步。
+**Input**: owner 解锁 epic-009（2026-10-12），第 0 步样本与决策复核已就位；按 [epic 首轮可开工切片](../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 1 步。
 
 权威规格见各故事文件，本 spec 是第 1 步的**实现范围编译**，冲突以故事为准：
 
-- [US-030 实体元数据层的声明式存储约束](../../../requirements/stories/core/US-030-declarative-storage-constraints.md) — 阶段 A / B / C
-- [US-507 BOM 图骨架](../../../requirements/stories/domain/US-507-bom-graph-skeleton.md) — 阶段 A / B
-- [US-511 展开数量正确性](../../../requirements/stories/domain/US-511-bom-quantity-semantics.md) — 十进制值合同的存储/回读与入口规范化段（AC#22 ① 的存储与回读段、②、AC#23）
-- [epic-009 切片表第 1 步](../../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) — 交付清单与「可以验收」子集
-- [roadmap 批次 4](../../../requirements/roadmap.md#批次-4bom-首轮切片epic-009-已解锁) — Tauri 升 rusqlite ≥ 0.33 随第 1 步同 PR
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — 阶段 A / B / C
+- [US-507 BOM 图骨架](../../requirements/stories/domain/US-507-bom-graph-skeleton.md) — 阶段 A / B
+- [US-511 展开数量正确性](../../requirements/stories/domain/US-511-bom-quantity-semantics.md) — 十进制值合同的存储/回读与入口规范化段（AC#22 ① 的存储与回读段、②、AC#23）
+- [epic-009 切片表第 1 步](../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) — 交付清单与「可以验收」子集
+- [roadmap 批次 4](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/roadmap.md#批次-4bom-首轮切片epic-009-已解锁) — Tauri 升 rusqlite ≥ 0.33 随第 1 步同 PR
 
 ## User Scenarios & Testing
 

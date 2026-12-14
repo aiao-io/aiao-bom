@@ -1,6 +1,6 @@
 # Implementation Plan: epic-009 首轮切片第 6 步（US-515 ECN 变更管理 + US-525 阶段 C）
 
-**Branch**: `claude/bom-related-work-77235b` | **Spec**: [spec.md](./spec.md) | **Story**: [US-515](../../../requirements/stories/domain/US-515-bom-change-management.md)
+**Branch**: `claude/bom-related-work-77235b` | **Spec**: [spec.md](./spec.md) | **Story**: [US-515](../../requirements/stories/domain/US-515-bom-change-management.md)
 
 ## 摘要
 

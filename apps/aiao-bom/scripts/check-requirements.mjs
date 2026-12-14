@@ -191,11 +191,37 @@ function checkInheritedAc(file, entry, byId, errors) {
   if (!valid) errors.push(`${file}: inherited_acs 必须指向存在的源 AC，分段标签须人工核对`);
 }
 
+/** 留在 aiao-io/rxdb 的平台故事镜像索引，相对仓库根。 */
+export const RXDB_STORY_INDEX = 'requirements/external/rxdb-platform-stories.json';
+
+/**
+ * 读取 rxdb 平台故事镜像索引里的故事 ID；索引不存在时返回空集。
+ * @param {string} workspaceRoot 仓库根目录。
+ * @param {string[]} errors 错误收集器。
+ */
+async function mirroredPlatformIds(workspaceRoot, errors) {
+  let text;
+  try {
+    text = await readFile(path.join(workspaceRoot, RXDB_STORY_INDEX), 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+  const index = JSON.parse(text);
+  const valid = Array.isArray(index) && index.every(entry => /^US-\d{3}$/.test(entry?.id));
+  if (!valid) {
+    errors.push(`${RXDB_STORY_INDEX}: 必须是 [{id: "US-XXX", title, path, url}] 列表`);
+    return [];
+  }
+  return index.map(entry => entry.id);
+}
+
 async function checkCapabilities(stories, workspaceRoot, errors) {
   const platformFiles = await markdownFiles(path.join(workspaceRoot, 'requirements/stories'));
-  const platformIds = new Set(
-    await Promise.all(platformFiles.map(async file => parseFrontmatter(await readFile(file, 'utf8'))?.id))
-  );
+  const platformIds = new Set([
+    ...(await Promise.all(platformFiles.map(async file => parseFrontmatter(await readFile(file, 'utf8'))?.id))),
+    ...(await mirroredPlatformIds(workspaceRoot, errors))
+  ]);
   for (const { file, fm } of stories) {
     const capabilities = Array.isArray(fm.capabilities) ? fm.capabilities : [];
     const invalid = capabilities.filter(
@@ -241,7 +267,7 @@ function checkView(file, text, stories, counts, errors) {
 }
 
 /**
- * 只读校验应用需求结构、关闭条件、派生视图和本地链接。
+ * 只读校验应用需求结构、关闭条件、派生视图，以及应用与仓库根 `requirements/` 的本地链接。
  * @param {{appRoot?: string, workspaceRoot?: string}} options 应用根目录及平台仓库根目录。
  */
 export async function checkRequirements({
@@ -278,6 +304,8 @@ export async function checkRequirements({
   for (const file of views)
     checkView(file, await readFile(path.join(directory, file), 'utf8'), stories, counts, errors);
   errors.push(...(await checkLinks(appRoot)));
+  // 随迁到仓库根 requirements/ 的 BOM 平台故事（US-507～US-525）同样不得留下悬空链接。
+  errors.push(...(await checkLinks(workspaceRoot)));
   return { errors, counts };
 }
 

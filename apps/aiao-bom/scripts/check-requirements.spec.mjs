@@ -179,6 +179,24 @@ test('capabilities 校验平台命名空间与真实故事', async t => {
   }
 });
 
+test('capabilities 也认 rxdb 平台故事镜像索引里的故事', async t => {
+  const f = await fixture(t);
+  const index = [
+    { id: 'US-030', title: '声明式存储约束', path: 'requirements/stories/core/US-030-x.md', url: 'https://x' }
+  ];
+  await f.put('requirements/external/rxdb-platform-stories.json', JSON.stringify(index));
+  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[rxdb:US-525, rxdb:US-030]'));
+  assert.deepEqual((await checkRequirements(f)).errors, []);
+  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[rxdb:US-031]'));
+  assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: rxdb:US-031/);
+});
+
+test('rxdb 平台故事镜像索引格式错误时阻断', async t => {
+  const f = await fixture(t);
+  await f.put('requirements/external/rxdb-platform-stories.json', '{"id":"US-030"}');
+  assert.match((await checkRequirements(f)).errors.join('\n'), /rxdb-platform-stories\.json/);
+});
+
 test('所属 epic 必须存在，Done epic 不得包含未关闭故事', async t => {
   const f = await fixture(t);
   await f.put(appStory, story('BOM-US-001').replace('BOM-EPIC-001', 'BOM-EPIC-002'));
@@ -208,6 +226,18 @@ test('本地链接和标题锚点必须能解析', async t => {
     await f.put('apps/aiao-bom/requirements/README.md', `# 应用需求\n\n${link}\n`);
     assert.match((await checkRequirements(f)).errors.join('\n'), /链接目标不存在|标题锚点/);
   }
+});
+
+test('仓库根 requirements/ 里随迁的平台故事链接也必须能解析', async t => {
+  const f = await fixture(t);
+  await f.put(
+    'requirements/stories/domain/US-525-x.md',
+    '---\nid: US-525\nstatus: Done\n---\n\n[US-030](../core/US-030-declarative-storage-constraints.md)\n'
+  );
+  assert.match(
+    (await checkRequirements(f)).errors.join('\n'),
+    /requirements\/stories\/domain\/US-525-x\.md: 链接目标不存在 → \.\.\/core\/US-030/
+  );
 });
 
 test('无 frontmatter 的故事辅助材料不进入状态统计，截断 YAML 仍拒绝', async t => {

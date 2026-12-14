@@ -4,14 +4,14 @@
 **Created**: 2026-10-14
 **Status**: Implemented
 
-**Input**: 第 1~4 步已交付（首轮切片闭环，affected 279/279 全绿）；按 [epic 切片表](../../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 5 步——US-525 阶段 B（数量的三个硬用例：替代组 / 多输出 / 工序）的前置故事群。
+**Input**: 第 1~4 步已交付（首轮切片闭环，affected 279/279 全绿）；按 [epic 切片表](../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 5 步——US-525 阶段 B（数量的三个硬用例：替代组 / 多输出 / 工序）的前置故事群。
 
-- [US-513 联产品与副产品](../../../requirements/stories/domain/US-513-bom-coproduct-byproduct.md) — 阶段 A（AC#2/#7 随 US-514）
-- [US-512 替代组与替代策略](../../../requirements/stories/domain/US-512-bom-substitute-group.md) — 非 ECN 场景（AC#1~#5/#7/#8/#10~#13/#15；ECN 场景随 US-515）
-- [US-524 工艺路线本体](../../../requirements/stories/domain/US-524-routing-master-model.md) — 阶段 A / D（存储面）
-- [US-520 工艺路线挂接与工序投料分摊](../../../requirements/stories/domain/US-520-bom-routing-operation.md) — 非 ECN 场景（分摊与挂接）
-- [US-511 展开数量正确性](../../../requirements/stories/domain/US-511-bom-quantity-semantics.md) — 阶段 B2（七步第 5 步工序损耗）
-- [US-525 BOM 端到端 demo](../../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 B（AC#7~#9 + 种子 B 层 + 面板第 5 步）
+- [US-513 联产品与副产品](../../requirements/stories/domain/US-513-bom-coproduct-byproduct.md) — 阶段 A（AC#2/#7 随 US-514）
+- [US-512 替代组与替代策略](../../requirements/stories/domain/US-512-bom-substitute-group.md) — 非 ECN 场景（AC#1~#5/#7/#8/#10~#13/#15；ECN 场景随 US-515）
+- [US-524 工艺路线本体](../../requirements/stories/domain/US-524-routing-master-model.md) — 阶段 A / D（存储面）
+- [US-520 工艺路线挂接与工序投料分摊](../../requirements/stories/domain/US-520-bom-routing-operation.md) — 非 ECN 场景（分摊与挂接）
+- [US-511 展开数量正确性](../../requirements/stories/domain/US-511-bom-quantity-semantics.md) — 阶段 B2（七步第 5 步工序损耗）
+- [US-525 BOM 端到端 demo](../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 B（AC#7~#9 + 种子 B 层 + 面板第 5 步）
 
 ## 用户故事与优先级
 

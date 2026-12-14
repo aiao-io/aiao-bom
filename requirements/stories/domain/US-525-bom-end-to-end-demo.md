@@ -53,7 +53,7 @@ INVEST 检查清单:
 
 阶段 A 当时有独立价值：它是[首轮可开工切片](../../epics/epic-009-bom-domain-model.md#首轮可开工切片)的**验收手段**，
 不依赖 B~F 就能被用来判断那五条故事是否真的交付了。原交付顺序要求后续各阶段各自等对应故事落地，
-**全部阶段关闭后才置 `Done`**（[CONVENTIONS 大故事分阶段](../../CONVENTIONS.md#大故事分阶段不拆子故事文件硬规则)）。
+**全部阶段关闭后才置 `Done`**（[CONVENTIONS 大故事分阶段](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/CONVENTIONS.md#大故事分阶段不拆子故事文件硬规则)）。
 
 ## 范围边界
 
@@ -85,7 +85,7 @@ INVEST 检查清单:
 ### Out of Scope
 
 - **可复用的三框架绑定**（→ [US-522](US-522-bom-tri-framework-ui.md)）：本故事交付的是**一个应用**，
-  不是**一套绑定**。单端即可，先例是 [US-214](../adapter/US-214-http-browser-demo.md)（`status: Done`，
+  不是**一套绑定**。单端即可，先例是 [US-214](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/adapter/US-214-http-browser-demo.md)（`status: Done`，
   只有 Angular 前端）。三端对称是 US-522 的关闭条件，不是本故事的
 - **配置求解器**（[US-517](US-517-configurable-sales-bom.md) 只定模型与求解契约，求解可外挂）与
   **热字段提升的索引加速演示**（US-519 AC#3 / #7）不进演示；规模与索引命中计划由spec023验收。联产品联合成本、显式下游来源与既有主产物兼容纳入联产演示。其余全域能力（含配置选择、序列 / 批次、实例 BOM）在阶段 E / F 内，见对应 AC；
@@ -100,14 +100,14 @@ INVEST 检查清单:
 
 ### 阶段 A：首轮切片闭环
 
-| #   | 前置条件                                                           | 操作                                                                           | 预期结果                                                                                                                                                                                                                                                                                                                                                                                                                                  | 状态 |
-| --- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| 1   | 仓库无 `apps/aiao-bom`                                             | 连续在应用中显式重置并装载样本两遍                                             | 两遍读出的行（各表按主键排序）**逐字节相同**，且与宿主当日无关（经历史装载通道，不撞禁止追溯生效）：种子给出的每个 `id` 由业务键确定性派生、审计时间戳取固定基准、日期取字面值，[US-508](US-508-bom-view-resolution.md) 的 `bom_history_batch` 批次号也不含随机成分（归属见技术笔记「确定性的归属」），**零随机、零 `Date.now()`**；否则 e2e 只能断言「大概有几条」（[US-214](../adapter/US-214-http-browser-demo.md) AC#6 的同一条理由） |      | ✅  |
-| 2   | PCBA 下同一只 10kΩ 电阻分属三条逻辑行（三组位号）、`qty` 各不同    | 展开 PCBA                                                                      | **三行独立可见可编辑**，不按物料合并；三行的 `line_no` 与位号清单各自完整（[US-507](US-507-bom-graph-skeleton.md) AC#1 / #4，需 US-507 阶段 C）                                                                                                                                                                                                                                                                                           |      | ✅  |
-| 3   | `draft` 头下某 `designator_managed` 行 `qty = 100`、位号清单 39 个 | ① 保存草稿 ② 发布头                                                            | ① 允许 ② 拒绝，错误消息**同时给出 39 与 100 两个数**（US-507 AC#5）；页面不自动补位号、也不把 `qty` 改成 39                                                                                                                                                                                                                                                                                                                               |      | ✅  |
-| 4   | 线束 `WH-01` 的 D 版 `default_phantom = true`，其头以 1 m 为基准   | 展开整机，选中线束下的导线行                                                   | 展开结果里**没有 `WH-01` 的需求行**；算式面板第 6 步显示父行需求换到 `WH-01` 库存单位、第 7 步显示 `COALESCE(l.phantom_override, r.default_phantom)` 的取值与来源修订号，以及换到子头 `base_uom` 后作为 `P` 的值；导线/端子/热缩管从第 1 步继续下钻（[US-511](US-511-bom-quantity-semantics.md) AC#8 的同类用例）                                                                                                                         |      | ✅  |
-| 5   | demo 已起                                                          | 用**直连写入**按钮插入一条从 `SC-100` 的下级件指回 `SC-100` 的边（闭合多跳环） | 写入被**存储层**拒绝，页面显示数据库抛出的环错误码与路径（US-509 AC#1 / #5）。对照一条：走正常表单写同一条边，得到的是**同一个存储层错误码**——仓储层没有第二份环校验（vitest 反证：卸掉触发器后表单写入成环边成功）。自反边代替不了这条：它是同一触发器的路径长度 0 退化情形（US-509 AC#2），证不出多跳可达                                                                                                                               |      | ✅  |
-| 6   | 整机展开已渲染                                                     | 对某颗 M3 螺钉做 where-used 反查                                               | 列出全部父件与**每条路径**（行发生项 ID 序列），含经由虚拟件的那条；路径上的每一跳可点回展开树（[US-510](US-510-bom-multilevel-explosion.md) 阶段 A）                                                                                                                                                                                                                                                                                     |      | ✅  |
+| #   | 前置条件                                                           | 操作                                                                           | 预期结果                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 状态 |
+| --- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1   | 仓库无 `apps/aiao-bom`                                             | 连续在应用中显式重置并装载样本两遍                                             | 两遍读出的行（各表按主键排序）**逐字节相同**，且与宿主当日无关（经历史装载通道，不撞禁止追溯生效）：种子给出的每个 `id` 由业务键确定性派生、审计时间戳取固定基准、日期取字面值，[US-508](US-508-bom-view-resolution.md) 的 `bom_history_batch` 批次号也不含随机成分（归属见技术笔记「确定性的归属」），**零随机、零 `Date.now()`**；否则 e2e 只能断言「大概有几条」（[US-214](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/adapter/US-214-http-browser-demo.md) AC#6 的同一条理由） |      | ✅  |
+| 2   | PCBA 下同一只 10kΩ 电阻分属三条逻辑行（三组位号）、`qty` 各不同    | 展开 PCBA                                                                      | **三行独立可见可编辑**，不按物料合并；三行的 `line_no` 与位号清单各自完整（[US-507](US-507-bom-graph-skeleton.md) AC#1 / #4，需 US-507 阶段 C）                                                                                                                                                                                                                                                                                                                                                                                           |      | ✅  |
+| 3   | `draft` 头下某 `designator_managed` 行 `qty = 100`、位号清单 39 个 | ① 保存草稿 ② 发布头                                                            | ① 允许 ② 拒绝，错误消息**同时给出 39 与 100 两个数**（US-507 AC#5）；页面不自动补位号、也不把 `qty` 改成 39                                                                                                                                                                                                                                                                                                                                                                                                                               |      | ✅  |
+| 4   | 线束 `WH-01` 的 D 版 `default_phantom = true`，其头以 1 m 为基准   | 展开整机，选中线束下的导线行                                                   | 展开结果里**没有 `WH-01` 的需求行**；算式面板第 6 步显示父行需求换到 `WH-01` 库存单位、第 7 步显示 `COALESCE(l.phantom_override, r.default_phantom)` 的取值与来源修订号，以及换到子头 `base_uom` 后作为 `P` 的值；导线/端子/热缩管从第 1 步继续下钻（[US-511](US-511-bom-quantity-semantics.md) AC#8 的同类用例）                                                                                                                                                                                                                         |      | ✅  |
+| 5   | demo 已起                                                          | 用**直连写入**按钮插入一条从 `SC-100` 的下级件指回 `SC-100` 的边（闭合多跳环） | 写入被**存储层**拒绝，页面显示数据库抛出的环错误码与路径（US-509 AC#1 / #5）。对照一条：走正常表单写同一条边，得到的是**同一个存储层错误码**——仓储层没有第二份环校验（vitest 反证：卸掉触发器后表单写入成环边成功）。自反边代替不了这条：它是同一触发器的路径长度 0 退化情形（US-509 AC#2），证不出多跳可达                                                                                                                                                                                                                               |      | ✅  |
+| 6   | 整机展开已渲染                                                     | 对某颗 M3 螺钉做 where-used 反查                                               | 列出全部父件与**每条路径**（行发生项 ID 序列），含经由虚拟件的那条；路径上的每一跳可点回展开树（[US-510](US-510-bom-multilevel-explosion.md) 阶段 A）                                                                                                                                                                                                                                                                                                                                                                                     |      | ✅  |
 
 ### 阶段 B：数量的三个硬用例
 
@@ -166,7 +166,7 @@ epic-009 的 18 条故事各有自己的 AC，但每条都是**单点断言**：
 **每个数字并排一条手算式。** BOM 算错不会崩——它给出一个看起来完全正常的数字，
 要到 MRP 多下了 400 颗螺钉才有人发现。算式面板把 [US-511](US-511-bom-quantity-semantics.md)
 七步公式的每步中间值摊开，并标出每步取自哪个字段（`h.assembly_scrap` / `l.component_scrap` /
-`op.scrap` / `r.default_phantom`）。这和 [US-214](../adapter/US-214-http-browser-demo.md)
+`op.scrap` / `r.default_phantom`）。这和 [US-214](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/adapter/US-214-http-browser-demo.md)
 的「协议流量面板」是同一招：把**本来不可见的中间态**摆到页面上，让错误在发生处显形而不是在下游。
 
 **评估日必须是显式入参，这是 demo 逼出来的 API 约束。** AC#10 要求把机器时钟调开一天、
@@ -194,8 +194,8 @@ demo 单端即可，先例是 US-214（`status: Done`，只有 Angular 前端）
 **确定性的归属：种子与固定输入，不是通用 ID 策略。** AC#1 的逐字节相同由 `scooter-dataset.ts` 兑现：
 `id` 由业务键派生，`createdAt` / `updatedAt` 取固定基准，日期是字面值，全部显式传入。
 引擎只给**未赋值**的属性套默认值，构造期传入的 `id` / `createdAt` 会覆盖默认的 `uuid()` 与当前时刻
-（[`fillInitValue`](../../../packages/rxdb/src/entity/entity.utils.ts) 的说明：`readonly` 是「创建后不可改」，不是「构造时不可传入」），
-先例是 [`seedRxdbStore`](../../../apps/dev-rxdb-http-server/src/rxdb-store.ts) 经 `entityManager.instantiate` 传入 `id` / `createdAt` / `updatedAt`；
+（[`fillInitValue`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb/src/entity/entity.utils.ts) 的说明：`readonly` 是「创建后不可改」，不是「构造时不可传入」），
+先例是 [`seedRxdbStore`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/apps/dev-rxdb-http-server/src/rxdb-store.ts) 经 `entityManager.instantiate` 传入 `id` / `createdAt` / `updatedAt`；
 所以 [US-507](US-507-bom-graph-skeleton.md) 的实体不必声明确定性 ID 策略。插件侧只有一个前提：[US-508](US-508-bom-view-resolution.md)
 `loadHistory` 写出的批次号可复现、不含随机成分——这条合同归属 US-508 的历史装载通道，本故事只消费它；种子的装载顺序固定（A→F 层依次追加）。
 
@@ -212,7 +212,7 @@ owner 需要一个**完整功能的 BOM 演示应用**（`apps/aiao-bom` 独立 
 - **它不新增抽象**。全部行为都归属到已有故事，判据分母为零——本故事永远不会因「抽象超过病灶」被拦。这一点不因解锁改变。
 - **原判据的翻转由 owner 决定**：此前「demo 不当解锁依据」（demo 需要插件先存在，是循环论证）成立的前提是
   demo 只是首轮切片的验收手段；owner 2026-10-12 把完整功能的演示应用定为面向展示的交付物，前提不再成立。
-  豁免依据与边界写进 epic 解锁记录，同 [US-030](../core/US-030-declarative-storage-constraints.md) 的豁免先例。
+  豁免依据与边界写进 epic 解锁记录，同 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 的豁免先例。
 - 阶段 E / F 把演示范围扩到其余各条的可演示 AC（US-513 阶段 B 联产品与 US-519 的索引加速演示除外，见 Out of Scope）。
 
 ## 实现文件
@@ -251,8 +251,8 @@ owner 需要一个**完整功能的 BOM 演示应用**（`apps/aiao-bom` 独立 
 ## References
 
 - [epic-009 BOM 领域模型](../../epics/epic-009-bom-domain-model.md)
-- [US-214 HTTP 适配器浏览器端到端 demo](../adapter/US-214-http-browser-demo.md) — demo 故事的形态先例；单端 demo 的先例
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — 前置：阶段 A 经首轮切片依赖 US-030 的阶段 A / B / C；AC#3 / #5 的动态错误消息要 SQLite ≥ 3.47（US-030 AC#7 宿主版本门槛）
+- [US-214 HTTP 适配器浏览器端到端 demo](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/adapter/US-214-http-browser-demo.md) — demo 故事的形态先例；单端 demo 的先例
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — 前置：阶段 A 经首轮切片依赖 US-030 的阶段 A / B / C；AC#3 / #5 的动态错误消息要 SQLite ≥ 3.47（US-030 AC#7 宿主版本门槛）
 - [US-511 展开数量正确性](US-511-bom-quantity-semantics.md) — 前置：阶段 A 需 US-511 的阶段 A / C 与 B1，阶段 B 需其 B2；算式面板摊开的那七步
 - [US-507 BOM 图骨架](US-507-bom-graph-skeleton.md) — 前置：阶段 A 的 AC#2 / #3 需要阶段 C 的位号
 - [US-508 BOM 视图解析](US-508-bom-view-resolution.md) — 前置：阶段 A 的 AC#1 经历史装载通道写入（US-508 AC#13 / #14）；AC#10 的评估日显式入参（US-508 AC#7 / #8）

@@ -65,8 +65,8 @@ AC#1 是本仓铁律的直接落地：三框架 API 必须对称，单端缺失�
 因此本故事**不拆成三条按端的故事**——那会让「两端已交付」看起来像进度，而实际上能力不可用。
 
 AC#2 / #6～#9 的机制是活查询的保守依赖集，但**派生视图的额外依赖不在引擎既有推导内**：任务依赖今天由 `where` 关系推导
-（[`need_refresh_create.ts`](../../../packages/rxdb/src/query/need_refresh_create.ts) 与
-[`QueryTask.relationEntityTypes`](../../../packages/rxdb/src/repository/QueryTask.ts) 的内部通道），
+（[`need_refresh_create.ts`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb/src/query/need_refresh_create.ts) 与
+[`QueryTask.relationEntityTypes`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb/src/repository/QueryTask.ts) 的内部通道），
 而 ECN 状态转移不是行写入、换算率变化落在 `bom_line` 之外，两类都进不了既有依赖集。
 spec020已通过真实依赖spike验证并复用既有QueryManager.createTask、relationEntityTypes及autoCache:false，无需新增派生引擎注册面；完整输入与显示值参与任务身份和指纹。
 BOM 侧的额外要求是：展开结果是**派生视图**，它的失效依赖不能只是「哪些 `bom_line` 参与了这次展开」。

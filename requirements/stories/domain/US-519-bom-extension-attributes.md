@@ -34,7 +34,7 @@ tags: [domain, bom, extensibility, schema]
 - **索引是能力化优化**：PGlite 的 GIN、两端的表达式索引与 generated column 都是可选加速，按后端能力启用；
   没有某项索引能力不等于不支持扩展属性，只是没有加速
 - 热字段提升为 generated column + 索引：消费方的读写方式与查询写法不变、不需要手工回填；DDL 与建索引成本照常存在。
-  生成列、表达式索引与索引方法的声明面由 [US-030](../core/US-030-declarative-storage-constraints.md) 阶段 D 提供（AC#3 / #7 的前置，已随本轮 spec023 完成功能验收），
+  生成列、表达式索引与索引方法的声明面由 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 阶段 D 提供（AC#3 / #7 的前置，已随本轮 spec023 完成功能验收），
   本故事验收的是提升后的读写与查询计划
 - `required` 的语义：**新写入与完整更新**必须有；既有行读取允许缺失；局部更新只要没触碰扩展属性就不强制补齐
 
@@ -80,7 +80,7 @@ AC#3 的关键是**提升不改读写路径**：`ext->>'rohs_status'` 与 genera
 AC#5 选「新写入与完整更新必须有」：这样 `attr_def` 能增量演进而不需要回填全表，局部更新也不会因为一个与它无关的必填字段被卡住。
 
 **为什么契约是查询语义而不是 GIN。** 把「任意 jsonb key 过滤走 GIN」写成 API 契约，等于把一项 PostgreSQL 的实现技术写成了契约：
-SQLite 没有 GIN，按 [US-030](../core/US-030-declarative-storage-constraints.md) 的 fail-fast 规则，SQLite 上整个 BOM 就会被判为不支持；
+SQLite 没有 GIN，按 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 的 fail-fast 规则，SQLite 上整个 BOM 就会被判为不支持；
 而 GIN 本身也只覆盖特定操作符（`@>`、`?` 等），范围比较不会命中。所以契约是两端**同一结果**（AC#4），
 索引是按能力启用的优化，命中与否用具体查询计划验收（AC#3 / #7），关掉索引结果不变。
 SQLite 侧的 `json_extract` 表达式索引与 generated column 索引同样在 AC#3 里验收。
@@ -88,7 +88,7 @@ SQLite 侧的 `json_extract` 表达式索引与 generated column 索引同样在
 ## 价值待证
 
 已随 [epic-009 解锁记录](../../epics/epic-009-bom-domain-model.md#价值待证整个-epic) 解锁（2026-10-12，owner 决定）。
-AC#3/#7与[US-030阶段D](../core/US-030-declarative-storage-constraints.md)已在本轮spec023完成功能验收，最终门禁已通过，故事已Done。
+AC#3/#7与[US-030阶段D](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md)已在本轮spec023完成功能验收，最终门禁已通过，故事已Done。
 
 ## 实现文件
 
@@ -107,7 +107,7 @@ AC#3/#7与[US-030阶段D](../core/US-030-declarative-storage-constraints.md)已�
 - [epic-009 BOM 领域模型](../../epics/epic-009-bom-domain-model.md)
 - [US-507 BOM 图骨架](US-507-bom-graph-skeleton.md) — 前置；`ext` 所在的 `item` / `bom_header` / 行发生项三层
 - [US-515 变更管理](US-515-bom-change-management.md) — 表 × 操作矩阵：行级变更只经新发生项、`bom_line` 不可改，所以行级 `ext` 在发生项层
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — 能力 fail-fast 规则；阶段 D（生成列、表达式索引与索引方法声明）是 AC#3 / #7 的前置，
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — 能力 fail-fast 规则；阶段 D（生成列、表达式索引与索引方法声明）是 AC#3 / #7 的前置，
   US-030 的消费方清单已把这两条记为 D 的消费方；AC#1 / #2 / #4～#6 不依赖 D
 
 ## 最终验收

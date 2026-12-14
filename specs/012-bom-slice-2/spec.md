@@ -3,13 +3,13 @@
 **Feature Branch**: `claude/bom-related-work-77235b`
 **Created**: 2026-10-13
 **Status**: Implemented
-**Input**: 第 1 步已交付（US-030 A/B/C + US-507 A/B + Tauri rusqlite 0.33 + qty 存储段，affected 272/272 全绿）；按 [epic 切片表](../../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 2 步。
+**Input**: 第 1 步已交付（US-030 A/B/C + US-507 A/B + Tauri rusqlite 0.33 + qty 存储段，affected 272/272 全绿）；按 [epic 切片表](../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 2 步。
 
 权威规格见各故事文件，本 spec 是第 2 步的**实现范围编译**，冲突以故事为准：
 
-- [US-508 BOM 视图解析](../../../requirements/stories/domain/US-508-bom-view-resolution.md) — 首轮 AC#1~#11 / #13~#15 / #17 / #18（AC#12 / #16 等 US-515）
-- [US-509 DAG 约束与环路检测](../../../requirements/stories/domain/US-509-bom-dag-cycle-detection.md) — 首轮 AC#1~#3 / #5~#7 / #9~#12 / #14 / #17（AC#4 等 US-513、AC#8 等 US-510 阶段 B、AC#13 等真实 PG、AC#15/#16 等 US-515）
-- [US-510 多级展开与 where-used 反查](../../../requirements/stories/domain/US-510-bom-multilevel-explosion.md) — 阶段 A：AC#1 / #2 / #11 与 AC#7 / #10 的下钻部分（滤除、截断）
+- [US-508 BOM 视图解析](../../requirements/stories/domain/US-508-bom-view-resolution.md) — 首轮 AC#1~#11 / #13~#15 / #17 / #18（AC#12 / #16 等 US-515）
+- [US-509 DAG 约束与环路检测](../../requirements/stories/domain/US-509-bom-dag-cycle-detection.md) — 首轮 AC#1~#3 / #5~#7 / #9~#12 / #14 / #17（AC#4 等 US-513、AC#8 等 US-510 阶段 B、AC#13 等真实 PG、AC#15/#16 等 US-515）
+- [US-510 多级展开与 where-used 反查](../../requirements/stories/domain/US-510-bom-multilevel-explosion.md) — 阶段 A：AC#1 / #2 / #11 与 AC#7 / #10 的下钻部分（滤除、截断）
 
 ## User Scenarios & Testing
 

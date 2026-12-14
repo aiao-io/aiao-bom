@@ -4,10 +4,10 @@
 **Created**: 2026-10-14
 **Status**: Implemented
 
-**Input**: 第 1~3 步已交付（US-030 A/B/C、US-507 A/B、US-508 首轮、US-509 首轮、US-510 A、US-511 A/C/B1，affected 272/272 全绿）；按 [epic 切片表](../../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 4 步（首轮切片的最后一步）。
+**Input**: 第 1~3 步已交付（US-030 A/B/C、US-507 A/B、US-508 首轮、US-509 首轮、US-510 A、US-511 A/C/B1，affected 272/272 全绿）；按 [epic 切片表](../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 4 步（首轮切片的最后一步）。
 
-- [US-507 BOM 图骨架](../../../requirements/stories/domain/US-507-bom-graph-skeleton.md) — 阶段 C：位号子表 + 发布转移的位号计数校验
-- [US-525 BOM 端到端 demo](../../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 A：种子、golden、Angular demo 与 playwright e2e
+- [US-507 BOM 图骨架](../../requirements/stories/domain/US-507-bom-graph-skeleton.md) — 阶段 C：位号子表 + 发布转移的位号计数校验
+- [US-525 BOM 端到端 demo](../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 A：种子、golden、Angular demo 与 playwright e2e
 
 ## 用户故事与优先级
 

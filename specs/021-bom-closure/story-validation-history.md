@@ -4,7 +4,7 @@
 
 ## US-030
 
-来源：[US-030-declarative-storage-constraints.md](../../requirements/stories/core/US-030-declarative-storage-constraints.md)
+来源：[US-030-declarative-storage-constraints.md](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md)
 
 ### 2026-10-18 阶段D验收进展
 

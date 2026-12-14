@@ -106,7 +106,7 @@ AC#3 与 AC#5 合起来确立单一真相源：`ecn.effective_date` 是源，发
 **哪些错误在保存、哪些在发布。** 一次 ECN 可能同时截止旧发生项、引入新发生项、跨多张头。两类约束分开处理：
 
 - **逐行约束在保存时生效，ECN 草稿也不例外**：单行 CHECK、结构归属不可改（[US-507](US-507-bom-graph-skeleton.md) AC#13）、
-  同一逻辑行的发生项区间排他（[US-030](../core/US-030-declarative-storage-constraints.md) 阶段 C 两后端都按行即时检查、不提供延迟检查）
+  同一逻辑行的发生项区间排他（[US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 阶段 C 两后端都按行即时检查、不提供延迟检查）
   与 `consume` 并集判环（[US-509](US-509-bom-dag-cycle-detection.md)）。存储里的区间是**候选时间线**——「假设所有草稿 ECN 都已发布」：
   截止标记写入时同一语句把 `effective_to` 收窄为 ECN 生效日，解析时由 [US-508](US-508-bom-view-resolution.md) 按 ECN 状态裁决可见性
   （指向未发布 ECN 的截止不截止）。于是正常替换只有一种写入顺序：**先收窄旧的、再插入新的**；撤回、取消与改期的级联同理，
@@ -173,11 +173,11 @@ AC#4 的「不留半生效状态」需要同一事务边界：一次 ECN 取消�
 本故事落地时只往触发器里**追加**上表的放行分支。
 
 **AC#2 的差异不能由 `@aiao/rxdb-plugin-working-tree` 的 `diff()` 承担**，三条理由，
-按 [CONVENTIONS 的病灶数 ≥ 抽象数](../../CONVENTIONS.md#价值待证) 这里必须说清，
+按 [CONVENTIONS 的病灶数 ≥ 抽象数](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/CONVENTIONS.md#价值待证) 这里必须说清，
 否则 `ecn` 看起来就是一个已有能力的重复抽象：
 
 1. **轴不对。** `WorkingTreeDiff` 的
-   [`WorkingTreeDiffOptions`](../../../packages/rxdb-plugin-working-tree/src/working-tree/diff.ts)
+   [`WorkingTreeDiffOptions`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-plugin-working-tree/src/working-tree/diff.ts)
    键集是封闭的，文件头自述「只有一条轴，而且它没有入参」——左端恒为 `baseHeadCommitId`、
    右端恒为当前工作树，`from` / `to` / `ref` 被明确拒绝。AC#2 要的是「这个 ECN 生效前 ↔ 生效后」，
    是任意两点，不是 HEAD ↔ 工作树。
@@ -202,13 +202,13 @@ AC#4 的「不留半生效状态」需要同一事务边界：一次 ECN 取消�
 - [US-507 BOM 图骨架](US-507-bom-graph-skeleton.md) — 前置；行发生项与发布校验机制
 - [US-508 BOM 视图解析](US-508-bom-view-resolution.md) — 前置；禁止追溯生效
 - [US-509 DAG 约束与环路检测](US-509-bom-dag-cycle-detection.md) — AC#10 的环错误码；并集含全部已存发生项
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — 发生项区间排他按行即时、不延迟（AC#17～#20 的写入顺序由此而来）
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — 发生项区间排他按行即时、不延迟（AC#17～#20 的写入顺序由此而来）
 - [US-512 替代组与替代策略](US-512-bom-substitute-group.md) — 替代组的切片校验与成员随发生项的生命周期
 - [US-511 展开数量正确性](US-511-bom-quantity-semantics.md) — 阶梯组的聚合校验（AC#24）接入同一个转换后运行投影入口；本故事的 AC 不依赖阶梯
 - [US-520 工艺路线挂接与工序投料分摊](US-520-bom-routing-operation.md) — 前置（AC#21 的工序分摊子表）；分摊合计校验（AC#4 / #10）接入同一入口，`bom_line_operation_split` 在表 × 操作矩阵里
 - [US-510 多级展开与 where-used 反查](US-510-bom-multilevel-explosion.md) — 前置；AC#1 影响面
 - [US-523 as-built / as-maintained 实例 BOM](US-523-bom-as-built-instance.md) — 下游约束：ECN 引入的发生项被实例引用时不可撤回、不可取消（AC#7），在本故事的取消校验上追加
-- [`WorkingTreeDiffOptions`](../../../packages/rxdb-plugin-working-tree/src/working-tree/diff.ts) — 单轴 diff 的证据锚点
+- [`WorkingTreeDiffOptions`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-plugin-working-tree/src/working-tree/diff.ts) — 单轴 diff 的证据锚点
 
 ## 验收依据
 
