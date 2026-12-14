@@ -165,80 +165,33 @@ settings:
 overrides:
   '@babel/core@7': ^7.29.7
   '@electric-sql/pglite': 0.5.12
-  '@angular/cdk': 22.3.3
   '@angular/common': 22.3.3
   '@angular/core': 22.3.3
   '@angular/forms': 22.3.3
   '@angular/platform-browser': 22.3.3
-  '@codemirror/language': ^6.13.1
-  '@codemirror/state': ^6.7.6
   '@codecov/bundler-plugin-core>zod': 4.6.6
-  '@codemirror/view': 6.44.3
-  app-builder-lib>tar: 8.1.8
-  '@jimp/core>mkdirp': ^0.5.6
-  '@jimp/core>phin': ^3.7.1
-  '@jimp/jpeg>jpeg-js': ^0.4.4
-  miniprogram-automator>debug: ^4.4.3
-  node-gyp>tar: 8.1.8
-  '@lucide/angular': 1.91.0
-  '@prisma/config@6>deepmerge-ts': ^8.0.0
-  trigger.dev>zod: ^4.6.7
-  '@tarojs/helper>esbuild': ^0.25.12
-  '@tarojs/plugin-doctor>glob': ^10.5.0
-  '@tarojs/plugin-framework-react>vite': 6.4.4
-  '@tarojs/vite-runner>vite': 6.4.4
-  '@tarojs/vite-runner>vite-plugin-static-copy': ^2.3.2
   '@visactor/vtable>lodash': ^4.18.1
-  '@vitejs/plugin-legacy>vite': 6.4.4
-  adm-zip: ^0.6.1
-  axios@1: ^1.20.0
-  brace-expansion@1: ^1.1.21
-  brace-expansion@2: ^2.1.7
   brace-expansion@5: ^5.0.12
-  cacheable-request@2>http-cache-semantics: ^4.2.0
-  compression@1: ^1.8.2
-  dev-rxdb-miniprogram>react: ^18.3.1
-  dev-rxdb-miniprogram>react-dom: ^18.3.1
   dompurify@3: ^3.4.16
-  effect: 3.22.4
-  engine.io-client>ws: ^8.23.2
   fast-uri@3: ^3.1.8
   follow-redirects: ^1.16.2
   geojson-flatten>minimist: ^1.2.8
-  giget@1>tar: ^7.5.22
-  handlebars@4: ^4.7.10
-  image-size@2: ^2.0.3
-  joi@17: ^17.13.8
-  js-yaml@4: ^4.3.2
-  katex@0.16: 0.18.11
-  lodash-es: ^4.18.1
   points-on-path@0.2.1>points-on-curve: 1.0.1
   roughjs@4.6.6>points-on-curve: 1.0.1
   postcss-selector-parser@6: ^7.1.6
-  postman-collection>uuid: ^11.1.1
-  query-string>decode-uri-component: 0.5.1
-  proxy-addr@2: ^2.0.8
   qs: ^6.16.0
   react: ^19.3.0
   react-dom: ^19.3.0
   sass-embedded: 1.104.1
-  serialize-javascript: ^7.1.2
   sharp: ^0.35.6
-  shell-quote@1: ^1.11.0
   smol-toml: ^1.9.0
-  sockjs>uuid: ^11.1.1
   source-map-js@1: ^1.2.2
-  swiper: ^12.2.0
-  tinypool@1: 2.2.0
   typescript: 6.0.3
   undici@7: ^7.29.1
   vitest: 4.1.11
   vitest>@opentelemetry/api: '-'
-  '@supabase/supabase-js>@opentelemetry/api': '-'
   vue: ^3.5.47
   yaml@1: ^1.10.3
-
-packageExtensionsChecksum: sha256-ygPGhoM7EPT/q7RmzQA/S573r18iQtM1dnq+1Dz7+iU=
 
 patchedDependencies:
   typescript@6.0.3: ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb
@@ -265,6 +218,9 @@ importers:
       '@aiao/rxdb-devtools':
         specifier: 0.0.29
         version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
+      '@aiao/rxdb-plugin-graph':
+        specifier: 0.0.29
+        version: 0.0.29(@aiao/rxdb-plugin-history@0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11)))(@aiao/rxdb@0.0.29(vitest@4.1.11))(vitest@4.1.11)
       '@aiao/rxdb-plugin-history':
         specifier: 0.0.29
         version: 0.0.29(@aiao/rxdb@0.0.29(vitest@4.1.11))
@@ -319,6 +275,9 @@ importers:
       ms:
         specifier: ^2.1.3
         version: 2.1.3
+      ngxtension:
+        specifier: ^7.3.1
+        version: 7.3.1(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2)
       pg:
         specifier: ^8.23.1
         version: 8.23.1
@@ -343,6 +302,9 @@ importers:
       wa-sqlite:
         specifier: https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994
         version: https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
     devDependencies:
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
@@ -353,6 +315,15 @@ importers:
       '@analogjs/vitest-angular':
         specifier: ^3.1.0
         version: 3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(0c7d8ae64b5916ed62fbf630f7584965))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1)))(@angular-devkit/architect@0.2203.1(chokidar@6.0.0))(@angular-devkit/schematics@22.3.1(chokidar@6.0.0))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vitest@4.1.11)
+      '@angular-devkit/architect':
+        specifier: 0.2203.1
+        version: 0.2203.1(chokidar@6.0.0)
+      '@angular-devkit/core':
+        specifier: 22.3.1
+        version: 22.3.1(chokidar@6.0.0)
+      '@angular-devkit/schematics':
+        specifier: 22.3.1
+        version: 22.3.1(chokidar@6.0.0)
       '@angular/build':
         specifier: 22.3.1
         version: 22.3.1(0c7d8ae64b5916ed62fbf630f7584965)
@@ -398,6 +369,9 @@ importers:
       '@playwright/test':
         specifier: ^1.66.0
         version: 1.66.0
+      '@schematics/angular':
+        specifier: 22.3.1
+        version: 22.3.1(chokidar@6.0.0)
       '@swc-node/register':
         specifier: 1.12.1
         version: 1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
@@ -407,6 +381,9 @@ importers:
       '@swc/helpers':
         specifier: 0.5.24
         version: 0.5.24
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -443,6 +420,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: 4.1.11
         version: 4.1.11(@vitest/browser@4.1.11)(vitest@4.1.11)
+      '@vue/compiler-dom':
+        specifier: ^3.5.47
+        version: 3.5.47
       '@vue/eslint-config-prettier':
         specifier: 10.2.0
         version: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(prettier@3.10.2)
@@ -471,6 +451,9 @@ importers:
         specifier: 24.1.1
         version: 24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@10.2.2)(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)))(@swc/core@1.16.30(@swc/helpers@0.5.24))(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
       playwright:
+        specifier: ^1.66.0
+        version: 1.66.0
+      playwright-core:
         specifier: ^1.66.0
         version: 1.66.0
       prettier:
@@ -509,6 +492,9 @@ importers:
       vitest:
         specifier: 4.1.11
         version: 4.1.11(@types/node@26.6.12)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
+      vue-eslint-parser:
+        specifier: ^10.5.1
+        version: 10.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)
       vue-tsc:
         specifier: ~3.3.14
         version: 3.3.14(typescript@6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb))
