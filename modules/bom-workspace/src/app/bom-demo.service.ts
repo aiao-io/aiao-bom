@@ -83,7 +83,7 @@ export const connectDevTools = (instance: RxDB): void => {
     })
     .catch((error: unknown) => {
       // 调试设施失败不该拖垮演示，但要报出来：chunk 加载失败多半是部署产物不全
-      console.error('[dev-rxdb-bom] DevTools 连接器加载失败', error);
+      console.error('[bom-workspace] DevTools 连接器加载失败', error);
     });
 };
 

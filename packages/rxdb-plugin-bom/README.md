@@ -156,7 +156,7 @@ try {
 
 六个命令在三端相同：`setInput`、`refresh`、`toggle`、`loadOccurrence`、`saveOccurrence`、`calculate`。绑定释放共享handle与订阅，数据库资源仍由宿主管理。Angular/Vue绑定更换数据库时重建其组件或作用域。
 
-包体积通过 `pnpm nx run @aiao/source:audit-bom-bundle` 复测：报告区分静态依赖和完整动态可达分块，外部peer单独列出；成本、数量、ECN差异/影响与导入导出在实际调用时加载，公开返回值与错误合同保持。
+包体积通过 `pnpm nx run benchmarks:audit-bom-bundle` 复测：报告区分静态依赖和完整动态可达分块，外部peer单独列出；成本、数量、ECN差异/影响与导入导出在实际调用时加载，公开返回值与错误合同保持。
 
 ## 扩展属性热字段与显式迁移
 
