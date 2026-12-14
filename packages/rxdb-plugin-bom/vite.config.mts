@@ -1,5 +1,4 @@
 /// <reference types='vitest' />
-import { codecovVitePlugin } from '@codecov/vite-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import path from 'node:path';
 import { defineConfig } from 'vite';
@@ -13,18 +12,7 @@ export default defineConfig(() => ({
       entryRoot: 'src',
       pathsToAliases: false,
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json')
-    }),
-    // Codecov Bundle Analysis - 仅在 CI 环境中启用
-    ...(process.env.CI === 'true' && process.env.CODECOV_TOKEN ?
-      [
-        codecovVitePlugin({
-          enableBundleAnalysis: true,
-          telemetry: false,
-          bundleName: 'rxdb-plugin-bom',
-          uploadToken: process.env.CODECOV_TOKEN
-        })
-      ]
-    : [])
+    })
   ],
   build: {
     outDir: './dist',
@@ -76,8 +64,6 @@ export default defineConfig(() => ({
   optimizeDeps: {
     include: ['fastest-levenshtein', 'ms', 'uuid', '@electric-sql/pglite', '@electric-sql/pglite/contrib/btree_gist'],
     exclude: [
-      '@aiao/rxdb-test',
-      '@aiao/rxdb-test/entities',
       '@aiao/rxdb',
       '@aiao/utils',
       '@aiao/rxdb-adapter-wa-sqlite',

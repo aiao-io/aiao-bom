@@ -29,13 +29,11 @@
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "@aiao/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
     "./testing": {
-      "@aiao/source": "./src/testing/index.ts",
       "types": "./dist/testing/index.d.ts",
       "import": "./dist/testing/index.js",
       "default": "./dist/testing/index.js"
@@ -63,11 +61,13 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+    "@aiao/rxdb": "0.0.29",
     "@aiao/rxdb-adapter-pglite": "0.0.29",
     "@aiao/rxdb-adapter-wa-sqlite": "0.0.29",
     "@aiao/rxdb-plugin-history": "0.0.29",
     "pg": "8.23.1",
-    "vitest": "4.1.12"
+    "vite": "8.4.2",
+    "vitest": "4.1.11"
   },
   "peerDependencies": {
     "@aiao/rxdb": "^0.0.29"

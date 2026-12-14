@@ -1,6 +1,5 @@
 /// <reference types='vitest' />
 import angular from '@analogjs/vite-plugin-angular';
-import { codecovVitePlugin } from '@codecov/vite-plugin';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => ({
@@ -9,20 +8,9 @@ export default defineConfig(() => ({
   plugins: [
     // 包根的 tsconfig.json 是 solution-style（include 为空），必须显式指向 spec tsconfig，
     // 否则插件的 TS program 不含任何文件，spec 会被降级转换甚至清空。
-    angular({ jit: true, tsconfig: `${import.meta.dirname}/tsconfig.spec.json` }),
-    ...(process.env.CI === 'true' && process.env.CODECOV_TOKEN ?
-      [
-        codecovVitePlugin({
-          enableBundleAnalysis: true,
-          telemetry: false,
-          bundleName: 'rxdb-plugin-bom-angular',
-          uploadToken: process.env.CODECOV_TOKEN
-        })
-      ]
-    : [])
+    angular({ jit: true, tsconfig: `${import.meta.dirname}/tsconfig.spec.json` })
   ],
-  // `@aiao/rxdb-angular` 由 ng-packagr 构建，package.json 没有 exports/main，
-  // node 解析找不到它；必须靠 tsconfig paths 指到源码。
+  // 按 tsconfig.base.json 的 paths 把 `@aiao/rxdb-plugin-bom` 指到源码，测试不依赖它的 dist。
   resolve: {
     tsconfigPaths: true
   },
