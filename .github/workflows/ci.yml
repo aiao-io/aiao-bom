@@ -13,6 +13,7 @@ env:
   CI: true
   NX_NO_CLOUD: true
   NX_DAEMON: false
+  NX_TUI: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -20,21 +21,67 @@ concurrency:
 
 jobs:
   main:
-    name: lint / typecheck / test / build
+    name: format / gates / lint / typecheck / build
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # nx release 解析版本时会读 git tag 与提交历史
           fetch-depth: 0
       - uses: ./.github/actions/setup-workspace
         with:
           save-metadata-cache: 'true'
       - name: Format
-        run: pnpm nx format:check
-        continue-on-error: true
-      - name: Lint, typecheck, test and build
-        run: pnpm nx run-many -t lint typecheck test build --parallel=3 --output-style=static
+        run: pnpm nx format:check --all
+      # 应用故事结构、派生视图、capabilities（本地平台故事 + rxdb 平台故事镜像索引）、
+      # 应用与仓库根 requirements/ 的链接。
+      - name: Aiao BOM requirements gate
+        run: pnpm nx run-many -p aiao-bom -t requirements-check requirements-test --parallel=1 --output-style=static
+      - name: Lint, typecheck and build
+        run: pnpm nx run-many -t lint typecheck build --parallel=3 --output-style=static
+      # 四包入口的 gzip 体积预算（50000 字节），复用上一步的 build 产物。
+      - name: BOM bundle budget
+        run: pnpm nx run benchmarks:audit-bom-bundle --output-style=static
+      # Cloudflare Workers 部署配置与静态资源的离线校验，不需要账号凭据。
+      - name: Cloudflare deploy dry run
+        run: pnpm nx run aiao-bom:deploy-check --output-style=static
+      # 四包由本仓库用 nx release 发版。这里只验证：固定分组一起升版、Angular 包写进 dist 清单、
+      # 发布 tarball 能打出来且 workspace:^ 被改写成真实版本。不打 tag、不推送、不发布。
+      - name: Release dry run
+        run: |
+          pnpm nx release version patch --dry-run
+          pnpm nx release publish --dry-run
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-workspace
+      # rxdb-plugin-bom 的单元测试跑在 Vitest 浏览器模式（Playwright chromium）里。
+      - uses: ./.github/actions/playwright-chromium
+      - name: Test
+        run: pnpm nx run-many -t test --parallel=2 --output-style=static
+
+  postgres:
+    name: test-pg (PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-workspace
+      # 写协议触发器在真实 PostgreSQL 上的回归。夹具自己 initdb 一个只监听临时 Unix socket 的集群，
+      # 用的是 ubuntu runner 预装的 PostgreSQL 二进制（不在 PATH 上，经 RXDB_BOM_PG_BIN 指过去）。
+      - name: Locate PostgreSQL binaries
+        run: |
+          set -euo pipefail
+          bin=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -n 1)
+          "$bin/initdb" --version
+          echo "RXDB_BOM_PG_BIN=$bin" >> "$GITHUB_ENV"
+      - name: Test against PostgreSQL
+        run: pnpm nx run rxdb-plugin-bom:test-pg --output-style=static
 
   e2e:
     name: e2e
@@ -47,15 +94,19 @@ jobs:
         with:
           free-disk: 'true'
       - uses: ./.github/actions/playwright-chromium
+      # compatibility.spec.ts 另在 firefox / webkit 上跑，playwright-chromium 只装 chromium。
+      - name: Install additional BOM browsers
+        run: timeout 600 pnpm exec nx run aiao-bom-e2e:install-browsers --output-style=stream
       - name: E2E
         run: pnpm nx run-many -t e2e --parallel=1 --output-style=static
+      # 同一份构建产物经本地 wrangler dev（workerd）提供：SPA 深链、COOP/COEP 头与 WASM MIME。
+      - name: E2E on local Cloudflare Workers runtime
+        run: pnpm nx run aiao-bom-e2e:e2e-cloudflare --output-style=static
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
-          path: |
-            dist/.playwright/**
-            **/playwright-report/**
-            **/test-results/**
+          # nxE2EPreset 在 TS solution 布局下把产物放在 {projectRoot}/test-output/playwright/{output,report}
+          path: apps/*-e2e/test-output/playwright/**
           if-no-files-found: ignore

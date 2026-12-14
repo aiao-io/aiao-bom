@@ -3,44 +3,44 @@
   "entries": {
     "core": {
       "path": "packages/rxdb-plugin-bom/dist/index.js",
-      "entryGzipBytes": 14765,
+      "entryGzipBytes": 13921,
       "static": {
-        "gzipBytes": 49793,
-        "rawBytes": 161445,
+        "gzipBytes": 47865,
+        "rawBytes": 157491,
         "files": [
           "packages/rxdb-plugin-bom/dist/index.js",
-          "packages/rxdb-plugin-bom/dist/history-api-BR_oCm63.js",
-          "packages/rxdb-plugin-bom/dist/structural-trigger-ddl-IJJ5PAHK.js",
-          "packages/rxdb-plugin-bom/dist/repository-CS9gC2Ir.js",
-          "packages/rxdb-plugin-bom/dist/resolver-BjDKp8Mm.js",
-          "packages/rxdb-plugin-bom/dist/joint-cost-error-CSQ-q2ZJ.js",
-          "packages/rxdb-plugin-bom/dist/versions-9M5VsJZK.js",
-          "packages/rxdb-plugin-bom/dist/export-contract-DPP7iyOJ.js"
+          "packages/rxdb-plugin-bom/dist/structural-trigger-ddl-mLcx9Cu7.js",
+          "packages/rxdb-plugin-bom/dist/history-api-D03tkdQR.js",
+          "packages/rxdb-plugin-bom/dist/resolver-BhGgpjuP.js",
+          "packages/rxdb-plugin-bom/dist/joint-cost-error-BkrrY51W.js",
+          "packages/rxdb-plugin-bom/dist/versions-CrdUSdHP.js",
+          "packages/rxdb-plugin-bom/dist/export-contract-DwkiEcYE.js"
         ],
         "external": ["@aiao/rxdb", "rxjs"]
       },
       "reachable": {
-        "gzipBytes": 107852,
-        "rawBytes": 370127,
+        "gzipBytes": 108196,
+        "rawBytes": 370422,
         "files": [
           "packages/rxdb-plugin-bom/dist/index.js",
-          "packages/rxdb-plugin-bom/dist/history-api-BR_oCm63.js",
-          "packages/rxdb-plugin-bom/dist/expansion-CrzpIB9x.js",
-          "packages/rxdb-plugin-bom/dist/resolver-BjDKp8Mm.js",
-          "packages/rxdb-plugin-bom/dist/resolver-engine-CY9NIXir.js",
-          "packages/rxdb-plugin-bom/dist/history-loader-CkWyh0jE.js",
-          "packages/rxdb-plugin-bom/dist/repository-CS9gC2Ir.js",
-          "packages/rxdb-plugin-bom/dist/explosion-DAuyDOiS.js",
-          "packages/rxdb-plugin-bom/dist/versions-9M5VsJZK.js",
-          "packages/rxdb-plugin-bom/dist/structural-trigger-ddl-IJJ5PAHK.js",
-          "packages/rxdb-plugin-bom/dist/joint-cost-error-CSQ-q2ZJ.js",
-          "packages/rxdb-plugin-bom/dist/export-contract-DPP7iyOJ.js",
-          "packages/rxdb-plugin-bom/dist/cost-CvdIiD42.js",
-          "packages/rxdb-plugin-bom/dist/ecn-G6C63WDY.js",
-          "packages/rxdb-plugin-bom/dist/integration-Z7e6KFL2.js",
-          "packages/rxdb-plugin-bom/dist/bom-trigger-ddl-DFGisxBi.js",
-          "packages/rxdb-plugin-bom/dist/instance-BRmXt1sZ.js",
-          "packages/rxdb-plugin-bom/dist/bom-map-DTSbMOwX.js"
+          "packages/rxdb-plugin-bom/dist/structural-trigger-ddl-mLcx9Cu7.js",
+          "packages/rxdb-plugin-bom/dist/history-api-D03tkdQR.js",
+          "packages/rxdb-plugin-bom/dist/explosion-BbnTgSA3.js",
+          "packages/rxdb-plugin-bom/dist/expansion-CDENQKTR.js",
+          "packages/rxdb-plugin-bom/dist/resolver-BhGgpjuP.js",
+          "packages/rxdb-plugin-bom/dist/resolver-engine-K8Tep34-.js",
+          "packages/rxdb-plugin-bom/dist/versions-CrdUSdHP.js",
+          "packages/rxdb-plugin-bom/dist/view-items-BnBj0LJi.js",
+          "packages/rxdb-plugin-bom/dist/history-loader-DLU2oaY8.js",
+          "packages/rxdb-plugin-bom/dist/joint-cost-error-BkrrY51W.js",
+          "packages/rxdb-plugin-bom/dist/export-contract-DwkiEcYE.js",
+          "packages/rxdb-plugin-bom/dist/cost-Cwgq5jOl.js",
+          "packages/rxdb-plugin-bom/dist/ecn-Dhkze-GT.js",
+          "packages/rxdb-plugin-bom/dist/integration-ZG4IvPpg.js",
+          "packages/rxdb-plugin-bom/dist/bom-trigger-ddl-B4qOKUpq.js",
+          "packages/rxdb-plugin-bom/dist/instance-mlHdxRF4.js",
+          "packages/rxdb-plugin-bom/dist/installed-ddl-CNwM3xVg.js",
+          "packages/rxdb-plugin-bom/dist/bom-map-Byren69o.js"
         ],
         "external": ["@aiao/rxdb", "rxjs"]
       },
@@ -48,31 +48,30 @@
     },
     "testing": {
       "path": "packages/rxdb-plugin-bom/dist/testing/index.js",
-      "entryGzipBytes": 11161,
+      "entryGzipBytes": 11136,
       "static": {
-        "gzipBytes": 39155,
-        "rawBytes": 149597,
+        "gzipBytes": 37853,
+        "rawBytes": 147213,
         "files": [
           "packages/rxdb-plugin-bom/dist/testing/index.js",
-          "packages/rxdb-plugin-bom/dist/history-api-BR_oCm63.js",
-          "packages/rxdb-plugin-bom/dist/repository-CS9gC2Ir.js",
-          "packages/rxdb-plugin-bom/dist/history-loader-CkWyh0jE.js"
+          "packages/rxdb-plugin-bom/dist/history-api-D03tkdQR.js",
+          "packages/rxdb-plugin-bom/dist/history-loader-DLU2oaY8.js"
         ],
         "external": ["@aiao/rxdb", "rxjs"]
       },
       "reachable": {
-        "gzipBytes": 52634,
-        "rawBytes": 190554,
+        "gzipBytes": 52081,
+        "rawBytes": 189629,
         "files": [
           "packages/rxdb-plugin-bom/dist/testing/index.js",
-          "packages/rxdb-plugin-bom/dist/history-api-BR_oCm63.js",
-          "packages/rxdb-plugin-bom/dist/expansion-CrzpIB9x.js",
-          "packages/rxdb-plugin-bom/dist/resolver-BjDKp8Mm.js",
-          "packages/rxdb-plugin-bom/dist/resolver-engine-CY9NIXir.js",
-          "packages/rxdb-plugin-bom/dist/history-loader-CkWyh0jE.js",
-          "packages/rxdb-plugin-bom/dist/repository-CS9gC2Ir.js",
-          "packages/rxdb-plugin-bom/dist/explosion-DAuyDOiS.js",
-          "packages/rxdb-plugin-bom/dist/versions-9M5VsJZK.js"
+          "packages/rxdb-plugin-bom/dist/history-api-D03tkdQR.js",
+          "packages/rxdb-plugin-bom/dist/explosion-BbnTgSA3.js",
+          "packages/rxdb-plugin-bom/dist/expansion-CDENQKTR.js",
+          "packages/rxdb-plugin-bom/dist/resolver-BhGgpjuP.js",
+          "packages/rxdb-plugin-bom/dist/resolver-engine-K8Tep34-.js",
+          "packages/rxdb-plugin-bom/dist/versions-CrdUSdHP.js",
+          "packages/rxdb-plugin-bom/dist/view-items-BnBj0LJi.js",
+          "packages/rxdb-plugin-bom/dist/history-loader-DLU2oaY8.js"
         ],
         "external": ["@aiao/rxdb", "rxjs"]
       },
@@ -80,15 +79,15 @@
     },
     "angular": {
       "path": "dist/packages/rxdb-plugin-bom-angular/fesm2022/aiao-rxdb-plugin-bom-angular.mjs",
-      "entryGzipBytes": 4092,
+      "entryGzipBytes": 4091,
       "static": {
-        "gzipBytes": 4092,
+        "gzipBytes": 4091,
         "rawBytes": 22297,
         "files": ["dist/packages/rxdb-plugin-bom-angular/fesm2022/aiao-rxdb-plugin-bom-angular.mjs"],
         "external": ["@aiao/rxdb-plugin-bom", "@angular/core"]
       },
       "reachable": {
-        "gzipBytes": 4092,
+        "gzipBytes": 4091,
         "rawBytes": 22297,
         "files": ["dist/packages/rxdb-plugin-bom-angular/fesm2022/aiao-rxdb-plugin-bom-angular.mjs"],
         "external": ["@aiao/rxdb-plugin-bom", "@angular/core"]
@@ -130,7 +129,7 @@
       "withinBudget": true
     }
   },
-  "generatedAt": "2026-10-28T08:43:47.218Z",
+  "generatedAt": "2026-12-14T14:43:29.643Z",
   "method": "TypeScript AST遍历包内相对静态import/export及字面动态import；每文件gzip(level=6)求和，外部peer依赖另列",
-  "node": "v26.12.0"
+  "node": "v26.13.1"
 }

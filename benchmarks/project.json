@@ -10,9 +10,7 @@
       "cache": false,
       "dependsOn": [
         {
-          "projects": [
-            "rxdb-plugin-bom"
-          ],
+          "projects": ["rxdb-plugin-bom"],
           "target": "build"
         }
       ],
@@ -26,9 +24,7 @@
       "cache": false,
       "dependsOn": [
         {
-          "projects": [
-            "rxdb-plugin-bom"
-          ],
+          "projects": ["rxdb-plugin-bom"],
           "target": "build"
         }
       ],
@@ -42,15 +38,26 @@
       "cache": false,
       "dependsOn": [
         {
-          "projects": [
-            "rxdb-plugin-bom"
-          ],
+          "projects": ["rxdb-plugin-bom"],
           "target": "build"
         }
       ],
       "options": {
         "cwd": "benchmarks",
         "command": "node --experimental-strip-types bom.bench.ts"
+      }
+    },
+    "audit-bom-bundle": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "target": "build",
+          "projects": ["rxdb-plugin-bom", "rxdb-plugin-bom-angular", "rxdb-plugin-bom-react", "rxdb-plugin-bom-vue"]
+        }
+      ],
+      "options": {
+        "command": "node scripts/audit/bom-bundle.mjs"
       }
     }
   }
