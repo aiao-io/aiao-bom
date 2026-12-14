@@ -43,6 +43,17 @@ jobs:
       # 四包入口的 gzip 体积预算（50000 字节），复用上一步的 build 产物。
       - name: BOM bundle budget
         run: pnpm nx run benchmarks:audit-bom-bundle --output-style=static
+      # Windrose 快照由签入的 fixtures 离线生成，输出逐字节确定：重新生成后签入的 public/data 不得漂移。
+      - name: Windrose snapshot drift check
+        run: |
+          pnpm nx run aiao-bom:refresh-data --output-style=static
+          git diff --exit-code -- apps/aiao-bom/public/data
+      # 基准脚本的冒烟：每项 1 轮、照常校验结果，不判计时、不写报告（计时预算只在本机独占 CPU 上手动跑）。
+      - name: Benchmark smoke
+        run: >-
+          pnpm nx run-many -p benchmarks
+          -t benchmark-bom-smoke benchmark-bom-reach-smoke benchmark-bom-reach-prototype-smoke
+          --parallel=1 --output-style=static
       # Cloudflare Workers 部署配置与静态资源的离线校验，不需要账号凭据。
       - name: Cloudflare deploy dry run
         run: pnpm nx run aiao-bom:deploy-check --output-style=static
@@ -99,7 +110,8 @@ jobs:
         run: timeout 600 pnpm exec nx run aiao-bom-e2e:install-browsers --output-style=stream
       - name: E2E
         run: pnpm nx run-many -t e2e --parallel=1 --output-style=static
-      # 同一份构建产物经本地 wrangler dev（workerd）提供：SPA 深链、COOP/COEP 头与 WASM MIME。
+      # cloudflare/ 下 6 条部署冒烟用例：同一份构建产物经本地 wrangler dev（workerd）提供时的
+      # SPA 深链、COOP/COEP 头与 WASM MIME。
       - name: E2E on local Cloudflare Workers runtime
         run: pnpm nx run aiao-bom-e2e:e2e-cloudflare --output-style=static
       - name: Upload Playwright report
@@ -107,6 +119,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
-          # nxE2EPreset 在 TS solution 布局下把产物放在 {projectRoot}/test-output/playwright/{output,report}
-          path: apps/*-e2e/test-output/playwright/**
-          if-no-files-found: ignore
+          # 主 e2e：nxE2EPreset 在 TS solution 布局下写 {projectRoot}/test-output/playwright/{output,report,blob-report}；
+          # e2e-cloudflare：playwright.cloudflare.config.mts 写 {projectRoot}/test-output/playwright-cloudflare/{output,report}。
+          path: |
+            apps/aiao-bom-e2e/test-output/playwright/**
+            apps/aiao-bom-e2e/test-output/playwright-cloudflare/**
+          if-no-files-found: error
