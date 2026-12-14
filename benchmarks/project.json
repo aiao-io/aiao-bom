@@ -1,0 +1,57 @@
+{
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "//": "BOM 基准，2026-12-14 随 BOM 插件从 aiao-io/rxdb 的 benchmarks/ 迁入；@aiao/rxdb、@aiao/rxdb-adapter-pglite 来自 npm。",
+  "name": "benchmarks",
+  "projectType": "application",
+  "sourceRoot": "benchmarks",
+  "targets": {
+    "benchmark-bom-reach-prototype": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": [
+            "rxdb-plugin-bom"
+          ],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "cwd": "benchmarks",
+        "command": "node --expose-gc --experimental-strip-types bom-reach.bench.ts --reach-prototype"
+      }
+    },
+    "benchmark-bom-reach": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": [
+            "rxdb-plugin-bom"
+          ],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "cwd": "benchmarks",
+        "command": "node --expose-gc --experimental-strip-types bom-reach.bench.ts"
+      }
+    },
+    "benchmark-bom": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": [
+            "rxdb-plugin-bom"
+          ],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "cwd": "benchmarks",
+        "command": "node --experimental-strip-types bom.bench.ts"
+      }
+    }
+  }
+}

@@ -344,6 +344,9 @@ importers:
         specifier: https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994
         version: https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994
     devDependencies:
+      '@aiao/rxdb-plugin-bom':
+        specifier: workspace:*
+        version: link:packages/rxdb-plugin-bom
       '@analogjs/vite-plugin-angular':
         specifier: ^3.1.0
         version: 3.1.0(@angular/build@22.3.1(da954455fd63a1a4c6a5587ef3e12e1f))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
