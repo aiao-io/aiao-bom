@@ -195,7 +195,8 @@ function checkInheritedAc(file, entry, byId, errors) {
 export const RXDB_STORY_INDEX = 'requirements/external/rxdb-platform-stories.json';
 
 /**
- * 读取 rxdb 平台故事镜像索引里的故事 ID；索引不存在时返回空集。
+ * 读取 rxdb 平台故事镜像索引里的故事 ID。索引是门禁的必需输入：缺失或格式不对都记一条错误，
+ * 本次不再用它补充平台故事（门禁因这条错误失败，不会静默放行）。
  * @param {string} workspaceRoot 仓库根目录。
  * @param {string[]} errors 错误收集器。
  */
@@ -204,8 +205,11 @@ async function mirroredPlatformIds(workspaceRoot, errors) {
   try {
     text = await readFile(path.join(workspaceRoot, RXDB_STORY_INDEX), 'utf8');
   } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
+    if (error.code !== 'ENOENT') throw error;
+    errors.push(
+      `${RXDB_STORY_INDEX}: 镜像索引不存在，用 node scripts/audit/rxdb-platform-stories.mjs --rxdb <rxdb 检出> --ref <提交> 生成`
+    );
+    return [];
   }
   const index = JSON.parse(text);
   const valid = Array.isArray(index) && index.every(entry => /^US-\d{3}$/.test(entry?.id));

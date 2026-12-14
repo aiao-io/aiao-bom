@@ -60,8 +60,12 @@ function main() {
   const root = path.resolve(import.meta.dirname, '../..');
   const target = path.join(root, INDEX_FILE);
   mkdirSync(path.dirname(target), { recursive: true });
-  writeFileSync(target, `${JSON.stringify(buildIndex(files, sha), null, 2)}\n`);
-  console.log(`${INDEX_FILE}: ${files.length} 条（aiao-io/rxdb@${sha}）`);
+  const index = buildIndex(files, sha);
+  writeFileSync(target, `${JSON.stringify(index, null, 2)}\n`);
+  console.log(
+    `${INDEX_FILE}: ${index.length} 条故事（读入 ${files.length} 个 US-*.md，` +
+      `${files.length - index.length} 个无 frontmatter 的辅助材料不计入；aiao-io/rxdb@${sha}）`
+  );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

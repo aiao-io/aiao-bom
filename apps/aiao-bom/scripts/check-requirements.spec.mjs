@@ -46,6 +46,10 @@ async function fixture(t) {
   const appRoot = path.join(workspaceRoot, 'apps/aiao-bom');
   const files = {
     'requirements/stories/domain/US-525-x.md': '---\nid: US-525\nstatus: Done\n---\n',
+    // 门禁要求镜像索引必须存在；fixture 显式给一份不含 US-525 的索引，本地故事仍是 US-525 的来源。
+    'requirements/external/rxdb-platform-stories.json': JSON.stringify([
+      { id: 'US-001', title: '定义数据模型', path: 'requirements/stories/core/US-001-x.md', url: 'https://x' }
+    ]),
     'apps/aiao-bom/README.md': '# BOM 应用\n',
     'apps/aiao-bom/requirements/stories/platform/BOM-US-001-workspace.md': story('BOM-US-001'),
     'apps/aiao-bom/requirements/epics/BOM-EPIC-001.md':
@@ -189,6 +193,15 @@ test('capabilities 也认 rxdb 平台故事镜像索引里的故事', async t =>
   assert.deepEqual((await checkRequirements(f)).errors, []);
   await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[rxdb:US-031]'));
   assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: rxdb:US-031/);
+});
+
+test('rxdb 平台故事镜像索引缺失时明确报错，不当成空集', async t => {
+  const f = await fixture(t);
+  await rm(path.join(f.workspaceRoot, 'requirements/external/rxdb-platform-stories.json'));
+  assert.match(
+    (await checkRequirements(f)).errors.join('\n'),
+    /requirements\/external\/rxdb-platform-stories\.json: 镜像索引不存在/
+  );
 });
 
 test('rxdb 平台故事镜像索引格式错误时阻断', async t => {
