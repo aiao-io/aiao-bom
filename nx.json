@@ -116,7 +116,7 @@
       }
     },
     "version": {
-      "conventionalCommits": true,
+      "currentVersionResolver": "disk",
       "preVersionCommand": "pnpm nx run-many -t build --projects='packages/*'",
       "generatorOptions": {
         "updateDependents": "auto"
@@ -131,7 +131,10 @@
     },
     "lint": {
       "cache": true,
-      "inputs": ["default", "^production"]
+      "inputs": ["default", "^production"],
+      "options": {
+        "max-warnings": 0
+      }
     },
     "test": {
       "cache": true,

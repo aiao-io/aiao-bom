@@ -47,7 +47,8 @@ jobs:
       - name: Windrose snapshot drift check
         run: |
           pnpm nx run aiao-bom:refresh-data --output-style=static
-          git diff --exit-code -- apps/aiao-bom/public/data
+          # windrose.json 是约 5MB 的单行 JSON，漂移时只列文件与行数统计，不把整行打进日志。
+          git diff --exit-code --stat -- apps/aiao-bom/public/data
       # 基准脚本的冒烟：每项 1 轮、照常校验结果，不判计时、不写报告（计时预算只在本机独占 CPU 上手动跑）。
       - name: Benchmark smoke
         run: >-
@@ -94,6 +95,34 @@ jobs:
       - name: Test against PostgreSQL
         run: pnpm nx run rxdb-plugin-bom:test-pg --output-style=static
 
+  rxdb-story-index:
+    name: rxdb platform story index
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # requirements/external/rxdb-platform-stories.json 冻结在这个 rxdb 提交；改 SHA 必须同时重新生成索引。
+      RXDB_SHA: 3e75ddd35af44a056dc4794555642fde17c15e35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # aiao-io/rxdb 是公开仓库。只取固定提交的 requirements/stories，其余文件不下载。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aiao-io/rxdb
+          ref: ${{ env.RXDB_SHA }}
+          path: .rxdb-src
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: requirements/stories
+          persist-credentials: false
+      # 生成脚本只依赖 node 内置模块，不需要安装依赖。
+      - name: Regenerate the index and check for drift
+        run: |
+          node scripts/audit/rxdb-platform-stories.mjs --rxdb .rxdb-src --ref "$RXDB_SHA"
+          git diff --exit-code --stat -- requirements/external
+
   e2e:
     name: e2e
     needs: main
@@ -114,14 +143,20 @@ jobs:
       # SPA 深链、COOP/COEP 头与 WASM MIME。
       - name: E2E on local Cloudflare Workers runtime
         run: pnpm nx run aiao-bom-e2e:e2e-cloudflare --output-style=static
-      - name: Upload Playwright report
+      # 两份报告各用一个上传步骤：upload-artifact 把多个 path 合并计数，合在一步里只有两份都缺才会失败。
+      - name: Upload Playwright report (e2e)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
-          # 主 e2e：nxE2EPreset 在 TS solution 布局下写 {projectRoot}/test-output/playwright/{output,report,blob-report}；
-          # e2e-cloudflare：playwright.cloudflare.config.mts 写 {projectRoot}/test-output/playwright-cloudflare/{output,report}。
-          path: |
-            apps/aiao-bom-e2e/test-output/playwright/**
-            apps/aiao-bom-e2e/test-output/playwright-cloudflare/**
+          # nxE2EPreset 在 TS solution 布局下写 {projectRoot}/test-output/playwright/{output,report,blob-report}
+          path: apps/aiao-bom-e2e/test-output/playwright/**
+          if-no-files-found: error
+      - name: Upload Playwright report (e2e-cloudflare)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-report-cloudflare
+          # playwright.cloudflare.config.mts 写 {projectRoot}/test-output/playwright-cloudflare/{output,report}
+          path: apps/aiao-bom-e2e/test-output/playwright-cloudflare/**
           if-no-files-found: error

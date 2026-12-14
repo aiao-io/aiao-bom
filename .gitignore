@@ -76,3 +76,6 @@ vitest.config.*.timestamp*
 **/.nx/workspace-data
 .nx/polygraph
 .nx/migrate-runs
+
+# CI 的 rxdb-story-index job 在这里检出 aiao-io/rxdb 的 requirements/stories
+.rxdb-src/
