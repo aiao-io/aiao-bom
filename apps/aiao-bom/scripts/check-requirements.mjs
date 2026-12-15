@@ -267,22 +267,41 @@ async function checkCapabilities(stories, workspaceRoot, errors) {
 
 /** 指向 aiao-io/rxdb 文件的绝对链接只能钉在这些登记过的提交上（相对仓库根）。 */
 export const RXDB_PINNED_COMMITS = 'requirements/external/rxdb-pinned-commits.json';
+/** URL 主体允许的字符：RFC 3986 里的 ASCII 字符。任何非 ASCII（全角标点、CJK 括号引号、“”‘’、中文正文）都让 URL 截止。 */
+const URL_CHAR = String.raw`[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]`;
+
 /**
- * 需求文档里任何指向 aiao-io/rxdb 的 URL（不区分大小写、不限写法：行内、引用式、尖括号、裸 URL）。
- * 只吃 URL 里会出现的 ASCII 字符：全角标点、CJK 括号引号、`)`、`]`、`>`、引号、反引号都在链接之外。
+ * 需求文档里任何指向 aiao-io/rxdb 的 URL（不区分大小写、不限写法：行内、引用式、尖括号、裸 URL），分词参照 GFM 自动链接：
+ * - 开头前面不能是字母数字，也不能是「字母数字 + 下划线」（`_https://…` 照扫，`foo_https://…` 不扫）；
+ * - 主体只吃 URL_CHAR，遇到非 ASCII、空白、`<` `>` `` ` `` `"` 截止；遇到下一个 `http(s)://` 也截止，相连的 URL 各自检查；
+ * - 结尾标点与不配对的括号由 trimRxdbUrl 去掉。
  */
-const RXDB_URL =
-  /https?:\/\/(?:github\.com|raw\.githubusercontent\.com)\/aiao-io\/rxdb(?![\w-])[\w\-.~:/?#@!$&*+,;=%]*/gi;
+const RXDB_URL = new RegExp(
+  String.raw`(?<![A-Za-z0-9]_*)https?:\/\/(?:github\.com|raw\.githubusercontent\.com)\/aiao-io\/rxdb(?![A-Za-z0-9_-])(?:(?!https?:\/\/)${URL_CHAR})*`,
+  'gi'
+);
 
-/** 裸 URL 后面跟的句读与 markdown 强调符号（`.` `,` `;` `:` `!` `?` `*` `_` `~`）不属于链接。 */
-const TRAILING = /[.,;:!?*_~]+$/;
+/** 结尾反复去掉的 ASCII 标点。 */
+const TRAILING_PUNCTUATION = `.,;:!?*_'"`;
+
+const count = (text, char) => text.split(char).length - 1;
 
 /**
- * 去掉结尾标点后的 URL；分类与报错用的都是它。
+ * 去掉结尾标点后的 URL；分类与报错用的都是它。`.` `,` `;` `:` `!` `?` `*` `_` `'` `"` 反复去掉；
+ * `)`、`]` 只在 URL 里没有对应的左括号时去掉（GFM 的括号配平），URL 里合法的 `(...)` 不受影响。
  * @param {string} match RXDB_URL 匹配到的原文
  * @returns {string} 链接本身
  */
-export const trimRxdbUrl = match => match.replace(TRAILING, '');
+export function trimRxdbUrl(match) {
+  let url = match;
+  for (;;) {
+    const last = url.at(-1);
+    const unbalanced =
+      (last === ')' && count(url, '(') < count(url, ')')) || (last === ']' && count(url, '[') < count(url, ']'));
+    if (!TRAILING_PUNCTUATION.includes(last) && !unbalanced) return url;
+    url = url.slice(0, -1);
+  }
+}
 
 /**
  * 把一个指向 aiao-io/rxdb 的 URL 归类。
