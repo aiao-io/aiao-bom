@@ -8,20 +8,22 @@
  * 1. 逐行预处理（行号不变）：解码 HTML 字符实体（命名与数字，含不带分号的旧式写法），`\` 换成 `/`，`%XX` 里属于
  *    ASCII 字母、数字、`-._~` 的解码回原字符。只在副本上扫描，报错显示原文片段。
  * 2. 找出每一处 `github.com`、`www.github.com`、`raw.githubusercontent.com`（不区分大小写，按位置逐个查找，不用正则，
- *    一处不会吞掉另一处）：主机前面不能是字母、数字、`.`、`-`；后面紧跟 `/aiao-io/rxdb`，再往后不能是仓库名字符
- *    （排除 `rxdb-test`、`rxdb.git`）。协议有无都算。
- * 3. 从 `/aiao-io/rxdb` 之后最多读 4 个路径段，段内字符限 `[A-Za-z0-9._~!$&*+,;=:@%-]`，遇到别的字符就停。
- * 4. 判定见 classifySegments：出现 `.` / `..` 段报错（读到的段之外、到空白或 `<` 为止的剩余文字里出现也算，比规格只看
- *    前 4 段更严）；仓库根放行；文件引用要钉 ref；放行页面按白名单写死段数；其余报错。
+ *    一处不会吞掉另一处）：主机前面不能是字母、数字、`.`、`-`；后面是 `/+aiao-io/+rxdb`（GitHub 对多个斜杠照样返回
+ *    200），再往后不能是仓库名字符（排除 `rxdb-test`、`rxdb.git`）。协议有无都算。
+ * 3. 从仓库之后读路径段，直到边界字符：`/` 分段（连续的 `/` 折叠成一个），空白、`?`、`#` 与 ASCII 定界符
+ *    ``< > " ' ` ( ) [ ] { } |`` 结束。段里允许非 ASCII 与 `%`，判定前对每段做百分号解码。最后一段末尾的 ASCII 句读
+ *    （`.` `,` `;` `:` `!` `*`，GitHub 渲染时也会去掉）不算进段。
+ * 4. 判定见 classifySegments：整条路径（以及读到边界之后、到空白或 `<` 为止的剩余文字）里出现 `.` / `..` 段就报错；
+ *    仓库根放行；文件引用要钉 ref；放行页面按白名单写死段数；其余报错（段里带非 ASCII 的，提示在 URL 后加空格）。
  */
 
 import { decodeHTML } from 'entities';
 
 const HOSTS = ['github.com', 'raw.githubusercontent.com'];
-const REPO_PATH = '/aiao-io/rxdb';
+const OWNER = 'aiao-io';
+const REPO = 'rxdb';
 const SHA = /^[0-9a-f]{40}$/;
-const MAX_SEGMENTS = 4;
-/** `pull/<N>` 后面允许的子页；`actions/runs/<N>` 后面允许的子页（只读到第 4 段，再往后不看）。 */
+/** `pull/<N>` 后面允许的子页；`actions/runs/<N>` 后面允许的子页。 */
 const PULL_SUBPAGES = new Set(['files', 'commits', 'checks']);
 const RUN_SUBPAGES = new Set(['job', 'attempts']);
 const FILE_KINDS = new Set(['blob', 'tree', 'raw', 'blame']);
@@ -29,7 +31,10 @@ const FILE_KINDS = new Set(['blob', 'tree', 'raw', 'blame']);
 const isAlnum = char => (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') || (char >= '0' && char <= '9');
 const isHostBoundary = char => char === undefined || !(isAlnum(char) || char === '.' || char === '-');
 const isRepoNameChar = char => char !== undefined && (isAlnum(char) || char === '.' || char === '_' || char === '-');
-const isSegmentChar = char => char !== undefined && (isAlnum(char) || '._~!$&*+,;=:@%-'.includes(char));
+/** 路径段的边界字符：分段的 `/`，以及结束整条路径的空白、`?`、`#` 与 ASCII 定界符。 */
+const isPathEnd = char => char === undefined || /\s/.test(char) || '?#<>"\'`()[]{}|'.includes(char);
+const isSegmentChar = char => char !== '/' && !isPathEnd(char);
+const NON_ASCII = /[^\0-\x7f]/;
 const UNRESERVED = /^[A-Za-z0-9\-._~]$/;
 const ENTITY = /&(?:#[0-9]+;?|#[xX][0-9A-Fa-f]+;?|[A-Za-z][A-Za-z0-9]*;?)/y;
 const PERCENT = /%([0-9A-Fa-f]{2})/y;
@@ -73,10 +78,10 @@ export function decodeLine(line) {
 /**
  * 判定 `/aiao-io/rxdb` 之后读到的路径段。
  * @param {'github.com' | 'raw.githubusercontent.com'} host 主机（www. 已去掉）
- * @param {string[]} segments 最多 4 段
+ * @param {string[]} segments 百分号解码后的全部路径段（空段已折叠）
  * @param {{ placeholder: boolean, dot?: boolean }} options placeholder：ref 位置是 `<…>` 或 `XXX` 这样的模板占位符；
- *   dot：读到的段或其后的剩余文字里出现了 `.` / `..` 段
- * @returns {{ kind: 'allowed' } | { kind: 'file', ref: string, placeholder: boolean } | { kind: 'dot' } | { kind: 'unknown' }} 判定
+ *   dot：读到边界之后的剩余文字里出现了 `.` / `..` 段
+ * @returns {{ kind: 'allowed' } | { kind: 'file', ref: string, placeholder: boolean } | { kind: 'dot' } | { kind: 'unknown', nonAscii: boolean }} 判定
  */
 export function classifySegments(host, segments, { placeholder, dot = false }) {
   if (dot || segments.some(segment => segment === '.' || segment === '..')) return { kind: 'dot' };
@@ -93,37 +98,72 @@ export function classifySegments(host, segments, { placeholder, dot = false }) {
     second === 'runs' &&
     /^\d+$/.test(third ?? '') &&
     (fourth === undefined || RUN_SUBPAGES.has(fourth));
-  return pull || issue || commit || run ? { kind: 'allowed' } : { kind: 'unknown' };
+  if (pull || issue || commit || run) return { kind: 'allowed' };
+  return { kind: 'unknown', nonAscii: segments.some(segment => NON_ASCII.test(segment)) };
 }
 
 /** 一段文字里有没有 `.` / `..` 路径段（`%2e` 已在预处理里解码）。 */
 const DOT_SEGMENT = /(?:^|\/)\.\.?(?:\/|$)/;
-/** 读到的路径末尾跟着的句读（如 `…/pull/275.`）不算进最后一段。 */
+/** 最后一段末尾的句读（如 `…/pull/275.`）不算进段。 */
 const TRAILING_PUNCTUATION = /[.,;:!*]+$/;
 
+const percentDecode = segment => {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+};
+
+/** 跳过从 at 起的一个或多个 `/`；没有 `/` 时返回 -1。 */
+const skipSlashes = (text, at) => {
+  let next = at;
+  while (text[next] === '/') next += 1;
+  return next === at ? -1 : next;
+};
+
 /**
- * 从 start 起读最多 4 个路径段；返回段、读到的位置、ref 位置是否是占位符，以及读到的段或其后到空白 / `<` 为止的
- * 剩余文字里是否出现了点段（`…/pull/275，/../../blob/main/a.md`、超过 4 段之后的 `/../..` 都会被浏览器归一化成别的路径）。
+ * 从 start 起读路径段直到边界；返回百分号解码后的段、读到的位置、ref 位置是否是占位符，以及读到边界之后、到空白或
+ * `<` 为止的剩余文字里是否出现点段（`…/pull/275(/../../blob/main/a.md` 这类，浏览器会归一化成别的路径）。
  */
 function readSegments(text, start) {
   const segments = [];
   let at = start;
   let placeholder = false;
-  while (text[at] === '/' && segments.length < MAX_SEGMENTS) {
-    let end = at + 1;
+  for (let next = skipSlashes(text, at); next !== -1; next = skipSlashes(text, at)) {
+    // 模板里 ref 写成 `<…>`：`/` 后面紧跟 `<`，这一段记成空的占位符
+    if (text[next] === '<') {
+      placeholder = true;
+      segments.push('');
+      at = next;
+      break;
+    }
+    let end = next;
     while (isSegmentChar(text[end])) end += 1;
-    const segment = text.slice(at + 1, end);
-    // 模板里 ref 写成 `<…>` 时段是空的、紧跟 `<`；或者写成 XXX
-    if ((segment === '' && text[end] === '<') || /^X{3,}$/.test(segment)) placeholder = true;
-    segments.push(segment);
+    if (end === next) break;
+    segments.push(text.slice(next, end));
     at = end;
   }
   const rest = text.slice(at).split(/[\s<]/)[0];
-  const dot = segments.some(segment => segment === '.' || segment === '..') || DOT_SEGMENT.test(rest);
-  if (segments.length > 0) segments[segments.length - 1] = segments.at(-1).replace(TRAILING_PUNCTUATION, '');
-  // 结尾的 `/`（如 `pull/275/`）不算一段
-  while (!placeholder && segments.at(-1) === '') segments.pop();
-  return { segments, end: at, placeholder, dot };
+  // 点段在去掉结尾句读之前判定，`pull/275/.` 不能因为去掉 `.` 而放过
+  const dot =
+    segments.map(percentDecode).some(segment => segment === '.' || segment === '..') || DOT_SEGMENT.test(rest);
+  if (!placeholder && segments.length > 0) {
+    segments[segments.length - 1] = segments.at(-1).replace(TRAILING_PUNCTUATION, '');
+    if (segments.at(-1) === '') segments.pop();
+  }
+  const decoded = segments.map(percentDecode);
+  if (decoded.some(segment => /^X{3,}$/.test(segment))) placeholder = true;
+  return { segments: decoded, end: at, placeholder, dot };
+}
+
+/** 从 at 起匹配 `/+aiao-io/+rxdb`（不区分大小写），返回仓库名之后的位置；不匹配返回 -1。 */
+function repoEnd(lower, at) {
+  const owner = skipSlashes(lower, at);
+  if (owner === -1 || lower.slice(owner, owner + OWNER.length) !== OWNER) return -1;
+  const repo = skipSlashes(lower, owner + OWNER.length);
+  if (repo === -1 || lower.slice(repo, repo + REPO.length) !== REPO) return -1;
+  return isRepoNameChar(lower[repo + REPO.length]) ? -1 : repo + REPO.length;
 }
 
 /**
@@ -152,8 +192,8 @@ export function findRxdbReferences(text) {
     const { text: decoded, origin } = decodeLine(original);
     const lower = decoded.toLowerCase();
     for (const { host, start, pathStart } of hostOccurrences(lower)) {
-      const afterRepo = pathStart + REPO_PATH.length;
-      if (lower.slice(pathStart, afterRepo) !== REPO_PATH || isRepoNameChar(lower[afterRepo])) continue;
+      const afterRepo = repoEnd(lower, pathStart);
+      if (afterRepo === -1) continue;
       const { segments, end, placeholder, dot } = readSegments(decoded, afterRepo);
       const snippet = original.slice(origin[start][0], origin[end - 1][1]);
       references.push({ line: index + 1, snippet, verdict: classifySegments(host, segments, { placeholder, dot }) });

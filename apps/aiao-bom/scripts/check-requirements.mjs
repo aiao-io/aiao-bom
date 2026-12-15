@@ -279,7 +279,9 @@ function rxdbReferenceProblem({ verdict, snippet }, { shas, template }) {
     return `aiao-io/rxdb 链接里有 . 或 .. 路径段，会伪装成别的页面 → ${snippet}；去掉 . / .. 段，直接写目标路径`;
   }
   if (verdict.kind === 'unknown') {
-    return `无法识别的 aiao-io/rxdb 链接写法 → ${snippet}；文件引用写成 blob|tree|raw|blame/<登记的 40 位 SHA>/…，页面只放行${RXDB_ALLOWED_PAGES}`;
+    const spacing =
+      verdict.nonAscii ? '；URL 后面紧跟的文字被读进了路径（GitHub 也会把它并进链接），在 URL 后加空格' : '';
+    return `无法识别的 aiao-io/rxdb 链接写法 → ${snippet}；文件引用写成 blob|tree|raw|blame/<登记的 40 位 SHA>/…，页面只放行${RXDB_ALLOWED_PAGES}${spacing}`;
   }
   if (verdict.kind !== 'file' || (template && verdict.placeholder)) return undefined;
   if (!/^[0-9a-f]{40}$/.test(verdict.ref)) {

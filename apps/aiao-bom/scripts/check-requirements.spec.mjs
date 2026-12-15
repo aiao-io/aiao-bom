@@ -422,7 +422,7 @@ test('解析器对不上 GitHub 渲染的六类写法都扫到：未闭合的 [�
     unpinnedAt(3, 'github.com/%61iao-io/%72xdb/blob/main/p.md')
   ]);
   assert.deepEqual(await errorsOf(t, 'https://github.com/aiao-io/rxdb/pull/275，/../../blob/main/a.md'), [
-    dotAt(3, 'github.com/aiao-io/rxdb/pull/275')
+    dotAt(3, 'github.com/aiao-io/rxdb/pull/275，/../../blob/main/a.md')
   ]);
 });
 
@@ -466,7 +466,7 @@ test('相邻链接、徽章、一行多个 URL、YAML 列表、代码块与行�
   assert.deepEqual((await checkRequirements(f)).errors, [unpinnedAt(3)]);
 });
 
-test('合法写法不误报：相邻 pull 链接、仓库根、pull/275，已合并、白名单子页、commit、actions 运行', async t => {
+test('合法写法不误报：相邻 pull 链接、仓库根、URL 后加了空格、白名单子页、commit、actions 运行、空段折叠', async t => {
   assert.deepEqual(
     await errorsOf(
       t,
@@ -474,12 +474,13 @@ test('合法写法不误报：相邻 pull 链接、仓库根、pull/275，已合
         '[a](https://github.com/aiao-io/rxdb/pull/1)[b](https://github.com/aiao-io/rxdb/pull/2)',
         'https://github.com/aiao-io/rxdb/pull/1 https://github.com/aiao-io/rxdb/pull/2',
         '[仓库](https://github.com/aiao-io/rxdb) https://github.com/aiao-io/rxdb?tab=readme https://github.com/aiao-io/rxdb#readme 仓库 https://github.com/aiao-io/rxdb。',
-        'https://github.com/aiao-io/rxdb/pull/275，已合并到 main',
-        '“https://github.com/aiao-io/rxdb/pull/275”（https://github.com/aiao-io/rxdb/issues/12）里',
+        'https://github.com/aiao-io/rxdb/pull/275 已合并到 main',
+        '“https://github.com/aiao-io/rxdb/pull/275 ”（https://github.com/aiao-io/rxdb/issues/12 ）里',
         'https://github.com/aiao-io/rxdb/pull/275/files https://github.com/aiao-io/rxdb/pull/275/commits/ https://github.com/aiao-io/rxdb/pull/275#discussion',
         `https://github.com/aiao-io/rxdb/commit/${'d'.repeat(40)}.`,
         '见 https://github.com/aiao-io/rxdb/pull/275. 与 https://github.com/aiao-io/rxdb/issues/9, 以及 https://github.com/aiao-io/rxdb/pull/275/files;',
         'https://github.com/aiao-io/rxdb/actions/runs/123 https://github.com/aiao-io/rxdb/actions/runs/123/job/456',
+        'https://github.com/aiao-io/rxdb/pull//275 https://github.com//aiao-io//rxdb',
         `https://github.com/aiao-io/rxdb/blob/${SHA}/docs/a(1).md https://github.com/aiao-io/rxdb/blob/${SHA}/%E9%9C%80%E6%B1%82.md https://github.com/aiao-io/rxdb/blob/${SHA}/需求.md`
       ].join('\n')
     ),
@@ -514,7 +515,7 @@ test('不认识的页面一律报无法识别（fail closed），段数按白名
     [`commit/${'d'.repeat(40)}/x`, `commit/${'d'.repeat(40)}/x`],
     ['actions/runs/123/logs', 'actions/runs/123/logs'],
     ['wiki', 'wiki'],
-    ['pull//275', 'pull//275']
+    ['pull/%E4', 'pull/%E4']
   ]) {
     assert.deepEqual(
       await errorsOf(t, `https://github.com/aiao-io/rxdb/${path}`),
@@ -525,6 +526,41 @@ test('不认识的页面一律报无法识别（fail closed），段数按白名
   // 文件引用缺 ref 也不放行
   assert.deepEqual(await errorsOf(t, 'https://github.com/aiao-io/rxdb/blob'), [
     unpinnedAt(3, 'github.com/aiao-io/rxdb/blob')
+  ]);
+});
+
+// P 补充（bom#3 第三轮）：owner / repo 之间允许多个斜杠、空段折叠、段内读到边界字符为止（允许非 ASCII）、点段覆盖整条路径。
+test('owner、repo 之间的多个斜杠与路径里的空段都折叠后判定', async t => {
+  for (const url of [
+    'https://github.com//aiao-io//rxdb/blob/main/a.md',
+    'https://github.com/aiao-io//rxdb/tree/main',
+    'https://github.com/aiao-io/rxdb//blob/main/a.md',
+    'https://raw.githubusercontent.com//aiao-io/rxdb//main/a.md'
+  ]) {
+    const errors = await errorsOf(t, url);
+    assert.equal(errors.length, 1, url);
+    assert.match(errors[0], /指向 aiao-io\/rxdb 的文件引用没有钉 40 位提交 SHA/, url);
+  }
+});
+
+test('段里允许非 ASCII：pull/275，已合并 不是纯数字，报无法识别并提示加空格；中文后面的 /../.. 照样是点段', async t => {
+  const hint = '；URL 后面紧跟的文字被读进了路径（GitHub 也会把它并进链接），在 URL 后加空格';
+  for (const [body, snippet] of [
+    ['https://github.com/aiao-io/rxdb/pull/275，已合并到 main', 'github.com/aiao-io/rxdb/pull/275，已合并到'],
+    ['“https://github.com/aiao-io/rxdb/pull/275”', 'github.com/aiao-io/rxdb/pull/275”'],
+    ['（https://github.com/aiao-io/rxdb/issues/12）里', 'github.com/aiao-io/rxdb/issues/12）里']
+  ]) {
+    assert.deepEqual(await errorsOf(t, body), [unknownAt(3, snippet) + hint], body);
+  }
+  assert.deepEqual(await errorsOf(t, 'https://github.com/aiao-io/rxdb/pull/275中/../../blob/main/a.md'), [
+    dotAt(3, 'github.com/aiao-io/rxdb/pull/275中/../../blob/main/a.md')
+  ]);
+  assert.deepEqual(
+    await errorsOf(t, `https://github.com/aiao-io/rxdb/blob/${SHA}/a/b/c/../../../../../blob/main/z.md`),
+    [dotAt(3, `github.com/aiao-io/rxdb/blob/${SHA}/a/b/c/../../../../../blob/main/z.md`)]
+  );
+  assert.deepEqual(await errorsOf(t, `https://github.com/aiao-io/rxdb/blob/${SHA}/%E9%9C%80/%2E%2E/%2e/x.md`), [
+    dotAt(3, `github.com/aiao-io/rxdb/blob/${SHA}/%E9%9C%80/%2E%2E/%2e/x.md`)
   ]);
 });
 

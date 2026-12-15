@@ -96,14 +96,16 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   `github.com/aiao-io/rxdb` or `raw.githubusercontent.com/aiao-io/rxdb` in both requirement trees (templates,
   frontmatter and code blocks included), whatever the notation and whether or not GitHub renders it as a link. Each
   line is decoded first (HTML entities, `\` → `/`, unreserved `%XX`), then every occurrence is found by position
-  (`www.`, no scheme and `//` count; `rxdb-test` and `notgithub.com` do not) and judged on at most four path
-  segments after the repository; errors name the file, line, the original text and a fix. File references (`blob` /
+  (`www.`, no scheme, `//` and repeated slashes between owner and repo count; `rxdb-test` and `notgithub.com` do
+  not) and judged on the path segments up to whitespace, `?`, `#` or an ASCII delimiter (empty segments folded,
+  non-ASCII allowed inside a segment, each segment percent-decoded); errors name the file, line, the original text and a fix. File references (`blob` /
   `tree` / `raw` / `blame`, and raw.githubusercontent.com; `tree/<ref>` without a path included) must be pinned to a
   commit listed in `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); only templates may use
   a `<…>` / `XXX` placeholder ref. The repository root, `pull/<N>` (and its `files` / `commits` / `checks` pages),
   `issues/<N>`, `commit/<40-char SHA>` and `actions/runs/<N>` (and `job` / `attempts`) are allowed with a fixed
-  number of segments; `.` / `..` segments (including `%2e%2e` and a `/../..` right after the segments read) and
-  anything else fail. The path inside the commit is not verified. This replaced an extraction that mimicked GitHub's
+  number of segments; `.` / `..` anywhere in the path (including `%2e%2e`) and anything else fail. A URL followed
+  directly by Chinese text, such as `…/pull/275，已合并`, fails as unrecognized with a hint to add a space (GitHub
+  folds those characters into the link as well). The path inside the commit is not verified. This replaced an extraction that mimicked GitHub's
   rendering with a GFM parser: it missed unclosed `[`, bare URLs in HTML blocks, entity-encoded or backslashed
   hrefs, `srcset`, percent-encoded owners and `/../..` after a cut-off URL.
 
