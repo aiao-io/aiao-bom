@@ -1,0 +1,47 @@
+name: '💬 Question'
+description: 'Ask about usage, compatibility, or design of the BOM packages or the BOM workbench'
+title: '[Question]: '
+labels: ['question']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the package READMEs under [packages/](https://github.com/aiao-io/aiao-bom/tree/main/packages), the
+        [RxDB documentation](https://rxdb.aiao.io/) and [existing issues](https://github.com/aiao-io/aiao-bom/issues) before submitting.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Describe your goal, current behavior, and expected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Environment and context
+      description: Include the package, framework, adapter, runtime, and versions.
+      value: |
+        - @aiao/rxdb-plugin-bom* version:
+        - @aiao/rxdb version:
+        - Framework (Angular/React/Vue and version):
+        - Storage adapter:
+        - Runtime (browser / Node):
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal example
+      description: If applicable, provide runnable code, a repository, or error logs.
+      render: shell
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I read the relevant documentation and searched existing issues.
+          required: true

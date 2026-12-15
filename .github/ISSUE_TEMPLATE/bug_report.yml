@@ -1,0 +1,76 @@
+name: '🐛 Bug report'
+description: 'Report a reproducible defect in the BOM packages or the BOM workbench'
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Reproduction steps and environment details help us investigate quickly.
+        Search [existing issues](https://github.com/aiao-io/aiao-bom/issues) before submitting to avoid duplicates.
+        Problems in `@aiao/rxdb` itself or its adapters belong in [aiao-io/rxdb](https://github.com/aiao-io/rxdb/issues).
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected package or app
+      options:
+        - '@aiao/rxdb-plugin-bom'
+        - '@aiao/rxdb-plugin-bom-angular'
+        - '@aiao/rxdb-plugin-bom-react'
+        - '@aiao/rxdb-plugin-bom-vue'
+        - BOM workbench (apps/aiao-bom)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the current behavior and the behavior you expected.
+      placeholder: Resolving a BOM with a substitute group throws Y, but the expected result is Z.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest reproduction code or set of steps. A repository link is welcome.
+      placeholder: |
+        1. Install rxDBPluginBom with the PGlite adapter ...
+        2. Load a header with ...
+        3. Call explodeBom ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include package versions, runtime, framework and storage adapter.
+      value: |
+        - @aiao/rxdb-plugin-bom* version:
+        - @aiao/rxdb version:
+        - Framework (Angular/React/Vue and version):
+        - Storage adapter (wa-sqlite / PGlite / PostgreSQL):
+        - Runtime (browser / Node and version):
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      description: Paste relevant console output or the stack trace.
+      render: shell
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and confirmed this is not a duplicate.
+          required: true
+        - label: I included reproduction steps or a minimal reproduction.
+          required: true

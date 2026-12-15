@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Usage and design questions / 使用与设计问题
+    url: https://github.com/aiao-io/aiao-bom/issues/new?template=question.yml
+    about: Ask a question about the BOM packages or the workbench in English or Chinese. 欢迎用中文或英文提问。
+  - name: 📖 Aiao RxDB documentation / RxDB 文档
+    url: https://rxdb.aiao.io/
+    about: The BOM packages are RxDB plugins; installation, adapters and framework bindings are documented there.
+  - name: 🧩 Issues in RxDB itself / RxDB 本身的问题
+    url: https://github.com/aiao-io/rxdb/issues
+    about: Report problems in @aiao/rxdb, its adapters or other plugins in the aiao-io/rxdb repository.

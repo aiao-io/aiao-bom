@@ -1,0 +1,58 @@
+name: '✨ Feature request'
+description: 'Suggest a feature or improvement for the BOM packages or the BOM workbench'
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Describe the problem you want to solve as well as the behavior you have in mind.
+        Search [existing issues](https://github.com/aiao-io/aiao-bom/issues) and the requirement stories in
+        [requirements/](https://github.com/aiao-io/aiao-bom/tree/main/requirements) and
+        [apps/aiao-bom/requirements/](https://github.com/aiao-io/aiao-bom/tree/main/apps/aiao-bom/requirements) before submitting.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What problem do you encounter and in which context?
+      placeholder: When I explode a multi-level BOM ... I cannot ... because ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What behavior or API would you like to see?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Which other approaches did you consider and why did they not fit?
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      description: Which part does this request primarily affect?
+      multiple: true
+      options:
+        - BOM domain plugin (@aiao/rxdb-plugin-bom)
+        - Framework bindings (angular / react / vue)
+        - BOM workbench (apps/aiao-bom)
+        - Documentation
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: symmetry
+    attributes:
+      label: Framework symmetry
+      description: Binding features should provide equivalent Angular, React, and Vue APIs.
+      options:
+        - label: I understand that binding work should be symmetric across Angular, React, and Vue.
+          required: true
