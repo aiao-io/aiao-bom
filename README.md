@@ -51,9 +51,10 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   patch. commit-lint therefore requires a package scope for a `feat` or `!` commit that changes package files
   (otherwise its `!` would be lost), and rejects `feat` / `fix` / `!` on a commit that changes `nx.json` or
   `tsconfig.base.json` without package files and without a package scope (otherwise all four packages would get a
-  patch with no package change; use `chore` / `build` / `ci` / `docs` / `test` / `refactor`). `useCommitScope:
-false` was tried and dropped: it keeps `!` on cross-package scopes, but then any `feat(aiao-bom)!` that also
-  touches `nx.json` bumps all four packages to the next minor. `scripts/nx-release-bump.spec.mjs` runs nx's own
+  patch with no package change; use `chore` / `build` / `ci` / `docs` / `test` / `refactor`). Setting
+  `useCommitScope` to `false` was tried and dropped: it keeps `!` on cross-package scopes, but then any
+  `feat(aiao-bom)!` that also touches `nx.json` bumps all four packages to the next minor.
+  `scripts/nx-release-bump.spec.mjs` runs nx's own
   `releaseVersion` (dry run) on real commits in a scratch repository for each case: app only, CI only, `nx.json` /
   `tsconfig.base.json`, lockfile, package files, and the `useCommitScope: false` / `"all"` comparisons, and checks
   that commit-lint rejects exactly the commits whose bump would be wrong.
@@ -92,8 +93,10 @@ false` was tried and dropped: it keeps `!` on cross-package scopes, but then any
   plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
   template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
   placeholders, accepts `PKG-US-XXX` in `capabilities`, and finds every URL into aiao-io/rxdb in both requirement
-  trees (inline, reference-style, autolink, bare, `raw.githubusercontent.com`, any letter case; trailing
-  punctuation, CJK brackets and markdown emphasis after a bare URL are not part of it): file references
+  trees (inline, reference-style, autolink, bare, `raw.githubusercontent.com`, any letter case). Tokenizing follows
+  GFM autolinks: a URL is ASCII only and ends at the first non-ASCII character (full-width punctuation, CJK quotes
+  and brackets, Chinese text), then trailing ASCII punctuation is dropped and `)` / `]` are kept only when
+  balanced; several URLs on one line are checked one by one. File references
   (`blob` / `tree` / `raw`, `tree/<ref>` without a path included) must be pinned to a commit listed in
   `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); the repository root, `pull/<N>`,
   `issues/<N>` and `commit/<40-char SHA>` are allowed; anything else fails. The path inside the commit is not
