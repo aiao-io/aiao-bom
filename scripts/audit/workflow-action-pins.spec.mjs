@@ -111,6 +111,70 @@ test('YAML 解析失败或形状不对时直接报错（fail closed），不当�
   assert.throws(() => unpinned(['jobs:', '  a:', '    steps: { uses: x@v1 }'].join('\n')), /jobs\.a\.steps 必须是列表/);
 });
 
+// 别名展开前遍历器看不到它指向的内容：锚点定义在审计不检查的位置（如 strategy.matrix）时，可变引用会被放过。
+test('YAML 别名（*x、合并键 <<: *x）直接报错，不静默跳过', () => {
+  const anchored = steps =>
+    [
+      'jobs:',
+      '  a:',
+      '    runs-on: ubuntu-latest',
+      '    strategy:',
+      '      matrix:',
+      '        hidden: &steps [{ uses: foo/bar@v1 }]',
+      '        one: &step { uses: foo/baz@v1 }',
+      ...steps
+    ].join('\n');
+  assert.throws(() => unpinned(anchored(['    steps: *steps'])), /ci\.yml:8: 不允许 YAML 别名（\*steps）/);
+  assert.throws(() => unpinned(anchored(['    steps:', '      - *step'])), /ci\.yml:9: 不允许 YAML 别名（\*step）/);
+  assert.throws(
+    () => unpinned(anchored(['    steps:', '      - <<: *step', '        name: x'])),
+    /ci\.yml:9: 不允许 YAML 别名（\*step）/
+  );
+});
+
+// job 级容器与 service 容器以 job 的 secrets 和 token 运行，风险与 docker:// step 相同。
+test('jobs.*.container（字符串或 .image）与 jobs.*.services.*.image 必须钉 @sha256 digest', () => {
+  const text = [
+    'jobs:',
+    '  a:',
+    '    runs-on: ubuntu-latest',
+    '    container: node:26',
+    '    services:',
+    '      pg:',
+    '        image: postgres:17',
+    '      cache:',
+    `        image: redis@sha256:${DIGEST}`,
+    '    steps: []',
+    '  b:',
+    '    runs-on: ubuntu-latest',
+    '    container:',
+    '      image: ghcr.io/x/y:latest',
+    '    steps: []',
+    '  c:',
+    '    runs-on: ubuntu-latest',
+    `    container: { image: 'node:26@sha256:${DIGEST}' }`,
+    '    steps: []'
+  ].join('\n');
+  assert.deepEqual(unpinned(text), [
+    '.github/workflows/ci.yml:4 -> node:26',
+    '.github/workflows/ci.yml:7 -> postgres:17',
+    '.github/workflows/ci.yml:14 -> ghcr.io/x/y:latest'
+  ]);
+});
+
+test('容器镜像写成表达式时无法核对，直接报错', () => {
+  const text = [
+    'jobs:',
+    '  a:',
+    '    runs-on: ubuntu-latest',
+    '    container: ${{ matrix.image }}',
+    '    steps: []'
+  ].join('\n');
+  assert.throws(() => unpinned(text), /ci\.yml:4: 容器镜像不能是表达式（\$\{\{ matrix\.image \}\}）/);
+  const service = ['jobs:', '  a:', '    services:', '      pg: postgres:17', '    steps: []'].join('\n');
+  assert.throws(() => unpinned(service), /jobs\.a\.services\.pg 必须是映射/);
+});
+
 test('workflow / action 之外的 YAML（dependabot、issue 模板）不按 action 规则检查', () => {
   assert.deepEqual(unpinned('version: 2\nupdates: []', '.github/dependabot.yml'), []);
 });
