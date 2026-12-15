@@ -92,11 +92,15 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   `requirements/app-template/`; the repository-root `requirements/` (the four packages, legacy `US-507`..`US-525`
   plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
   template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
-  placeholders, accepts `PKG-US-XXX` in `capabilities`, and finds every URL into aiao-io/rxdb in both requirement
-  trees (inline, reference-style, autolink, bare, `raw.githubusercontent.com`, any letter case). Tokenizing follows
-  GFM autolinks: a URL is ASCII only and ends at the first non-ASCII character (full-width punctuation, CJK quotes
-  and brackets, Chinese text), then trailing ASCII punctuation is dropped and `)` / `]` are kept only when
-  balanced; several URLs on one line are checked one by one. File references
+  placeholders, accepts `PKG-US-XXX` in `capabilities`, and checks, in both requirement trees, every
+  aiao-io/rxdb URL that GitHub renders as a link plus every one that appears in code or frontmatter. Links come from
+  a GFM parser (`mdast-util-from-markdown` with `micromark-extension-gfm` / `mdast-util-gfm`: inline links,
+  reference definitions, `<…>` and bare-URL autolinks, images, HTML `href` / `src`); code, inline code and every
+  frontmatter string value are scanned as text. Each address is cut at whitespace or the first non-ASCII character,
+  trailing ASCII punctuation is dropped and adjacent URLs are split apart (a bare-URL autolink can swallow the
+  Chinese text and the next URL after it). URLs are judged with `new URL()` (`//…` as https, case-insensitive
+  host, `www.` ignored, only github.com and raw.githubusercontent.com, first two path segments aiao-io/rxdb), and
+  errors name the file, line and URL. File references
   (`blob` / `tree` / `raw`, `tree/<ref>` without a path included) must be pinned to a commit listed in
   `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); the repository root, `pull/<N>`,
   `issues/<N>` and `commit/<40-char SHA>` are allowed; anything else fails. The path inside the commit is not
@@ -194,7 +198,7 @@ Still open:
   Dependabot's included (maintainer to-do, see above). It is not part of `gate`.
 - Scripts copied from aiao-io/rxdb no longer follow upstream; fixes there have to be ported by hand. From the split
   (rxdb `3e75ddd35`): `scripts/e2e-static-server.mjs`, `scripts/audit/requirements-consistency.mjs` (both with their
-  specs), `scripts/audit/link-release-peers.mjs`, `scripts/audit/bom-bundle.mjs`. From rxdb main `bc30421`:
+  specs; the link check there now also skips protocol-relative `//` links), `scripts/audit/link-release-peers.mjs`, `scripts/audit/bom-bundle.mjs`. From rxdb main `bc30421`:
   `scripts/commit-lint.mjs` (CI modes only, Nx-compatible subject, `Revert "…"` as the only prefix exception) with
   `scripts/commit-convention.mjs` (trimmed from `commitizen.mjs`), `scripts/audit/workflow-action-pins.mjs` (YAML
   parser, docker digests), `scripts/audit/workspace-patches.mjs`, `scripts/audit/lib/package-discovery.mjs`
