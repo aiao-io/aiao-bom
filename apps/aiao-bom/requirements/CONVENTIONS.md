@@ -60,7 +60,7 @@ PR 描述加 `## Related Stories` 小节列出关联 story。
 
 ## 需求门禁
 
-更新需求后运行应用自己的门禁（`pnpm nx run aiao-bom:requirements-check`），自动核对状态、关闭硬依赖、派生视图与本地链接；凡是 GitHub 会渲染成链接的 rxdb URL（用 GFM 解析器提取：行内链接、引用式定义、`<…>` 与裸 URL 自动链接、图片、HTML 的 `href` / `src`），以及代码、行内代码和 frontmatter 里出现的 rxdb URL，都会被检查；每个地址在空白或非 ASCII 字符处截断、去掉结尾的 ASCII 标点，相连的多个 URL 各自判定；判定用 `new URL()`（协议相对的 `//…` 按 https，host 不分大小写、`www.` 同一 host，只认 github.com 与 raw.githubusercontent.com，路径前两段是 aiao-io/rxdb）；报错给出文件、行号和 URL。文件引用（`blob` / `tree` / `raw` 与 `raw.githubusercontent.com`，`tree/<ref>` 不带路径也算）必须钉在[固定提交登记表](../../../requirements/external/rxdb-pinned-commits.json)里的 40 位 SHA 上；仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>` 是非文件引用，放行；其它写法报错。只校验钉的提交，不校验路径在那个提交里是否存在。通过结构门禁不等于通过真实能力验收。
+更新需求后运行应用自己的门禁（`pnpm nx run aiao-bom:requirements-check`），自动核对状态、关闭硬依赖、派生视图与本地链接；凡是 GitHub 会渲染成链接的 rxdb URL（用 GFM 解析器提取：行内链接、引用式定义、`<…>`、裸 URL 与 `www.` 自动链接、图片、HTML 的 `href` / `src`），以及代码、行内代码和 frontmatter 里出现的 rxdb URL，都会被检查；每个地址在空白或非 ASCII 字符处截断、去掉结尾的 ASCII 标点，相连的多个 URL 各自判定；判定用 `new URL()`（协议相对的 `//…` 按 https，host 不分大小写、`www.` 同一 host，只认 github.com 与 raw.githubusercontent.com，路径前两段是 aiao-io/rxdb）；报错给出文件、行号和 URL。文件引用（`blob` / `tree` / `raw` 与 `raw.githubusercontent.com`，`tree/<ref>` 不带路径也算）必须钉在[固定提交登记表](../../../requirements/external/rxdb-pinned-commits.json)里的 40 位 SHA 上；仓库根、`pull/<N>`（及子页 `files` / `commits` / `checks`）、`issues/<N>`、`commit/<40 位 SHA>` 是非文件引用，段数写死，放行；路径按 `new URL().pathname` 归一化后判定，`..`、`%2e%2e` 不能把文件引用伪装成放行页面；其它写法报错。只校验钉的提交，不校验路径在那个提交里是否存在。通过结构门禁不等于通过真实能力验收。
 
 门禁回归使用 `pnpm nx run aiao-bom:requirements-test`（默认 coverage 配置，脚本的行 / 分支 / 函数覆盖率均至少 80%）；代码验收使用应用 README 中的串行 Nx 命令。四份派生视图均保留状态汇总表与逐故事状态索引，由门禁核对；每次状态变化同步修改，禁止在派生视图另定状态。
 

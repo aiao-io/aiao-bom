@@ -24,6 +24,8 @@ const ASCII_RUN = /[!-~]+/g;
 const TRAILING_PUNCTUATION = /[!-/:-@[-`{-~]+$/;
 const HTML_URL_ATTRIBUTE = /\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
 const SHA = /^[0-9a-f]{40}$/;
+/** `pull/<N>` 后面允许的 GitHub 子页（白名单写死）；`issues/<N>` 没有子页。 */
+const PULL_SUBPAGES = new Set(['files', 'commits', 'checks']);
 
 /**
  * 从一段文本里切出 URL：先在空白或非 ASCII 字符处截断，再在每个 URL 开头处切开（相连的多个 URL 各自成段），
@@ -46,11 +48,13 @@ export function urlsInText(text) {
 /**
  * 判定一个 URL 是不是指向 aiao-io/rxdb，以及是哪一类引用。
  *
- * `new URL()` 解析，协议相对的 `//…` 按 https 补全；host 转小写、`www.` 视为同一 host，只认 github.com 与
+ * `new URL()` 解析，协议相对的 `//…` 按 https 补全；路径一律取 `pathname`，`..`、`%2e%2e` 已被归一化，
+ * `pull/275/../../blob/main/a.md` 按它实际指向的文件引用判定；host 转小写、`www.` 视为同一 host，只认 github.com 与
  * raw.githubusercontent.com；路径前两段必须是 aiao-io/rxdb（大小写不敏感）。之后：
  * - 文件引用：github.com 的 `blob` / `tree` / `raw/<ref>`（`tree/<ref>` 不带路径也算）、raw.githubusercontent.com 的
  *   `<ref>`，必须钉登记过的 40 位 SHA；
- * - 非文件引用（放行）：仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>`；
+ * - 非文件引用（放行）：仓库根、`pull/<N>`（及白名单子页 `files` / `commits` / `checks`）、`issues/<N>`、
+ *   `commit/<40 位 SHA>`，段数写死；
  * - 其它写法一律「无法识别」，不默认放行。
  * @param {string} candidate urlsInText 切出来的 URL
  * @returns {{ kind: 'none' } | { kind: 'file', ref: string } | { kind: 'other' } | { kind: 'unknown', detail: string }} 分类
@@ -74,7 +78,15 @@ export function classifyRxdbUrl(candidate) {
   const [kind, ref] = segments;
   if (segments.length === 0) return { kind: 'other' };
   if (/^(?:blob|tree|raw)$/i.test(kind) && ref !== undefined) return { kind: 'file', ref: decodeURIComponent(ref) };
-  if (segments.length === 2 && /^(?:pull|issues)$/i.test(kind) && /^\d+$/.test(ref)) return { kind: 'other' };
+  const number = /^\d+$/.test(ref ?? '');
+  if (number && /^issues$/i.test(kind) && segments.length === 2) return { kind: 'other' };
+  if (
+    number &&
+    /^pull$/i.test(kind) &&
+    (segments.length === 2 || (segments.length === 3 && PULL_SUBPAGES.has(segments[2])))
+  ) {
+    return { kind: 'other' };
+  }
   if (segments.length === 2 && /^commit$/i.test(kind) && SHA.test(ref)) return { kind: 'other' };
   return unknown(segments);
 }

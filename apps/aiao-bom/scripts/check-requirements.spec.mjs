@@ -612,10 +612,44 @@ test('classifyRxdbUrl：new URL() 判定 host 与前两段路径，解析不了�
   assert.deepEqual(classifyRxdbUrl('https://raw.githubusercontent.com/aiao-io/rxdb'), { kind: 'unknown', detail: '' });
   assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb/tree'), { kind: 'unknown', detail: 'tree' });
   assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb/pull/275#issuecomment-1'), { kind: 'other' });
-  assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb/pull/275/files'), {
+});
+
+// N 补充（media#2）：分类用 new URL().pathname 归一化后的路径；放行页面限定段数，子页按白名单。
+test('伪装成放行页面的 .. / %2e%2e 路径按归一化后的文件引用判定', async t => {
+  const cases = [
+    ['https://github.com/aiao-io/rxdb/pull/275/../../blob/main/a.md', 'main'],
+    ['https://github.com/aiao-io/rxdb/pull/275/%2e%2e/%2e%2e/blob/main/a.md', 'main'],
+    ['https://github.com/aiao-io/rxdb/actions/runs/1/../../../blob/main/a.md', 'main'],
+    ['https://github.com/aiao-io/rxdb/issues/9/../../tree/main', 'main']
+  ];
+  for (const [url, ref] of cases) {
+    assert.deepEqual(classifyRxdbUrl(url), { kind: 'file', ref }, url);
+    assert.deepEqual(await errorsOf(t, `[x](${url})`), [unpinnedAt(3, url, ref)], url);
+  }
+});
+
+test('pull/<N>、issues/<N> 只放行白名单里的子页，段数多了或子页不认识都报无法识别', () => {
+  const pr = 'https://github.com/aiao-io/rxdb/pull/275';
+  for (const page of ['files', 'commits', 'checks'])
+    assert.deepEqual(classifyRxdbUrl(`${pr}/${page}`), { kind: 'other' }, page);
+  assert.deepEqual(classifyRxdbUrl(`${pr}/files/`), { kind: 'other' });
+  assert.deepEqual(classifyRxdbUrl(`${pr}/foo`), { kind: 'unknown', detail: 'pull/275/foo' });
+  assert.deepEqual(classifyRxdbUrl(`${pr}/files/x`), { kind: 'unknown', detail: 'pull/275/files/x' });
+  assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb/issues/9/files'), {
     kind: 'unknown',
-    detail: 'pull/275/files'
+    detail: 'issues/9/files'
   });
+  assert.deepEqual(classifyRxdbUrl(`https://github.com/aiao-io/rxdb/commit/${'d'.repeat(40)}/x`), {
+    kind: 'unknown',
+    detail: `commit/${'d'.repeat(40)}/x`
+  });
+});
+
+test('GFM 的 www 自动链接 www.github.com/aiao-io/rxdb/… 也查', async t => {
+  assert.deepEqual(
+    await errorsOf(t, '见 www.github.com/aiao-io/rxdb/blob/main/w.md 与 www.github.com/aiao-io/rxdb/pull/7'),
+    [unpinnedAt(3, 'http://www.github.com/aiao-io/rxdb/blob/main/w.md')]
+  );
 });
 
 test('非文件引用明确放行：仓库根、pull/N、issues/N、commit/<40 位 SHA>；其它写法报无法识别', async t => {
