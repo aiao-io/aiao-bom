@@ -41,9 +41,10 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   `release.conventionalCommits.useCommitScope: false`: which packages a commit affects comes from the files it
   changes, so `feat(repo)!:` touching the packages still bumps major (with nx's default `true`, a scope outside the
   release group caps it at patch). The unit tests run nx's own parser and `determineSemverChange` to prove this.
-- **Third-party action pins** (`scripts:action-pins`): every `uses:` in `.github` (workflows and composite actions)
-  must be a 40-character commit SHA; `docker://` images (in `uses:` or a docker action's `image:`) must carry an
-  `@sha256:` digest.
+- **Third-party action pins** (`scripts:action-pins`): parses every workflow and composite action in `.github` with a
+  YAML parser (`jobs.*.steps[*].uses`, `jobs.*.uses`, `runs.steps[*].uses`, `runs.image`) and fails closed on parse
+  errors or unexpected shapes. Every third-party `uses:` must be a 40-character commit SHA; `docker://` images must
+  carry an `@sha256:` digest. rxdb's line-by-line regex missed flow-style steps and quoted keys.
 - **Workspace patches** (`scripts:workspace-patches`): `patchedDependencies` must not cover a runtime dependency
   (`dependencies` / `peerDependencies` / `optionalDependencies`) of the published packages — patches are not
   shipped, so npm users would get the unpatched package. Today only the `typescript` dev patch exists.
@@ -63,9 +64,12 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   `requirements/app-template/`; the repository-root `requirements/` (the four packages, legacy `US-507`..`US-525`
   plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
   template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
-  placeholders, accepts `PKG-US-XXX` in `capabilities`, and requires every absolute link into aiao-io/rxdb to be
-  pinned to a commit listed in `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`; the path
-  inside that commit is not verified).
+  placeholders, accepts `PKG-US-XXX` in `capabilities`, and finds every URL into aiao-io/rxdb in both requirement
+  trees (inline, reference-style, autolink, bare, `raw.githubusercontent.com`, any letter case): file references
+  (`blob` / `tree` / `raw`, `tree/<ref>` without a path included) must be pinned to a commit listed in
+  `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); the repository root, `pull/<N>`,
+  `issues/<N>` and `commit/<40-char SHA>` are allowed; anything else fails. The path inside the commit is not
+  verified.
 
 Repository settings still to do (maintainer):
 
@@ -153,4 +157,16 @@ Still open:
   that directory (through `aiao-bom:requirements-check` and the `scripts:test` regression test). The structure of
   package stories themselves (AC numbering, statuses, dependencies) is not gated yet; only their templates, links
   and the `capabilities` references from workbench stories are.
+- No branch protection or ruleset on `main` yet: `gate` and `pr-title` are not required checks, so a red PR can still
+  be merged (maintainer to-do, see above).
+- Dependency graph is not enabled: `dependency-review` fails on every pull request that changes dependencies,
+  Dependabot's included (maintainer to-do, see above). It is not part of `gate`.
+- Scripts copied from aiao-io/rxdb no longer follow upstream; fixes there have to be ported by hand. From the split
+  (rxdb `3e75ddd35`): `scripts/e2e-static-server.mjs`, `scripts/audit/requirements-consistency.mjs` (both with their
+  specs), `scripts/audit/link-release-peers.mjs`, `scripts/audit/bom-bundle.mjs`. From rxdb main `bc30421`:
+  `scripts/commit-lint.mjs` (CI modes only, Nx-compatible subject, `Revert "…"` as the only prefix exception) with
+  `scripts/commit-convention.mjs` (trimmed from `commitizen.mjs`), `scripts/audit/workflow-action-pins.mjs` (YAML
+  parser, docker digests), `scripts/audit/workspace-patches.mjs`, `scripts/audit/lib/package-discovery.mjs`
+  (`scanPackages` only), `scripts/audit/api-surface.mjs` and `scripts/audit/subpath-inventory.mjs` (subpaths via
+  `tsconfig.base.json` paths, no SC-014 naming rules), all with their specs. `scripts/audit/ci-gate.mjs` is new here.
 - `examples/rxdb-dev-demos/` is an archive: not part of the workspace, CI or the format check.
