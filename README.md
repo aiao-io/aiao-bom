@@ -95,15 +95,17 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   placeholders, accepts `PKG-US-XXX` in `capabilities`, and checks, in both requirement trees, every
   aiao-io/rxdb URL that GitHub renders as a link plus every one that appears in code or frontmatter. Links come from
   a GFM parser (`mdast-util-from-markdown` with `micromark-extension-gfm` / `mdast-util-gfm`: inline links,
-  reference definitions, `<…>` and bare-URL autolinks, images, HTML `href` / `src`); code, inline code and every
+  reference definitions, `<…>`, bare-URL and `www.` autolinks, images, HTML `href` / `src`); code, inline code and every
   frontmatter string value are scanned as text. Each address is cut at whitespace or the first non-ASCII character,
   trailing ASCII punctuation is dropped and adjacent URLs are split apart (a bare-URL autolink can swallow the
   Chinese text and the next URL after it). URLs are judged with `new URL()` (`//…` as https, case-insensitive
   host, `www.` ignored, only github.com and raw.githubusercontent.com, first two path segments aiao-io/rxdb), and
   errors name the file, line and URL. File references
   (`blob` / `tree` / `raw`, `tree/<ref>` without a path included) must be pinned to a commit listed in
-  `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); the repository root, `pull/<N>`,
-  `issues/<N>` and `commit/<40-char SHA>` are allowed; anything else fails. The path inside the commit is not
+  `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); the repository root, `pull/<N>` (and
+  its `files` / `commits` / `checks` pages), `issues/<N>` and `commit/<40-char SHA>` are allowed with a fixed
+  number of segments; anything else fails. Paths are judged after `new URL()` normalization, so `..` or `%2e%2e`
+  cannot dress a file reference up as an allowed page. The path inside the commit is not
   verified.
 
 Repository settings still to do (maintainer):
