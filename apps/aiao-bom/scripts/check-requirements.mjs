@@ -23,10 +23,30 @@ const requiredFiles = [
   'epics/epic.template.md',
   'plans/README.md',
   'reviews/README.md',
-  'reviews/review.template.md',
   'code-scanning/README.md',
   'code-scanning/code-scanning.template.md',
   ...views
+];
+/**
+ * 仓库根 `requirements/` 是 BOM 四包的需求（US-507～US-525 与新的 PKG-US-XXX），与应用目录分开。
+ * 评审记录与模板全仓只在根目录一份（`requirements/reviews/`），应用目录不另放副本。
+ */
+const rootRequiredFiles = [
+  'README.md',
+  'CONVENTIONS.md',
+  'stories/story.template.md',
+  'epics/epic.template.md',
+  'plans/README.md',
+  'reviews/README.md',
+  'reviews/review.template.md'
+];
+/** 模板的 frontmatter id 必须保持占位符：模板既不能被就地写成真实故事，也不参与故事统计。 */
+const templatePlaceholders = [
+  ['app', 'stories/story.template.md', 'BOM-US-XXX'],
+  ['app', 'epics/epic.template.md', 'BOM-EPIC-XXX'],
+  ['root', 'stories/story.template.md', 'PKG-US-XXX'],
+  ['root', 'epics/epic.template.md', 'PKG-EPIC-XXX'],
+  ['root', 'reviews/review.template.md', 'RV-<uuid>']
 ];
 const ranges = { platform: [1, 99], analysis: [101, 199], production: [201, 299], data: [301, 399] };
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -227,17 +247,32 @@ async function mirroredPlatformIds(workspaceRoot, errors) {
 }
 
 async function checkCapabilities(stories, workspaceRoot, errors) {
-  const platformFiles = await markdownFiles(path.join(workspaceRoot, 'requirements/stories'));
+  const platformFiles = (await markdownFiles(path.join(workspaceRoot, 'requirements/stories'))).filter(
+    file => !file.endsWith('.template.md')
+  );
   const platformIds = new Set([
     ...(await Promise.all(platformFiles.map(async file => parseFrontmatter(await readFile(file, 'utf8'))?.id))),
     ...(await mirroredPlatformIds(workspaceRoot, errors))
   ]);
   for (const { file, fm } of stories) {
     const capabilities = Array.isArray(fm.capabilities) ? fm.capabilities : [];
-    const invalid = capabilities.filter(
-      id => typeof id !== 'string' || !/^rxdb:US-\d{3}$/.test(id) || !platformIds.has(id.slice(5))
-    );
+    // rxdb:US-XXX：随迁的 BOM 平台故事或 rxdb 镜像索引；PKG-US-XXX：本仓库根 requirements/ 的包故事。
+    const known = id =>
+      (/^rxdb:US-\d{3}$/.test(id) && platformIds.has(id.slice(5))) ||
+      (/^PKG-US-\d{3}$/.test(id) && platformIds.has(id));
+    const invalid = capabilities.filter(id => typeof id !== 'string' || !known(id));
     if (invalid.length) errors.push(`${file}: capabilities 无效或故事不存在: ${invalid.join(', ')}`);
+  }
+}
+
+async function checkTemplates(appRoot, workspaceRoot, errors) {
+  for (const [where, file, placeholder] of templatePlaceholders) {
+    const absolute = path.join(where === 'app' ? appRoot : workspaceRoot, 'requirements', file);
+    const id = String(parseFrontmatter(await readFile(absolute, 'utf8'))?.id ?? '').replace(/^(['"])(.*)\1$/, '$2');
+    if (id !== placeholder)
+      errors.push(
+        `${path.relative(workspaceRoot, absolute).split(path.sep).join('/')}: 模板 id 必须是占位符 ${placeholder}`
+      );
   }
 }
 
@@ -296,7 +331,17 @@ export async function checkRequirements({
       }
     })
   );
+  await Promise.all(
+    rootRequiredFiles.map(async file => {
+      try {
+        await access(path.join(workspaceRoot, 'requirements', file));
+      } catch {
+        errors.push(`仓库根 requirements/${file}: 必需文件不存在`);
+      }
+    })
+  );
   if (errors.length) return { errors, counts };
+  await checkTemplates(appRoot, workspaceRoot, errors);
   const [stories, epics] = await Promise.all([
     documents(path.join(directory, 'stories'), errors, true),
     documents(path.join(directory, 'epics'), errors)

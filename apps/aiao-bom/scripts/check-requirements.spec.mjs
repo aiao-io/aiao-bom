@@ -40,6 +40,8 @@ const view = `# 当前需求
 - ✅ [BOM-US-001](stories/platform/BOM-US-001-workspace.md)
 `;
 
+const template = id => `---\nid: ${id}\ntitle: [标题]\n---\n# 模板\n`;
+
 async function fixture(t) {
   const workspaceRoot = await mkdtemp(path.join(os.tmpdir(), 'bom-requirements-'));
   t.after(() => rm(workspaceRoot, { recursive: true, force: true }));
@@ -63,13 +65,19 @@ async function fixture(t) {
     'plans/README.md',
     'reviews/README.md',
     'code-scanning/README.md',
-    'stories/story.template.md',
-    'epics/epic.template.md',
-    'reviews/review.template.md',
     'code-scanning/code-scanning.template.md'
   ]) {
     files[`apps/aiao-bom/requirements/${file}`] = '# 应用需求\n';
   }
+  files['apps/aiao-bom/requirements/stories/story.template.md'] = template('BOM-US-XXX');
+  files['apps/aiao-bom/requirements/epics/epic.template.md'] = template('BOM-EPIC-XXX');
+  // 仓库根 requirements/ 是 BOM 四包的需求，模板与应用分开放；评审模板只在根目录一份。
+  for (const file of ['README.md', 'CONVENTIONS.md', 'plans/README.md', 'reviews/README.md']) {
+    files[`requirements/${file}`] = '# 包需求\n';
+  }
+  files['requirements/stories/story.template.md'] = template('PKG-US-XXX');
+  files['requirements/epics/epic.template.md'] = template('PKG-EPIC-XXX');
+  files['requirements/reviews/review.template.md'] = template('RV-<uuid>');
   for (const file of ['status-overview.md', 'roadmap.md', 'capability-matrix.md', 'verification-report.md']) {
     files[`apps/aiao-bom/requirements/${file}`] = view;
   }
@@ -260,6 +268,63 @@ test('仓库根 requirements/ 里随迁的平台故事链接也必须能解析',
     (await checkRequirements(f)).errors.join('\n'),
     /requirements\/stories\/domain\/US-525-x\.md: 链接目标不存在 → \.\.\/core\/US-030/
   );
+});
+
+test('评审模板只在仓库根：应用目录不再要求 reviews/review.template.md，根目录缺了才报', async t => {
+  const f = await fixture(t);
+  assert.deepEqual((await checkRequirements(f)).errors, []);
+  await rm(path.join(f.workspaceRoot, 'requirements/reviews/review.template.md'));
+  assert.match(
+    (await checkRequirements(f)).errors.join('\n'),
+    /仓库根 requirements\/reviews\/review\.template\.md: 必需文件不存在/
+  );
+});
+
+test('仓库根 requirements/ 的包需求模板缺失时报出具体路径', async t => {
+  for (const file of [
+    'README.md',
+    'CONVENTIONS.md',
+    'stories/story.template.md',
+    'epics/epic.template.md',
+    'plans/README.md',
+    'reviews/README.md'
+  ]) {
+    const f = await fixture(t);
+    await rm(path.join(f.workspaceRoot, 'requirements', file));
+    assert.match(
+      (await checkRequirements(f)).errors.join('\n'),
+      new RegExp(`仓库根 requirements/${file.replace('.', '\\.')}: 必需文件不存在`)
+    );
+  }
+});
+
+test('模板的 frontmatter id 必须保持占位符，不能在模板里写成真实编号', async t => {
+  const cases = [
+    ['apps/aiao-bom/requirements/stories/story.template.md', 'BOM-US-007', 'BOM-US-XXX'],
+    ['apps/aiao-bom/requirements/epics/epic.template.md', 'BOM-EPIC-002', 'BOM-EPIC-XXX'],
+    ['requirements/stories/story.template.md', 'PKG-US-001', 'PKG-US-XXX'],
+    ['requirements/epics/epic.template.md', 'PKG-EPIC-001', 'PKG-EPIC-XXX'],
+    ['requirements/reviews/review.template.md', 'RV-1', 'RV-<uuid>']
+  ];
+  for (const [file, id, placeholder] of cases) {
+    const f = await fixture(t);
+    await f.put(file, template(id));
+    assert.match(
+      (await checkRequirements(f)).errors.join('\n'),
+      new RegExp(`${file}: 模板 id 必须是占位符 ${placeholder}`)
+    );
+  }
+});
+
+test('capabilities 认仓库根的包故事 PKG-US-XXX，但模板本身不算故事', async t => {
+  const f = await fixture(t);
+  await f.put('requirements/stories/domain/PKG-US-001-x.md', '---\nid: PKG-US-001\nstatus: Backlog\n---\n');
+  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[rxdb:US-525, PKG-US-001]'));
+  assert.deepEqual((await checkRequirements(f)).errors, []);
+  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[PKG-US-XXX]'));
+  assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: PKG-US-XXX/);
+  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[PKG-US-002]'));
+  assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: PKG-US-002/);
 });
 
 test('无 frontmatter 的故事辅助材料不进入状态统计，截断 YAML 仍拒绝', async t => {
