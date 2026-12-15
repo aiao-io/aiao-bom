@@ -267,11 +267,38 @@ async function checkCapabilities(stories, workspaceRoot, errors) {
 
 /** 指向 aiao-io/rxdb 文件的绝对链接只能钉在这些登记过的提交上（相对仓库根）。 */
 export const RXDB_PINNED_COMMITS = 'requirements/external/rxdb-pinned-commits.json';
-const RXDB_LINK = /https:\/\/github\.com\/aiao-io\/rxdb\/(?:blob|tree|raw)\/([^/\s)#]+)/g;
+/** 需求文档里任何指向 aiao-io/rxdb 的 URL（不区分大小写、不限写法：行内、引用式、尖括号、裸 URL）。 */
+const RXDB_URL =
+  /https?:\/\/(?:github\.com\/aiao-io\/rxdb(?![\w.-])|raw\.githubusercontent\.com\/aiao-io\/rxdb(?![\w.-]))[^\s)>\]"'`]*/gi;
 
 /**
- * 两处需求目录（含模板）里指向 aiao-io/rxdb 的绝对链接：必须钉 40 位提交 SHA，且该提交在登记表里。
- * 只校验钉的是哪个提交，不校验路径在那个提交里是否存在（离线做不到；路径由写链接时核对）。
+ * 把一个指向 aiao-io/rxdb 的 URL 归类。
+ *
+ * - 文件引用：`blob` / `tree` / `raw` / `raw.githubusercontent.com` 下的 `<ref>`（`tree/<ref>` 不带路径也算），
+ *   必须钉登记过的 40 位 SHA；
+ * - 非文件引用（放行）：仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>`；
+ * - 其它写法一律报「无法识别」，不默认放行。
+ * @param {string} url 匹配到的 URL
+ * @returns {{ kind: 'file', ref: string } | { kind: 'other' } | { kind: 'unknown', detail: string }} 分类
+ */
+export function classifyRxdbUrl(url) {
+  const raw = /^https?:\/\/raw\.githubusercontent\.com\/aiao-io\/rxdb\/([^/?#]+)/i.exec(url);
+  if (raw) return { kind: 'file', ref: raw[1] };
+  const rest = url
+    .replace(/^https?:\/\/github\.com\/aiao-io\/rxdb/i, '')
+    .replace(/[#?].*$/, '')
+    .replace(/\/+$/, '');
+  if (rest === '') return { kind: 'other' };
+  const file = /^\/(?:blob|tree|raw)\/([^/]+)/i.exec(rest);
+  if (file) return { kind: 'file', ref: file[1] };
+  if (/^\/(?:pull|issues)\/\d+$/i.test(rest) || /^\/commit\/[0-9a-f]{40}$/i.test(rest)) return { kind: 'other' };
+  return { kind: 'unknown', detail: rest.slice(1) };
+}
+
+/**
+ * 两处需求目录（含模板）里指向 aiao-io/rxdb 的 URL：文件引用必须钉 40 位提交 SHA，且该提交在登记表里；
+ * 非文件引用（仓库根、pull、issues、commit/<SHA>）放行；其它写法报错。只校验钉的是哪个提交，不校验路径在那个
+ * 提交里是否存在（离线做不到；路径由写链接时核对）。模板里带占位符的链接也查 SHA。
  */
 async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
   let registered;
@@ -294,9 +321,13 @@ async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
   ];
   for (const file of files) {
     const rel = path.relative(workspaceRoot, file).split(path.sep).join('/');
-    for (const [, ref] of (await readFile(file, 'utf8')).matchAll(RXDB_LINK)) {
-      if (!/^[0-9a-f]{40}$/.test(ref)) errors.push(`${rel}: 指向 aiao-io/rxdb 的链接没有钉 40 位提交 SHA → ${ref}`);
-      else if (!shas.has(ref)) errors.push(`${rel}: 指向 aiao-io/rxdb 的链接钉的提交没有登记 → ${ref}`);
+    for (const [url] of (await readFile(file, 'utf8')).matchAll(RXDB_URL)) {
+      const link = classifyRxdbUrl(url);
+      if (link.kind === 'unknown') errors.push(`${rel}: 无法识别的 aiao-io/rxdb 链接写法 → ${link.detail}`);
+      else if (link.kind === 'file' && !/^[0-9a-f]{40}$/.test(link.ref))
+        errors.push(`${rel}: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${link.ref}`);
+      else if (link.kind === 'file' && !shas.has(link.ref))
+        errors.push(`${rel}: 指向 aiao-io/rxdb 的文件引用钉的提交没有登记 → ${link.ref}`);
     }
   }
 }

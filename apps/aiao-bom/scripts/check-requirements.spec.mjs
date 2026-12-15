@@ -340,17 +340,17 @@ test('指向 aiao-io/rxdb 的绝对链接必须钉在登记过的 40 位 SHA 上
     [
       'requirements/README.md',
       'https://github.com/aiao-io/rxdb/blob/main/README.md',
-      /requirements\/README\.md: 指向 aiao-io\/rxdb 的链接没有钉 40 位提交 SHA → main/
+      /requirements\/README\.md: 指向 aiao-io\/rxdb 的文件引用没有钉 40 位提交 SHA → main/
     ],
     [
       'requirements/stories/story.template.md',
       'https://github.com/aiao-io/rxdb/tree/3e75ddd35/requirements',
-      /story\.template\.md: 指向 aiao-io\/rxdb 的链接没有钉 40 位提交 SHA → 3e75ddd35/
+      /story\.template\.md: 指向 aiao-io\/rxdb 的文件引用没有钉 40 位提交 SHA → 3e75ddd35/
     ],
     [
       'apps/aiao-bom/requirements/README.md',
       `https://github.com/aiao-io/rxdb/raw/${'b'.repeat(40)}/x.json`,
-      /apps\/aiao-bom\/requirements\/README\.md: 指向 aiao-io\/rxdb 的链接钉的提交没有登记 → b{40}/
+      /apps\/aiao-bom\/requirements\/README\.md: 指向 aiao-io\/rxdb 的文件引用钉的提交没有登记 → b{40}/
     ]
   ];
   for (const [file, link, pattern] of cases) {
@@ -358,6 +358,58 @@ test('指向 aiao-io/rxdb 的绝对链接必须钉在登记过的 40 位 SHA 上
     const base = file.endsWith('.template.md') ? `---\nid: PKG-US-XXX\n---\n` : '# 文档\n';
     await g.put(file, `${base}\n[链接](${link})\n`);
     assert.match((await checkRequirements(g)).errors.join('\n'), pattern);
+  }
+});
+
+test('指向 aiao-io/rxdb 的文件引用不论写法都要钉登记的 SHA：引用式、尖括号、裸 URL、raw 域名、大小写、无路径 tree', async t => {
+  const sha = 'a'.repeat(40);
+  const cases = [
+    [`[r]: https://github.com/aiao-io/rxdb/blob/main/README.md`, 'main'],
+    [`见 <https://github.com/aiao-io/rxdb/blob/main/README.md>`, 'main'],
+    [`裸链接 https://github.com/aiao-io/rxdb/tree/main/packages 也算`, 'main'],
+    [`https://raw.githubusercontent.com/aiao-io/rxdb/main/package.json`, 'main'],
+    [`[x](https://GitHub.com/Aiao-io/RxDB/blob/dev/README.md)`, 'dev'],
+    [`[x](https://github.com/aiao-io/rxdb/tree/main)`, 'main'],
+    [`[x](https://github.com/aiao-io/rxdb/raw/${'c'.repeat(40)}/x.json)`, 'c'.repeat(40)]
+  ];
+  for (const [text, ref] of cases) {
+    const f = await fixture(t);
+    await f.put('requirements/README.md', `# 包需求\n\n${text}\n`);
+    assert.match(
+      (await checkRequirements(f)).errors.join('\n'),
+      new RegExp(
+        `requirements/README\\.md: 指向 aiao-io/rxdb 的文件引用(没有钉 40 位提交 SHA|钉的提交没有登记) → ${ref}`
+      ),
+      text
+    );
+  }
+  // 登记过的 SHA，各种写法都放行
+  const g = await fixture(t);
+  await g.put(
+    'requirements/README.md',
+    `# 包需求\n\n[r]: https://github.com/aiao-io/rxdb/blob/${sha}/README.md\n<https://raw.githubusercontent.com/aiao-io/rxdb/${sha}/package.json>\nhttps://github.com/Aiao-io/RxDB/tree/${sha}\n`
+  );
+  assert.deepEqual((await checkRequirements(g)).errors, []);
+});
+
+test('非文件引用明确放行：仓库根、pull/N、issues/N、commit/<40 位 SHA>；其它写法报无法识别', async t => {
+  const f = await fixture(t);
+  await f.put(
+    'requirements/README.md',
+    `# 包需求\n\n[仓库](https://github.com/aiao-io/rxdb) https://github.com/aiao-io/rxdb/pull/290 ` +
+      `https://github.com/aiao-io/rxdb/issues/12 https://github.com/aiao-io/rxdb/commit/${'d'.repeat(40)}\n`
+  );
+  assert.deepEqual((await checkRequirements(f)).errors, []);
+  for (const [link, detail] of [
+    ['https://github.com/aiao-io/rxdb/commit/3e75ddd35', 'commit/3e75ddd35'],
+    ['https://github.com/aiao-io/rxdb/releases/tag/v0.0.29', 'releases/tag/v0.0.29']
+  ]) {
+    const g = await fixture(t);
+    await g.put('requirements/README.md', `# 包需求\n\n${link}\n`);
+    assert.match(
+      (await checkRequirements(g)).errors.join('\n'),
+      new RegExp(`无法识别的 aiao-io/rxdb 链接写法 → ${detail}`)
+    );
   }
 });
 

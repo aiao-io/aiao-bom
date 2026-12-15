@@ -27,4 +27,4 @@
 
 ## 需求门禁
 
-`pnpm nx run aiao-bom:requirements-check` 同时核对本目录：必需文件与模板存在、模板 frontmatter 保持占位符（模板不被当成故事）、本目录的相对链接与行号锚点、应用故事 `capabilities` 引用的包故事真实存在，以及两处需求目录（含模板）里指向 aiao-io/rxdb 的绝对链接都钉在 [rxdb 固定提交登记表](external/rxdb-pinned-commits.json) 里的 40 位 SHA 上（只校验钉的提交，不校验路径在那个提交里是否存在）。本目录故事自身的结构（AC 编号、状态与依赖）还没有门禁，见仓库 README「拆分后的已知问题」。
+`pnpm nx run aiao-bom:requirements-check` 同时核对本目录：必需文件与模板存在、模板 frontmatter 保持占位符（模板不被当成故事）、本目录的相对链接与行号锚点、应用故事 `capabilities` 引用的包故事真实存在，以及两处需求目录（含模板）里的 rxdb 链接：指向 aiao-io/rxdb 的 URL 不论写法（行内、引用式、尖括号、裸 URL、`raw.githubusercontent.com`，大小写不敏感）都会被找出来：文件引用（`blob` / `tree` / `raw` 与 `raw.githubusercontent.com`，`tree/<ref>` 不带路径也算）必须钉在[固定提交登记表](external/rxdb-pinned-commits.json)里的 40 位 SHA 上；仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>` 是非文件引用，放行；其它写法报错。只校验钉的提交，不校验路径在那个提交里是否存在。本目录故事自身的结构（AC 编号、状态与依赖）还没有门禁，见仓库 README「拆分后的已知问题」。
