@@ -2,93 +2,120 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import { auditGithubDir, findUnpinnedUses } from './workflow-action-pins.mjs';
+import { auditGithubDir, findUnpinnedRefs } from './workflow-action-pins.mjs';
 
 const PINNED = 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6';
+const DIGEST = 'a'.repeat(64);
+const workflow = (...steps) => ['jobs:', '  a:', '    runs-on: ubuntu-latest', '    steps:', ...steps].join('\n');
+const unpinned = (text, file = '.github/workflows/ci.yml') => findUnpinnedRefs(file, text);
 
-test('可变 tag 被抓出来', () => {
-  const offenders = findUnpinnedUses('ci.yml', [
-    'jobs:',
-    '  a:',
-    '    steps:',
-    '      - uses: codecov/codecov-action@v7'
+test('可变 tag 被抓出来，报出文件与行号', () => {
+  assert.deepEqual(unpinned(workflow('      - uses: codecov/codecov-action@v7')), [
+    '.github/workflows/ci.yml:5 -> codecov/codecov-action@v7'
   ]);
-
-  assert.deepEqual(offenders, ['ci.yml:4 -> codecov/codecov-action@v7']);
 });
 
 test('分支名、语义化版本、`stable` 这类可变引用一并被抓', () => {
-  const offenders = findUnpinnedUses('ci.yml', [
+  const text = workflow(
     '      - uses: foo/bar@main',
     '      - uses: foo/bar@v1.2.3',
     '      - uses: dtolnay/rust-toolchain@stable'
-  ]);
-
-  assert.equal(offenders.length, 3);
+  );
+  assert.equal(unpinned(text).length, 3);
 });
 
 test('40 位十六进制 SHA 通过', () => {
-  assert.deepEqual(findUnpinnedUses('ci.yml', [`      - uses: ${PINNED}`]), []);
+  assert.deepEqual(unpinned(workflow(`      - uses: ${PINNED}`)), []);
 });
 
-test('短 SHA 不算钉住 —— 它可以被后续碰撞的新对象抢走', () => {
-  const offenders = findUnpinnedUses('ci.yml', ['      - uses: actions/checkout@d23441a']);
-
-  assert.deepEqual(offenders, ['ci.yml:1 -> actions/checkout@d23441a']);
-});
-
-// 本仓库自己的 reusable workflow 不是第三方代码，它跟着同一个 commit 走，
-// 钉 SHA 反而会让每次改 ci-template.yml 都要同步改调用方。
-test('本仓库的 reusable workflow（./.github/…）豁免', () => {
-  const offenders = findUnpinnedUses('pr.yml', ['    uses: ./.github/workflows/ci-template.yml']);
-
-  assert.deepEqual(offenders, []);
-});
-
-// 镜像 tag 和 git tag 一样能被重新指向，容器 step 拿得到工作区与 token；docker 引用必须钉 sha256 digest。
-test('docker:// 引用必须带 @sha256 digest，可变 tag 被抓', () => {
-  const digest = 'a'.repeat(64);
-  assert.deepEqual(
-    findUnpinnedUses('ci.yml', [
-      '      - uses: docker://alpine:3.20',
-      '      - uses: docker://ghcr.io/x/y:latest',
-      `      - uses: docker://alpine:3.20@sha256:${digest}`,
-      '      - uses: docker://alpine@sha256:abc'
-    ]),
-    [
-      'ci.yml:1 -> docker://alpine:3.20',
-      'ci.yml:2 -> docker://ghcr.io/x/y:latest',
-      'ci.yml:4 -> docker://alpine@sha256:abc'
-    ]
-  );
-});
-
-test('docker 型 action 的 image: docker://… 同样要钉 digest；Dockerfile 路径不算外部镜像', () => {
-  const digest = 'b'.repeat(64);
-  assert.deepEqual(
-    findUnpinnedUses('action.yml', [
-      'runs:',
-      '  using: docker',
-      "  image: 'docker://node:26'",
-      `  image: docker://node:26@sha256:${digest}`,
-      '  image: Dockerfile'
-    ]),
-    ['action.yml:3 -> docker://node:26']
-  );
+test('短 SHA 不算钉住', () => {
+  assert.deepEqual(unpinned(workflow('      - uses: actions/checkout@d23441a')), [
+    '.github/workflows/ci.yml:5 -> actions/checkout@d23441a'
+  ]);
 });
 
 test('完全没有 ref 的 uses 也是可变引用', () => {
-  const offenders = findUnpinnedUses('ci.yml', ['      - uses: foo/bar']);
-
-  assert.deepEqual(offenders, ['ci.yml:1 -> foo/bar']);
+  assert.deepEqual(unpinned(workflow('      - uses: foo/bar')), ['.github/workflows/ci.yml:5 -> foo/bar']);
 });
 
 test('注释掉的 uses 不算', () => {
-  assert.deepEqual(findUnpinnedUses('ci.yml', ['      # - uses: foo/bar@v1']), []);
+  assert.deepEqual(unpinned(workflow('      # - uses: foo/bar@v1', `      - uses: ${PINNED}`)), []);
 });
 
-// 复合 action（.github/actions/*/action.yml）里也 `uses:` 第三方 action，
-// 只扫 workflows/ 会漏掉半个供应链面，所以审计入口取整个 .github。
+test('本仓库的复合 action / reusable workflow（./…）豁免', () => {
+  assert.deepEqual(unpinned(workflow('      - uses: ./.github/actions/setup-workspace')), []);
+});
+
+// 逐行正则会放过这些合法写法：flow style 的 steps、加了引号的键、job 级 uses（reusable workflow）。
+test('flow style 的 steps、带引号的键、reusable workflow 的 job 级 uses 都被抓', () => {
+  const text = [
+    'jobs:',
+    '  a:',
+    '    runs-on: ubuntu-latest',
+    '    steps: [{ uses: foo/flow@v1 }, { run: echo }]',
+    '  b:',
+    '    runs-on: ubuntu-latest',
+    '    steps:',
+    "      - 'uses': foo/quoted@v2",
+    '  c:',
+    '    uses: org/repo/.github/workflows/release.yml@main'
+  ].join('\n');
+  assert.deepEqual(unpinned(text), [
+    '.github/workflows/ci.yml:4 -> foo/flow@v1',
+    '.github/workflows/ci.yml:8 -> foo/quoted@v2',
+    '.github/workflows/ci.yml:10 -> org/repo/.github/workflows/release.yml@main'
+  ]);
+});
+
+test('复合 action 的 runs.steps[*].uses 一样要钉 SHA', () => {
+  const text = [
+    'runs:',
+    '  using: composite',
+    '  steps:',
+    '    - uses: actions/cache/restore@v6',
+    `    - uses: ${PINNED}`
+  ].join('\n');
+  assert.deepEqual(unpinned(text, '.github/actions/x/action.yml'), [
+    '.github/actions/x/action.yml:4 -> actions/cache/restore@v6'
+  ]);
+});
+
+// 镜像 tag 和 git tag 一样能被重新指向，容器 step 拿得到工作区与 token；docker 引用必须钉 sha256 digest。
+test('docker:// 的 uses 必须带 @sha256 digest，可变 tag 与截断 digest 被抓', () => {
+  const text = workflow(
+    '      - uses: docker://alpine:3.20',
+    '      - uses: docker://ghcr.io/x/y:latest',
+    `      - uses: docker://alpine:3.20@sha256:${DIGEST}`,
+    '      - uses: docker://alpine@sha256:abc'
+  );
+  assert.deepEqual(unpinned(text), [
+    '.github/workflows/ci.yml:5 -> docker://alpine:3.20',
+    '.github/workflows/ci.yml:6 -> docker://ghcr.io/x/y:latest',
+    '.github/workflows/ci.yml:8 -> docker://alpine@sha256:abc'
+  ]);
+});
+
+test('docker 型 action 的 runs.image：外部镜像要钉 digest，仓库内 Dockerfile 不算', () => {
+  const action = image => ['runs:', '  using: docker', `  image: ${image}`].join('\n');
+  assert.deepEqual(unpinned(action("'docker://node:26'"), '.github/actions/d/action.yml'), [
+    '.github/actions/d/action.yml:3 -> docker://node:26'
+  ]);
+  assert.deepEqual(unpinned(action(`docker://node:26@sha256:${DIGEST}`), '.github/actions/d/action.yml'), []);
+  assert.deepEqual(unpinned(action('Dockerfile'), '.github/actions/d/action.yml'), []);
+});
+
+test('YAML 解析失败或形状不对时直接报错（fail closed），不当成「没有 uses」放行', () => {
+  assert.throws(() => unpinned('jobs:\n  a: [unclosed'), /\.github\/workflows\/ci\.yml: YAML 解析失败/);
+  assert.throws(() => unpinned('name: no jobs'), /\.github\/workflows\/ci\.yml: workflow 缺少 jobs 映射/);
+  assert.throws(() => unpinned('name: x', '.github/actions/x/action.yml'), /action\.yml: action 缺少 runs 映射/);
+  assert.throws(() => unpinned(['jobs:', '  a:', '    steps: { uses: x@v1 }'].join('\n')), /jobs\.a\.steps 必须是列表/);
+});
+
+test('workflow / action 之外的 YAML（dependabot、issue 模板）不按 action 规则检查', () => {
+  assert.deepEqual(unpinned('version: 2\nupdates: []', '.github/dependabot.yml'), []);
+});
+
+// 复合 action（.github/actions/*/action.yml）里也 `uses:` 第三方 action，审计入口取整个 .github。
 test('仓库现状：.github 下全部 workflow 与复合 action 通过（回归护栏）', async () => {
   const githubDir = path.resolve(import.meta.dirname, '../../.github');
 
