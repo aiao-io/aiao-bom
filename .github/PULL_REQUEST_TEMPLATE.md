@@ -19,7 +19,7 @@
 
 ## Checklist
 
-- [ ] The PR title and every commit follow `type(scope): subject` with exactly one space after the colon (types and scopes in `scripts/commit-convention.mjs`, checked by the `pr-title` workflow); they decide how `nx release` bumps the four packages: a `feat` or `!` that changes package files uses a package scope, and a commit that changes `nx.json` / `tsconfig.base.json` without package files uses a non-bumping type.
+- [ ] The PR title and every commit follow `type(scope): subject` with exactly one space after the colon (types and scopes in `scripts/commit-convention.mjs`, checked by the `pr-title` workflow); they decide how `nx release` bumps the four packages, and the `pr-title` workflow checks every commit and the squash commit against nx's own computation (a `feat` / breaking change on package files needs the scope of a package it changes; a commit without package files must not bump them).
 - [ ] I followed TDD and added a failing test before the implementation.
 - [ ] TypeScript strict checks pass and ESLint reports zero warnings (`pnpm nx run-many -t lint typecheck`).
 - [ ] New or changed behavior has tests (`pnpm nx run-many -t test`); package changes keep `benchmarks:audit-bom-bundle` within budget.
