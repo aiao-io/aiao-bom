@@ -2,10 +2,10 @@
  * scripts/audit/ci-gate.mjs
  *
  * 必需检查的配置审计：`.github/workflows/ci.yml` 里 `gate` 必须 needs 其余**全部** job；
- * `.github/workflows/pr-title.yml` 必须在 edited 时重跑、经 env 检查 PR 标题与全部提交。
+ * `.github/workflows/pr-title.yml` 必须在 edited 时重跑、经 env 检查 PR 标题（连同整个 PR 改动的文件）与全部提交。
  *
  * @remarks
- * 分支保护只把 `gate` 设为必需检查（参照 aiao-io/rxdb ci-template.yml 的 `gate`）。新增 job 却忘了加进
+ * 分支保护要把 `gate` 与 `pr-title` 都设为必需检查（`gate` 参照 aiao-io/rxdb ci-template.yml）。新增 job 却忘了加进
  * `gate.needs` 时，那个 job 红了 `gate` 照样绿，必需检查形同虚设；`gate` 不是 `if: always()` 时，上游失败
  * 会让它被跳过，而跳过的必需检查在 GitHub 里算通过。`gate` 的断言步骤用 `toJSON(needs)` 逐个检查结果，
  * 所以 needs 写全就够了，不必在脚本里再列一遍 job 名。
@@ -66,8 +66,16 @@ export function prTitleProblems(workflow) {
   const runs = steps.map(step => String(step.run ?? ''));
   if (runs.some(run => run.includes('github.event.pull_request.title')))
     problems.push('pr-title.yml 把 PR 标题直接插值进了 run:（必须经 env 传参）');
-  const titleStep = steps.find(step => String(step.run ?? '').includes('commit-lint.mjs --message="$PR_TITLE"'));
-  if (!titleStep || titleStep.env?.PR_TITLE !== '${{ github.event.pull_request.title }}')
+  // 标题按整个 PR 改动的文件核对 scope 与 type（squash 后就是这些文件），所以还要 --files-range
+  const titleStep = steps.find(step =>
+    String(step.run ?? '').includes('commit-lint.mjs --message="$PR_TITLE" --files-range="$BASE_SHA...$HEAD_SHA"')
+  );
+  if (
+    !titleStep ||
+    titleStep.env?.PR_TITLE !== '${{ github.event.pull_request.title }}' ||
+    titleStep.env?.BASE_SHA !== '${{ github.event.pull_request.base.sha }}' ||
+    titleStep.env?.HEAD_SHA !== '${{ github.event.pull_request.head.sha }}'
+  )
     problems.push('pr-title.yml 没有用 commit-lint --message 检查 PR 标题');
   if (!runs.some(run => run.includes('commit-lint.mjs --range="$BASE_SHA..$HEAD_SHA"')))
     problems.push('pr-title.yml 没有用 commit-lint --range 检查 PR 内全部提交');

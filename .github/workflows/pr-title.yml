@@ -37,10 +37,14 @@ jobs:
         with:
           node-version-file: .nvmrc
       # commit-lint.mjs 只依赖 node 内置模块与 scripts/commit-convention.mjs，不需要安装依赖。
+      # 标题还要按整个 PR 改动的文件核对 scope 与 type（squash 后落到 main 的就是这些文件），见 commit-lint.mjs 的
+      # releaseScopeProblems：改了发布包的 feat / ! 要写发布包 scope，只改 nx.json / tsconfig.base.json 的不能用升版类 type。
       - name: PR title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: node scripts/commit-lint.mjs --message="$PR_TITLE"
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/commit-lint.mjs --message="$PR_TITLE" --files-range="$BASE_SHA...$HEAD_SHA"
       - name: Every commit in the PR
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

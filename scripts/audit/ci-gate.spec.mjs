@@ -71,8 +71,12 @@ const prTitleWorkflow = (overrides = {}) => ({
       name: 'pr-title',
       steps: [
         {
-          env: { PR_TITLE: '${{ github.event.pull_request.title }}' },
-          run: 'node scripts/commit-lint.mjs --message="$PR_TITLE"'
+          env: {
+            PR_TITLE: '${{ github.event.pull_request.title }}',
+            BASE_SHA: '${{ github.event.pull_request.base.sha }}',
+            HEAD_SHA: '${{ github.event.pull_request.head.sha }}'
+          },
+          run: 'node scripts/commit-lint.mjs --message="$PR_TITLE" --files-range="$BASE_SHA...$HEAD_SHA"'
         },
         {
           env: {
@@ -100,6 +104,13 @@ test('pr-title workflow：edited 也触发、job 名固定、标题与全部提�
     'pr-title.yml 把 PR 标题直接插值进了 run:（必须经 env 传参）',
     'pr-title.yml 没有用 commit-lint --message 检查 PR 标题'
   ]);
+  // 标题要按整个 PR 改动的文件核对 scope（squash 后就是这些文件），漏了 --files-range 或 SHA 不经 env 都不行
+  const noFiles = prTitleWorkflow();
+  noFiles.jobs['pr-title'].steps[0].run = 'node scripts/commit-lint.mjs --message="$PR_TITLE"';
+  assert.deepEqual(prTitleProblems(noFiles), ['pr-title.yml 没有用 commit-lint --message 检查 PR 标题']);
+  const noShaEnv = prTitleWorkflow();
+  delete noShaEnv.jobs['pr-title'].steps[0].env.BASE_SHA;
+  assert.deepEqual(prTitleProblems(noShaEnv), ['pr-title.yml 没有用 commit-lint --message 检查 PR 标题']);
   const noRange = prTitleWorkflow();
   noRange.jobs['pr-title'].steps.pop();
   assert.deepEqual(prTitleProblems(noRange), ['pr-title.yml 没有用 commit-lint --range 检查 PR 内全部提交']);

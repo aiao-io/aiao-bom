@@ -208,8 +208,9 @@ jobs:
           path: apps/aiao-bom-e2e/test-output/playwright-cloudflare/**
           if-no-files-found: error
 
-  # 分支保护只需把这一个检查设为必需。needs 必须覆盖本 workflow 的全部 job（scripts:ci-gate 校验），
-  # always() 保证上游失败时它照样运行并失败；skipped 算通过（例如非 PR 事件里按条件跳过的步骤不影响 job 本身）。
+  # 分支保护要把这个 gate 和 pr-title.yml 的 pr-title 两个检查都设为必需。needs 必须覆盖本 workflow 的全部 job
+  # （scripts:ci-gate 校验），always() 保证上游失败时它照样运行并失败；skipped 也算通过，只有带 job 级 if 的 job
+  # 才会被跳过（目前没有）。
   gate:
     name: gate
     needs: [main, test, postgres, rxdb-story-index, e2e]

@@ -94,13 +94,17 @@
       "plugin": "@nx/playwright/plugin"
     }
   ],
+  "pluginsConfig": {
+    "@nx/js": {
+      "projectsAffectedByDependencyUpdates": "auto"
+    }
+  },
   "release": {
     "projects": ["packages/*"],
     "releaseTag": {
       "pattern": "v{version}"
     },
     "conventionalCommits": {
-      "useCommitScope": false,
       "types": {
         "cleanup": {
           "semverBump": "none",

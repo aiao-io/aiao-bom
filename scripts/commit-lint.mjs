@@ -70,6 +70,62 @@ export function validateCommitMessage(message, config) {
   return { ok: false, firstLine };
 }
 
+/** 由本仓库用 nx release 发版的四个包（固定分组），也是它们的 scope。 */
+export const RELEASE_SCOPES = [
+  'rxdb-plugin-bom',
+  'rxdb-plugin-bom-angular',
+  'rxdb-plugin-bom-react',
+  'rxdb-plugin-bom-vue'
+];
+
+/** nx release 里 semverBump 不是 none 的 type（单测核对 nx 配置）；带 `!` 的提交无论 type 都升版。 */
+export const BUMPING_TYPES = ['feat', 'fix'];
+
+/**
+ * nx 把这些根目录文件的任何改动都算成影响全部项目（nx.json 是隐式全量依赖，tsconfig.base.json 被所有 TS 项目引用）。
+ * 锁文件与根 package.json 不在此列：nx.json 设了 `projectsAffectedByDependencyUpdates: 'auto'`，按依赖是否真的变了判断。
+ * `scripts/nx-release-bump.spec.mjs` 用 nx 自己的「文件 → 项目」映射核对这份清单。
+ */
+export const GLOBAL_FILES = ['nx.json', 'tsconfig.base.json'];
+
+const RELEASE_FILE = new RegExp(`^packages/(?:${RELEASE_SCOPES.join('|')})/`);
+
+/**
+ * 按提交改动的文件核对 scope / type 与 nx release 的升版判定是否一致（nx 沿用默认的 useCommitScope=true）。
+ *
+ * - 改了发布包的 `feat` 或 `!` 提交，scope 必须是发布包：否则 nx 只把它算「间接相关」，最多升 patch，`feat` 与 `!` 都丢了。
+ * - 只改了全局文件（没碰发布包）的升版类提交（`feat` / `fix` / `!`），scope 不是发布包时会让四个包在没有包改动时升 patch；
+ *   这类提交 type 只能是不升版的那几类，或者确实是包的改动就写发布包 scope。
+ *
+ * @param {string} message 提交文案（只看首行）
+ * @param {string[]} files 提交（或整个 PR）改动的文件，相对仓库根
+ * @returns {string[]} 问题说明；格式不合规的文案交给 validateCommitMessage，这里不重复报
+ */
+export function releaseScopeProblems(message, files) {
+  const header = /^(?<type>[^\s():!]+)\((?<scope>[^)]+)\)(?<breaking>!)?: /.exec(message.split('\n')[0]);
+  if (!header) return [];
+  const { type, scope, breaking } = header.groups;
+  const releaseScoped = RELEASE_SCOPES.includes(scope);
+  const touchesRelease = files.some(file => RELEASE_FILE.test(file));
+  const globalFiles = files.filter(file => GLOBAL_FILES.includes(file));
+  const bumping = BUMPING_TYPES.includes(type) || Boolean(breaking);
+  const problems = [];
+  if (touchesRelease && (type === 'feat' || breaking) && !releaseScoped) {
+    problems.push(
+      `改了发布包的 feat / 破坏性提交，scope 必须是发布包（${RELEASE_SCOPES.join(' / ')}）：` +
+        `scope 是 ${scope} 时 nx release 只升 patch，feat 与 ! 都会丢失`
+    );
+  }
+  if (!touchesRelease && globalFiles.length > 0 && bumping && !releaseScoped) {
+    problems.push(
+      `只改了全局文件 ${globalFiles.join('、')} 的 ${type}${breaking ? '!' : ''} 提交会让四个发布包都升版` +
+        '（nx 把这些文件算作影响全部项目）：type 改用 chore / build / ci / docs / test / refactor 等不升版的类型，' +
+        '确实是包的改动就写发布包 scope'
+    );
+  }
+  return problems;
+}
+
 /**
  * 解析 `--flag=value` 或 `--flag value`。
  * @param {string[]} argv 完整 argv
@@ -90,6 +146,9 @@ export const parseRange = argv => parseOption(argv, '--range', '--range=origin/m
 
 /** 解析 `--message=…`。 */
 export const parseMessage = argv => parseOption(argv, '--message', '--message="feat(aiao-bom): 标题"');
+
+/** 解析 `--files-range=A...B`：PR 标题按整个 PR 改动的文件核对（squash 后就是这些文件）。 */
+export const parseFilesRange = argv => parseOption(argv, '--files-range', '--files-range=origin/main...HEAD');
 
 /**
  * 解析 `%H %B%x00` 格式的 git log 输出。用 NUL 分隔：正文是多行的。
@@ -123,32 +182,52 @@ function reportFailure(firstLine, message) {
   );
 }
 
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
+const changedFiles = (...args) =>
+  git(...args)
+    .split('\n')
+    .filter(Boolean);
+
 const main = () => {
   const config = { types: COMMIT_TYPES, scopes: COMMIT_SCOPES };
   const message = parseMessage(process.argv);
   if (message !== null) {
     const result = validateCommitMessage(message, config);
-    if (result.ok) {
-      console.log(`✅ 标题合规：${message}`);
-      return 0;
+    if (!result.ok) {
+      console.log('squash merge 时这条标题会成为 main 上的提交，决定 nx release 怎么升版，必须合规。\n');
+      reportFailure(result.firstLine, message);
+      return 1;
     }
-    console.log('squash merge 时这条标题会成为 main 上的提交，决定 nx release 怎么升版，必须合规。\n');
-    reportFailure(result.firstLine, message);
-    return 1;
+    const filesRange = parseFilesRange(process.argv);
+    if (filesRange === null) throw new Error('--message 必须同时给 --files-range，PR 标题要按整个 PR 改动的文件核对');
+    const problems = releaseScopeProblems(message, changedFiles('diff', '--name-only', filesRange));
+    for (const problem of problems) console.log(`❌ ${problem}`);
+    if (problems.length > 0) return 1;
+    console.log(`✅ 标题合规：${message}`);
+    return 0;
   }
 
   const range = parseRange(process.argv);
   if (range === null) throw new Error('用法：commit-lint.mjs --message=<标题> | --range=<A..B>');
-  const commits = parseCommitLog(
-    execFileSync('git', ['log', '--no-merges', '--pretty=format:%H %B%x00', range], { encoding: 'utf8' })
-  );
-  const failures = commits.filter(commit => !validateCommitMessage(commit.message, config).ok);
-  console.log(`区间 ${range}：${commits.length} 条提交，${failures.length} 条不合规。`);
-  for (const commit of failures) {
+  const commits = parseCommitLog(git('log', '--no-merges', '--pretty=format:%H %B%x00', range));
+  let failures = 0;
+  for (const commit of commits) {
+    const result = validateCommitMessage(commit.message, config);
+    const problems =
+      result.ok ?
+        releaseScopeProblems(
+          commit.message,
+          changedFiles('diff-tree', '--no-commit-id', '--name-only', '-r', '--root', commit.sha)
+        )
+      : [];
+    if (result.ok && problems.length === 0) continue;
+    failures++;
     console.log(`\n❌ ${commit.sha.slice(0, 8)}`);
-    reportFailure(commit.message.split('\n')[0].trim(), commit.message);
+    if (!result.ok) reportFailure(result.firstLine, commit.message);
+    for (const problem of problems) console.log(`   ${problem}`);
   }
-  return failures.length > 0 ? 1 : 0;
+  console.log(`区间 ${range}：${commits.length} 条提交，${failures} 条不合规。`);
+  return failures > 0 ? 1 : 0;
 };
 
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
