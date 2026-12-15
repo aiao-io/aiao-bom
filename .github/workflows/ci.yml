@@ -36,28 +36,20 @@ jobs:
       # 项目图建不起来就在这里失败，而不是让后面每个 nx 步骤各报一次。
       - name: Validate Nx project graph
         run: pnpm exec nx show projects
-      # 以下四道是从 aiao-io/rxdb 继承的通用门禁，脚本与单测在 scripts/（单测由 test job 的 scripts:test 跑）。
-      # 提交标题决定 nx release 怎么升版：squash merge 时落到 main 的是 PR 标题，merge commit 时是分支上的
-      # 每一条提交，两样都查。标题与 SHA 是外部输入，经 env 传参，绝不直接插值进 shell。
-      - name: Commit message convention (PR title)
-        if: ${{ github.event_name == 'pull_request' }}
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: node scripts/commit-lint.mjs --message="$PR_TITLE"
-      - name: Commit message convention (PR commits)
-        if: ${{ github.event_name == 'pull_request' }}
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/commit-lint.mjs --range="$BASE_SHA..$HEAD_SHA"
+      # 以下是从 aiao-io/rxdb 继承的通用门禁，脚本与单测在 scripts/（单测由 test job 的 scripts:test 跑）。
+      # 提交约定检查在单独的 pr-title.yml：它要在改标题（edited）时重跑，这里不能加 edited，理由见那边的注释。
       # tag 可以被强推：.github 下全部 workflow 与复合 action 的第三方 action 必须钉 40 位 commit SHA。
       - name: Third-party action pin gate
         run: pnpm nx run scripts:action-pins --output-style=static
       # pnpm patch 不随包发出：补丁不得覆盖四个发布包的运行时依赖，否则测试因补丁而绿、npm 用户拿到原包。
       - name: Workspace patch gate
         run: pnpm nx run scripts:workspace-patches --output-style=static
-      # 分支保护只认 gate：新增 job 必须同时加进 gate.needs。
-      - name: CI gate coverage
+      # 四个发布包的公共 API 与 requirements/api-baseline/ 一致：移除导出 / 改变种类是破坏性变化（提交标题要带 !），
+      # 新增导出要同 PR 更新基线（node scripts/audit/api-surface.mjs --update）。
+      - name: Public API surface gate
+        run: pnpm nx run scripts:api-surface --output-style=static
+      # 分支保护要求 gate 与 pr-title：新增 job 必须同时加进 gate.needs，pr-title.yml 的配置也一并核对。
+      - name: Required checks configuration
         run: pnpm nx run scripts:ci-gate --output-style=static
       - name: Format
         run: pnpm nx format:check --all

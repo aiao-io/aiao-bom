@@ -1,0 +1,48 @@
+name: PR title
+
+# 提交约定检查，从 ci.yml 拆出来的轻量 workflow，分支保护要把这里的 `pr-title` 与 ci.yml 的 `gate` 都设为必需。
+#
+# 为什么单独一个 workflow：标题会被改（edited），改 base 分支也只发 edited 事件，这两种情况都必须重跑检查；
+# 而 ci.yml 不能加 edited——那会给同一个 SHA 再产出一份 gate 结果，可能把之前红的 gate 盖绿。
+#
+# 为什么标题和全部提交都查：本仓库同时允许 squash / merge commit / rebase。squash 时落到 main 的是 PR 标题
+# （只有一个提交时是那个提交的标题），merge commit 与 rebase 时是分支上的每一条提交。nx release 按 main 上的
+# 提交标题决定四个发布包怎么升版，所以两样都必须合规。PR 内的 merge 提交（如 Merge branch 'main'）不算进来，
+# 合并时 GitHub 生成的 Merge pull request 提交也不在 PR 范围内。
+#
+# 标题与 SHA 是外部输入，只经 env 传参，绝不直接插值进 shell。
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # --range 要能从 base 一路走到 head
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # commit-lint.mjs 只依赖 node 内置模块与 scripts/commit-convention.mjs，不需要安装依赖。
+      - name: PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/commit-lint.mjs --message="$PR_TITLE"
+      - name: Every commit in the PR
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/commit-lint.mjs --range="$BASE_SHA..$HEAD_SHA"

@@ -1,7 +1,8 @@
 /**
  * scripts/audit/ci-gate.mjs
  *
- * 汇总 job `gate` 的覆盖审计：`.github/workflows/ci.yml` 里 `gate` 必须 needs 其余**全部** job。
+ * 必需检查的配置审计：`.github/workflows/ci.yml` 里 `gate` 必须 needs 其余**全部** job；
+ * `.github/workflows/pr-title.yml` 必须在 edited 时重跑、经 env 检查 PR 标题与全部提交。
  *
  * @remarks
  * 分支保护只把 `gate` 设为必需检查（参照 aiao-io/rxdb ci-template.yml 的 `gate`）。新增 job 却忘了加进
@@ -23,10 +24,17 @@ import { parse } from 'yaml';
  * @returns {string[]} 每条问题一行；没有问题时为空
  */
 export function gateProblems(workflow) {
-  const jobs = workflow.jobs ?? {};
+  // 形状不对就抛错（fail closed）：把解析失败当成「没有 job」会让审计在最该报警时报 ✅。
+  const isMap = value => typeof value === 'object' && value !== null && !Array.isArray(value);
+  if (!isMap(workflow)) throw new Error('workflow 必须是对象（YAML 解析结果形状不对）');
+  if (workflow.jobs === undefined) throw new Error('workflow 缺少 jobs');
+  if (!isMap(workflow.jobs)) throw new Error('workflow 的 jobs 必须是映射');
+  const jobs = workflow.jobs;
   const gate = jobs.gate;
   if (!gate) return ['缺少 id 为 gate 的汇总 job'];
-  const needs = new Set([gate.needs ?? []].flat());
+  const rawNeeds = [gate.needs ?? []].flat();
+  if (!rawNeeds.every(need => typeof need === 'string')) throw new Error('gate.needs 必须是字符串或字符串数组');
+  const needs = new Set(rawNeeds);
   const others = Object.keys(jobs).filter(id => id !== 'gate');
   const problems = [];
   const missing = others.filter(id => !needs.has(id));
@@ -39,15 +47,45 @@ export function gateProblems(workflow) {
   return problems;
 }
 
+/**
+ * 找出 `.github/workflows/pr-title.yml` 的问题。
+ *
+ * 标题检查单独成一个 workflow：它要在 `edited`（改标题、改 base）时重跑，而 ci.yml 不能加 `edited`——
+ * 那样会给同一个 SHA 再产出一份 gate 结果，可能把之前红的 gate 盖绿。
+ * @param {Record<string, unknown>} workflow 解析后的 pr-title.yml
+ * @returns {string[]} 每条问题一行；没有问题时为空
+ */
+export function prTitleProblems(workflow) {
+  const problems = [];
+  const types = workflow?.on?.pull_request?.types ?? [];
+  const missingTypes = ['opened', 'edited', 'synchronize', 'reopened'].filter(type => !types.includes(type));
+  if (missingTypes.length) problems.push(`pr-title.yml 的 pull_request.types 缺少：${missingTypes.join(', ')}`);
+  const job = workflow?.jobs?.['pr-title'];
+  if (!job || job.name !== 'pr-title') return [...problems, 'pr-title.yml 缺少 id 与 name 都是 pr-title 的 job'];
+  const steps = job.steps ?? [];
+  const runs = steps.map(step => String(step.run ?? ''));
+  if (runs.some(run => run.includes('github.event.pull_request.title')))
+    problems.push('pr-title.yml 把 PR 标题直接插值进了 run:（必须经 env 传参）');
+  const titleStep = steps.find(step => String(step.run ?? '').includes('commit-lint.mjs --message="$PR_TITLE"'));
+  if (!titleStep || titleStep.env?.PR_TITLE !== '${{ github.event.pull_request.title }}')
+    problems.push('pr-title.yml 没有用 commit-lint --message 检查 PR 标题');
+  if (!runs.some(run => run.includes('commit-lint.mjs --range="$BASE_SHA..$HEAD_SHA"')))
+    problems.push('pr-title.yml 没有用 commit-lint --range 检查 PR 内全部提交');
+  return problems;
+}
+
 const main = () => {
-  const file = path.resolve(import.meta.dirname, '../../.github/workflows/ci.yml');
-  const problems = gateProblems(parse(readFileSync(file, 'utf8')));
+  const dir = path.resolve(import.meta.dirname, '../../.github/workflows');
+  const problems = [
+    ...gateProblems(parse(readFileSync(path.join(dir, 'ci.yml'), 'utf8'))),
+    ...prTitleProblems(parse(readFileSync(path.join(dir, 'pr-title.yml'), 'utf8')))
+  ];
   if (problems.length > 0) {
-    console.error('❌ ci.yml 的 gate job 没有覆盖全部 job：');
+    console.error('❌ 必需检查（ci.yml 的 gate、pr-title.yml）配置不完整：');
     for (const problem of problems) console.error(`   ${problem}`);
     process.exit(1);
   }
-  process.stdout.write('✅ CI gate covers every job.\n');
+  process.stdout.write('✅ CI gate covers every job; pr-title checks the title and every commit.\n');
 };
 
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) main();
