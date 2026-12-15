@@ -172,12 +172,14 @@ jobs:
           path: apps/aiao-bom-e2e/test-output/playwright/**
           if-no-files-found: error
       # scale-model.spec.ts 写出的 50k 交互性能报告（各项 p95、原始样本、runner CPU），供跨运行对比。
+      # 只传这一个文件：test-output/evidence/ 下另有 6 个 spec 写的证据，传整个目录时 scale-model 被跳过、
+      # 过滤或改名也照样有文件可传，if-no-files-found: error 就拦不住这份报告缺失。
       - name: Upload performance evidence
         if: ${{ !cancelled() && (steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-performance
-          path: apps/aiao-bom-e2e/test-output/evidence/**
+          path: apps/aiao-bom-e2e/test-output/evidence/50k-model-performance.json
           if-no-files-found: error
       - name: Upload Playwright report (e2e-cloudflare)
         if: ${{ !cancelled() && (steps.e2e_cloudflare.outcome == 'success' || steps.e2e_cloudflare.outcome == 'failure') }}
