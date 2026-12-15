@@ -13,7 +13,7 @@ import {
   STATUS_EMOJI,
   SUMMARY_ROWS
 } from '../../../scripts/audit/requirements-consistency.mjs';
-import { findRxdbLinks } from './rxdb-links.mjs';
+import { findRxdbReferences } from './rxdb-links.mjs';
 
 const views = ['status-overview.md', 'roadmap.md', 'capability-matrix.md', 'verification-report.md'];
 const requiredFiles = [
@@ -269,11 +269,34 @@ async function checkCapabilities(stories, workspaceRoot, errors) {
 
 /** 指向 aiao-io/rxdb 文件的绝对链接只能钉在这些登记过的提交上（相对仓库根）。 */
 export const RXDB_PINNED_COMMITS = 'requirements/external/rxdb-pinned-commits.json';
+/** 放行的页面写法，报错提示里列出。 */
+const RXDB_ALLOWED_PAGES =
+  '仓库根、pull/<N>（及 files / commits / checks）、issues/<N>、commit/<40 位 SHA>、actions/runs/<N>（及 job / attempts）';
+
+/** 一处 rxdb 引用的问题；没有问题时为 undefined。 */
+function rxdbReferenceProblem({ verdict, snippet }, { shas, template }) {
+  if (verdict.kind === 'dot') {
+    return `aiao-io/rxdb 链接里有 . 或 .. 路径段，会伪装成别的页面 → ${snippet}；去掉 . / .. 段，直接写目标路径`;
+  }
+  if (verdict.kind === 'unknown') {
+    return `无法识别的 aiao-io/rxdb 链接写法 → ${snippet}；文件引用写成 blob|tree|raw|blame/<登记的 40 位 SHA>/…，页面只放行${RXDB_ALLOWED_PAGES}`;
+  }
+  if (verdict.kind !== 'file' || (template && verdict.placeholder)) return undefined;
+  if (!/^[0-9a-f]{40}$/.test(verdict.ref)) {
+    return `指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${snippet}；改成 ${RXDB_PINNED_COMMITS} 里登记的提交`;
+  }
+  if (!shas.has(verdict.ref)) {
+    return `指向 aiao-io/rxdb 的文件引用钉的提交没有登记 → ${snippet}；把提交登记进 ${RXDB_PINNED_COMMITS}，或改用已登记的提交`;
+  }
+  return undefined;
+}
+
 /**
- * 两处需求目录（含模板）里指向 aiao-io/rxdb 的 URL：凡是 GitHub 会渲染成链接的，以及代码与 frontmatter 里出现的
- * （提取与分类见 rxdb-links.mjs）。文件引用必须钉 40 位提交 SHA，且该提交在登记表里；非文件引用（仓库根、pull、
- * issues、commit/<SHA>）放行；其它写法报错。报错带文件、行号与 URL。只校验钉的是哪个提交，不校验路径在那个
- * 提交里是否存在（离线做不到；路径由写链接时核对）。模板里带占位符的链接也查 SHA。
+ * 两处需求目录（含模板、frontmatter、代码块）里出现的每一处 `github.com/aiao-io/rxdb` 或
+ * `raw.githubusercontent.com/aiao-io/rxdb` 都检查，不论写法、也不论 GitHub 是否把它渲染成链接（扫描规则见
+ * rxdb-links.mjs）。文件引用必须钉登记过的 40 位 SHA（只有模板里 ref 可以写成 `<…>` / `XXX` 占位符）；放行页面按
+ * 白名单写死段数；点段与其它写法报错。报错带文件、行号、原文片段与修正提示。只校验钉的是哪个提交，不校验路径在
+ * 那个提交里是否存在（离线做不到；路径由写链接时核对）。
  */
 async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
   let registered;
@@ -296,16 +319,10 @@ async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
   ];
   for (const file of files) {
     const rel = path.relative(workspaceRoot, file).split(path.sep).join('/');
-    const { links, frontmatterError } = findRxdbLinks(await readFile(file, 'utf8'));
-    if (frontmatterError)
-      errors.push(`${rel}: frontmatter 不是合法 YAML，其中的 rxdb 链接无法检查（${frontmatterError}）`);
-    for (const { url, line, link } of links) {
-      const where = `${rel}:${line}`;
-      if (link.kind === 'unknown') errors.push(`${where}: 无法识别的 aiao-io/rxdb 链接写法 → ${link.detail}（${url}）`);
-      else if (link.kind === 'file' && !/^[0-9a-f]{40}$/.test(link.ref))
-        errors.push(`${where}: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${link.ref}（${url}）`);
-      else if (link.kind === 'file' && !shas.has(link.ref))
-        errors.push(`${where}: 指向 aiao-io/rxdb 的文件引用钉的提交没有登记 → ${link.ref}（${url}）`);
+    const template = file.endsWith('.template.md');
+    for (const reference of findRxdbReferences(await readFile(file, 'utf8'))) {
+      const problem = rxdbReferenceProblem(reference, { shas, template });
+      if (problem) errors.push(`${rel}:${reference.line}: ${problem}`);
     }
   }
 }

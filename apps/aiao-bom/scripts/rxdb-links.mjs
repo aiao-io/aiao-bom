@@ -1,167 +1,163 @@
 /**
- * 需求文档里指向 aiao-io/rxdb 的 URL 的提取与分类。
+ * 需求文档里指向 aiao-io/rxdb 的引用：在原文上逐行、逐处做 fail closed 扫描（共性规格 P，取代按渲染结果提取链接的做法）。
  *
- * 提取不再手写正则切 Markdown：用 GFM 解析器（mdast-util-from-markdown + micromark-extension-gfm）拿到 GitHub 会渲染成
- * 链接的全部地址——`link`（行内链接、`<…>` 自动链接、GFM 裸 URL 自动链接）、`image`、`definition`（引用式定义）的
- * `url`，以及 `html` 节点里的 `href` / `src`。不会渲染成链接、但出现在文档里的地址另外补扫：`code`、`inlineCode` 的
- * 文本与 frontmatter 里的每个字符串值。
+ * 这道门禁要保证的只有一条：任何指向 rxdb 文件的引用都钉了已登记的提交。它不关心一段文字会不会被 GitHub 渲染成链接
+ * ——用解析器模拟渲染，在未闭合的 `[`、HTML 块里的裸 URL、实体编码的 href、`srcset`、百分号编码的 owner、截断点后面
+ * 的 `/../..` 这些边角上都对不上，每一处都是漏判。所以改成严格的超集扫描：
  *
- * 每个地址再按 urlsInText 切分：GFM 的裸 URL 自动链接会把紧跟的中文正文、甚至用 `，` 或 `;` 连着的下一个 URL 一起
- * 吞进同一个链接，不切开就会误报或漏检第二个 URL。判定统一用 `new URL()`，见 classifyRxdbUrl。
+ * 1. 逐行预处理（行号不变）：解码 HTML 字符实体（命名与数字，含不带分号的旧式写法），`\` 换成 `/`，`%XX` 里属于
+ *    ASCII 字母、数字、`-._~` 的解码回原字符。只在副本上扫描，报错显示原文片段。
+ * 2. 找出每一处 `github.com`、`www.github.com`、`raw.githubusercontent.com`（不区分大小写，按位置逐个查找，不用正则，
+ *    一处不会吞掉另一处）：主机前面不能是字母、数字、`.`、`-`；后面紧跟 `/aiao-io/rxdb`，再往后不能是仓库名字符
+ *    （排除 `rxdb-test`、`rxdb.git`）。协议有无都算。
+ * 3. 从 `/aiao-io/rxdb` 之后最多读 4 个路径段，段内字符限 `[A-Za-z0-9._~!$&*+,;=:@%-]`，遇到别的字符就停。
+ * 4. 判定见 classifySegments：出现 `.` / `..` 段报错（读到的段之外、到空白或 `<` 为止的剩余文字里出现也算，比规格只看
+ *    前 4 段更严）；仓库根放行；文件引用要钉 ref；放行页面按白名单写死段数；其余报错。
  */
 
-import { fromMarkdown } from 'mdast-util-from-markdown';
-import { gfmFromMarkdown } from 'mdast-util-gfm';
-import { gfm } from 'micromark-extension-gfm';
-import { visit } from 'unist-util-visit';
-import { isScalar, LineCounter, parseDocument, visit as visitYaml } from 'yaml';
+import { decodeHTML } from 'entities';
 
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
-/** 一个 URL 的开头：`http://`、`https://` 或协议相对的 `//`。 */
-const URL_START = /(?:https?:)?\/\//gi;
-/** 空白与非 ASCII 之外的连续字符；URL 在空白或任何非 ASCII 字符处截断。 */
-const ASCII_RUN = /[!-~]+/g;
-const TRAILING_PUNCTUATION = /[!-/:-@[-`{-~]+$/;
-const HTML_URL_ATTRIBUTE = /\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
+const HOSTS = ['github.com', 'raw.githubusercontent.com'];
+const REPO_PATH = '/aiao-io/rxdb';
 const SHA = /^[0-9a-f]{40}$/;
-/** `pull/<N>` 后面允许的 GitHub 子页（白名单写死）；`issues/<N>` 没有子页。 */
+const MAX_SEGMENTS = 4;
+/** `pull/<N>` 后面允许的子页；`actions/runs/<N>` 后面允许的子页（只读到第 4 段，再往后不看）。 */
 const PULL_SUBPAGES = new Set(['files', 'commits', 'checks']);
+const RUN_SUBPAGES = new Set(['job', 'attempts']);
+const FILE_KINDS = new Set(['blob', 'tree', 'raw', 'blame']);
+
+const isAlnum = char => (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') || (char >= '0' && char <= '9');
+const isHostBoundary = char => char === undefined || !(isAlnum(char) || char === '.' || char === '-');
+const isRepoNameChar = char => char !== undefined && (isAlnum(char) || char === '.' || char === '_' || char === '-');
+const isSegmentChar = char => char !== undefined && (isAlnum(char) || '._~!$&*+,;=:@%-'.includes(char));
+const UNRESERVED = /^[A-Za-z0-9\-._~]$/;
+const ENTITY = /&(?:#[0-9]+;?|#[xX][0-9A-Fa-f]+;?|[A-Za-z][A-Za-z0-9]*;?)/y;
+const PERCENT = /%([0-9A-Fa-f]{2})/y;
 
 /**
- * 从一段文本里切出 URL：先在空白或非 ASCII 字符处截断，再在每个 URL 开头处切开（相连的多个 URL 各自成段），
- * 最后反复去掉结尾的 ASCII 标点。
- * @param {string} text 任意文本（代码、frontmatter 字符串值、解析器给出的链接地址）
- * @returns {Array<{ url: string, index: number }>} URL 及其在 text 里的起始位置
+ * 一行原文的扫描副本：解码实体、`\` → `/`、解码属于 unreserved 的 `%XX`。
+ * @param {string} line 原文一行
+ * @returns {{ text: string, origin: Array<[number, number]> }} 副本，以及副本每个字符对应的原文区间
  */
-export function urlsInText(text) {
-  const results = [];
-  for (const run of text.matchAll(ASCII_RUN)) {
-    const starts = [...run[0].matchAll(URL_START)].map(match => match.index);
-    starts.forEach((start, i) => {
-      const url = run[0].slice(start, starts[i + 1]).replace(TRAILING_PUNCTUATION, '');
-      if (url.replace(URL_START, '') !== '') results.push({ url, index: run.index + start });
-    });
-  }
-  return results;
-}
-
-/**
- * 判定一个 URL 是不是指向 aiao-io/rxdb，以及是哪一类引用。
- *
- * `new URL()` 解析，协议相对的 `//…` 按 https 补全；路径一律取 `pathname`，`..`、`%2e%2e` 已被归一化，
- * `pull/275/../../blob/main/a.md` 按它实际指向的文件引用判定；host 转小写、`www.` 视为同一 host，只认 github.com 与
- * raw.githubusercontent.com；路径前两段必须是 aiao-io/rxdb（大小写不敏感）。之后：
- * - 文件引用：github.com 的 `blob` / `tree` / `raw/<ref>`（`tree/<ref>` 不带路径也算）、raw.githubusercontent.com 的
- *   `<ref>`，必须钉登记过的 40 位 SHA；
- * - 非文件引用（放行）：仓库根、`pull/<N>`（及白名单子页 `files` / `commits` / `checks`）、`issues/<N>`、
- *   `commit/<40 位 SHA>`，段数写死；
- * - 其它写法一律「无法识别」，不默认放行。
- * @param {string} candidate urlsInText 切出来的 URL
- * @returns {{ kind: 'none' } | { kind: 'file', ref: string } | { kind: 'other' } | { kind: 'unknown', detail: string }} 分类
- */
-export function classifyRxdbUrl(candidate) {
-  let url;
-  try {
-    url = new URL(candidate.startsWith('//') ? `https:${candidate}` : candidate);
-  } catch {
-    return { kind: 'none' };
-  }
-  const host = url.hostname.toLowerCase().replace(/^www\./, '');
-  const [owner, repo, ...rest] = url.pathname.split('/').slice(1);
-  const isRxdb = owner?.toLowerCase() === 'aiao-io' && repo?.toLowerCase() === 'rxdb';
-  if (!/^https?:$/.test(url.protocol) || !isRxdb) return { kind: 'none' };
-  const segments = rest.filter(segment => segment !== '');
-  if (host === 'raw.githubusercontent.com') {
-    return segments.length > 0 ? { kind: 'file', ref: decodeURIComponent(segments[0]) } : unknown(segments);
-  }
-  if (host !== 'github.com') return { kind: 'none' };
-  const [kind, ref] = segments;
-  if (segments.length === 0) return { kind: 'other' };
-  if (/^(?:blob|tree|raw)$/i.test(kind) && ref !== undefined) return { kind: 'file', ref: decodeURIComponent(ref) };
-  const number = /^\d+$/.test(ref ?? '');
-  if (number && /^issues$/i.test(kind) && segments.length === 2) return { kind: 'other' };
-  if (
-    number &&
-    /^pull$/i.test(kind) &&
-    (segments.length === 2 || (segments.length === 3 && PULL_SUBPAGES.has(segments[2])))
-  ) {
-    return { kind: 'other' };
-  }
-  if (segments.length === 2 && /^commit$/i.test(kind) && SHA.test(ref)) return { kind: 'other' };
-  return unknown(segments);
-}
-
-const unknown = segments => ({ kind: 'unknown', detail: segments.join('/') });
-
-/** 一个节点里能找到 URL 的文本：链接类节点取 url，html 取 href / src，代码取全文。 */
-function nodeTexts(node) {
-  if (node.type === 'link' || node.type === 'image' || node.type === 'definition') return [node.url];
-  if (node.type === 'code' || node.type === 'inlineCode') return [node.value];
-  if (node.type === 'html')
-    return [...node.value.matchAll(HTML_URL_ATTRIBUTE)].map(match => match[1] ?? match[2] ?? match[3]);
-  return [];
-}
-
-const lineAt = (text, offset) => text.slice(0, offset).split('\n').length;
-
-/** Markdown 正文（frontmatter 已换成等量空行，行号不变）里的 URL。 */
-function markdownUrls(markdown) {
-  const found = [];
-  const tree = fromMarkdown(markdown, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] });
-  visit(tree, node => {
-    const source = markdown.slice(node.position.start.offset, node.position.end.offset);
-    let cursor = 0;
-    for (const text of nodeTexts(node)) {
-      for (const { url } of urlsInText(text)) {
-        // 行号取 URL 在节点源码里的位置；链接地址里有实体或转义找不到原文时取节点起始行
-        const at = source.indexOf(url, cursor);
-        cursor = at === -1 ? cursor : at + url.length;
-        const line = at === -1 ? node.position.start.line : lineAt(markdown, node.position.start.offset + at);
-        found.push({ url, line });
-      }
+export function decodeLine(line) {
+  let text = '';
+  const origin = [];
+  const emit = (chars, start, end) => {
+    for (const char of chars) {
+      text += char;
+      origin.push([start, end]);
     }
-  });
+  };
+  let i = 0;
+  while (i < line.length) {
+    ENTITY.lastIndex = i;
+    PERCENT.lastIndex = i;
+    const entity = line[i] === '&' ? ENTITY.exec(line) : null;
+    const percent = line[i] === '%' ? PERCENT.exec(line) : null;
+    const decoded = entity ? decodeHTML(entity[0]) : '';
+    const byte = percent ? String.fromCharCode(Number.parseInt(percent[1], 16)) : '';
+    if (entity && decoded !== entity[0]) {
+      emit(decoded.replaceAll('\\', '/'), i, i + entity[0].length);
+      i += entity[0].length;
+    } else if (percent && UNRESERVED.test(byte)) {
+      emit(byte, i, i + 3);
+      i += 3;
+    } else {
+      emit(line[i] === '\\' ? '/' : line[i], i, i + 1);
+      i += 1;
+    }
+  }
+  return { text, origin };
+}
+
+/**
+ * 判定 `/aiao-io/rxdb` 之后读到的路径段。
+ * @param {'github.com' | 'raw.githubusercontent.com'} host 主机（www. 已去掉）
+ * @param {string[]} segments 最多 4 段
+ * @param {{ placeholder: boolean, dot?: boolean }} options placeholder：ref 位置是 `<…>` 或 `XXX` 这样的模板占位符；
+ *   dot：读到的段或其后的剩余文字里出现了 `.` / `..` 段
+ * @returns {{ kind: 'allowed' } | { kind: 'file', ref: string, placeholder: boolean } | { kind: 'dot' } | { kind: 'unknown' }} 判定
+ */
+export function classifySegments(host, segments, { placeholder, dot = false }) {
+  if (dot || segments.some(segment => segment === '.' || segment === '..')) return { kind: 'dot' };
+  if (segments.length === 0) return { kind: 'allowed' };
+  if (host === 'raw.githubusercontent.com') return { kind: 'file', ref: segments[0], placeholder };
+  const [kind, second, third, fourth] = segments;
+  if (FILE_KINDS.has(kind.toLowerCase())) return { kind: 'file', ref: second ?? '', placeholder };
+  const number = /^\d+$/.test(second ?? '');
+  const pull = kind === 'pull' && number && (third === undefined || (PULL_SUBPAGES.has(third) && fourth === undefined));
+  const issue = kind === 'issues' && number && third === undefined;
+  const commit = kind === 'commit' && SHA.test(second ?? '') && third === undefined;
+  const run =
+    kind === 'actions' &&
+    second === 'runs' &&
+    /^\d+$/.test(third ?? '') &&
+    (fourth === undefined || RUN_SUBPAGES.has(fourth));
+  return pull || issue || commit || run ? { kind: 'allowed' } : { kind: 'unknown' };
+}
+
+/** 一段文字里有没有 `.` / `..` 路径段（`%2e` 已在预处理里解码）。 */
+const DOT_SEGMENT = /(?:^|\/)\.\.?(?:\/|$)/;
+/** 读到的路径末尾跟着的句读（如 `…/pull/275.`）不算进最后一段。 */
+const TRAILING_PUNCTUATION = /[.,;:!*]+$/;
+
+/**
+ * 从 start 起读最多 4 个路径段；返回段、读到的位置、ref 位置是否是占位符，以及读到的段或其后到空白 / `<` 为止的
+ * 剩余文字里是否出现了点段（`…/pull/275，/../../blob/main/a.md`、超过 4 段之后的 `/../..` 都会被浏览器归一化成别的路径）。
+ */
+function readSegments(text, start) {
+  const segments = [];
+  let at = start;
+  let placeholder = false;
+  while (text[at] === '/' && segments.length < MAX_SEGMENTS) {
+    let end = at + 1;
+    while (isSegmentChar(text[end])) end += 1;
+    const segment = text.slice(at + 1, end);
+    // 模板里 ref 写成 `<…>` 时段是空的、紧跟 `<`；或者写成 XXX
+    if ((segment === '' && text[end] === '<') || /^X{3,}$/.test(segment)) placeholder = true;
+    segments.push(segment);
+    at = end;
+  }
+  const rest = text.slice(at).split(/[\s<]/)[0];
+  const dot = segments.some(segment => segment === '.' || segment === '..') || DOT_SEGMENT.test(rest);
+  if (segments.length > 0) segments[segments.length - 1] = segments.at(-1).replace(TRAILING_PUNCTUATION, '');
+  // 结尾的 `/`（如 `pull/275/`）不算一段
+  while (!placeholder && segments.at(-1) === '') segments.pop();
+  return { segments, end: at, placeholder, dot };
+}
+
+/**
+ * 一行副本里每一处主机出现的位置（含 `www.` 前缀时从 `www.` 起算）。逐个位置比对子串，不用 indexOf / 正则去找主机，
+ * 避免 CodeQL 的 URL 子串校验类告警，也保证每一处都独立判定。
+ */
+function hostOccurrences(lower) {
+  const found = [];
+  for (let at = 0; at < lower.length; at += 1) {
+    const host = HOSTS.find(candidate => lower.slice(at, at + candidate.length) === candidate);
+    if (host === undefined) continue;
+    const start = host === 'github.com' && lower.slice(at - 4, at) === 'www.' ? at - 4 : at;
+    if (isHostBoundary(lower[start - 1])) found.push({ host, start, pathStart: at + host.length });
+  }
   return found;
 }
 
-/** frontmatter 里每个字符串值中的 URL；YAML 解析失败时抛错，由调用方报出，不静默跳过。 */
-function frontmatterUrls(yamlText) {
-  const lineCounter = new LineCounter();
-  const document = parseDocument(yamlText, { lineCounter });
-  if (document.errors.length > 0) throw new Error(document.errors[0].message);
-  const found = [];
-  visitYaml(document, {
-    Scalar(_, node) {
-      if (!isScalar(node) || typeof node.value !== 'string') return;
-      // 第 1 行是 `---`，YAML 从文件第 2 行开始
-      const line = lineCounter.linePos(node.range[0]).line + 1;
-      for (const { url } of urlsInText(node.value)) found.push({ url, line });
-    }
-  });
-  return found;
-}
-
 /**
- * 找出一份 Markdown 里全部指向 aiao-io/rxdb 的 URL。
+ * 找出一份文档里每一处指向 aiao-io/rxdb 的引用，并判定。
  * @param {string} text 文件内容
- * @returns {{ links: Array<{ url: string, line: number, link: ReturnType<typeof classifyRxdbUrl> }>, frontmatterError?: string }}
- *   links 按出现顺序；frontmatter 不是合法 YAML 时给出 frontmatterError
+ * @returns {Array<{ line: number, snippet: string, verdict: ReturnType<typeof classifySegments> }>} 按出现顺序
  */
-export function findRxdbLinks(text) {
-  const match = FRONTMATTER.exec(text);
-  const markdown = match ? '\n'.repeat(match[0].split('\n').length - 1) + text.slice(match[0].length) : text;
-  let fromFrontmatter = [];
-  let frontmatterError;
-  if (match) {
-    try {
-      fromFrontmatter = frontmatterUrls(match[1]);
-    } catch (error) {
-      frontmatterError = error.message;
+export function findRxdbReferences(text) {
+  const references = [];
+  text.split('\n').forEach((original, index) => {
+    const { text: decoded, origin } = decodeLine(original);
+    const lower = decoded.toLowerCase();
+    for (const { host, start, pathStart } of hostOccurrences(lower)) {
+      const afterRepo = pathStart + REPO_PATH.length;
+      if (lower.slice(pathStart, afterRepo) !== REPO_PATH || isRepoNameChar(lower[afterRepo])) continue;
+      const { segments, end, placeholder, dot } = readSegments(decoded, afterRepo);
+      const snippet = original.slice(origin[start][0], origin[end - 1][1]);
+      references.push({ line: index + 1, snippet, verdict: classifySegments(host, segments, { placeholder, dot }) });
     }
-  }
-  const links = [...fromFrontmatter, ...markdownUrls(markdown)]
-    .map(found => ({ ...found, link: classifyRxdbUrl(found.url) }))
-    .filter(found => found.link.kind !== 'none')
-    .sort((a, b) => a.line - b.line);
-  return { links, frontmatterError };
+  });
+  return references;
 }
