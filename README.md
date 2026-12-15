@@ -85,6 +85,18 @@ Still open:
 - Not run in CI: `aiao-bom:deploy` / `deploy-status` and `e2e-cloudflare` against a real deployment (need
   Cloudflare credentials); the timed `benchmarks:benchmark-bom*` gates (absolute p95 budgets only make sense on a
   dedicated machine, see `benchmarks/README.md`).
+- `apps/aiao-bom-e2e/src/scale-model.spec.ts` asserts absolute interaction budgets in CI (from
+  `apps/aiao-bom/requirements/plans/aiao-bom-improvement-plan-2026-11-13.md` §9: tree / flat switch p95 ≤ 150ms,
+  search ≤ 300ms, table → model ≤ 150ms, ≥ 50 FPS, frame p95 ≤ 32ms). The timing boundary includes the automated
+  click and a two-frame paint wait, as in the original evidence. It used to take 20 samples without warm-up, so the
+  P95 was the second-largest value and one scheduling spike could fail it (run 49440624151 attempt 1:
+  switch p95 178.8ms on an AMD EPYC 7763 runner; the job passed only after a re-run). It now warms up 10 rounds,
+  takes 100 samples per interaction and uses the nearest-rank P95, still judged at 150ms; the result is printed to
+  the log and uploaded as the `e2e-performance` artifact. Eight parallel runner samples on 2026-12-15: switch p95
+  102–113ms on Intel Xeon 6975P-C / AMD EPYC 9V45 and 139.7–140.0ms on AMD EPYC 7763; the app's own switch time
+  (`bom:interaction` mark → table `after_render`) is p95 22–26ms, the rest is automation and paint wait. The 7763
+  runners have only about 10ms of headroom, so an unusually slow host can still exceed the budget; that would be a
+  real failure to investigate, not something to re-run away.
 - The root-level `requirements/` (US-507..US-525) has no derived views (`status-overview.md` etc.), so the
   rxdb-wide `scripts/audit/requirements-consistency.mjs` gate is not run as a whole; its link check is applied to
   that directory (through `aiao-bom:requirements-check` and the `scripts:test` regression test).
