@@ -3,7 +3,8 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { checkRequirements, trimRxdbUrl } from './check-requirements.mjs';
+import { checkRequirements } from './check-requirements.mjs';
+import { classifyRxdbUrl, urlsInText } from './rxdb-links.mjs';
 
 const story = (id, status = 'Done', extra = '', ac = '✅') => `---
 id: ${id}
@@ -340,17 +341,17 @@ test('指向 aiao-io/rxdb 的绝对链接必须钉在登记过的 40 位 SHA 上
     [
       'requirements/README.md',
       'https://github.com/aiao-io/rxdb/blob/main/README.md',
-      /requirements\/README\.md: 指向 aiao-io\/rxdb 的文件引用没有钉 40 位提交 SHA → main/
+      /requirements\/README\.md:3: 指向 aiao-io\/rxdb 的文件引用没有钉 40 位提交 SHA → main/
     ],
     [
       'requirements/stories/story.template.md',
       'https://github.com/aiao-io/rxdb/tree/3e75ddd35/requirements',
-      /story\.template\.md: 指向 aiao-io\/rxdb 的文件引用没有钉 40 位提交 SHA → 3e75ddd35/
+      /story\.template\.md:5: 指向 aiao-io\/rxdb 的文件引用没有钉 40 位提交 SHA → 3e75ddd35/
     ],
     [
       'apps/aiao-bom/requirements/README.md',
       `https://github.com/aiao-io/rxdb/raw/${'b'.repeat(40)}/x.json`,
-      /apps\/aiao-bom\/requirements\/README\.md: 指向 aiao-io\/rxdb 的文件引用钉的提交没有登记 → b{40}/
+      /apps\/aiao-bom\/requirements\/README\.md:3: 指向 aiao-io\/rxdb 的文件引用钉的提交没有登记 → b{40}/
     ]
   ];
   for (const [file, link, pattern] of cases) {
@@ -378,7 +379,7 @@ test('指向 aiao-io/rxdb 的文件引用不论写法都要钉登记的 SHA：�
     assert.match(
       (await checkRequirements(f)).errors.join('\n'),
       new RegExp(
-        `requirements/README\\.md: 指向 aiao-io/rxdb 的文件引用(没有钉 40 位提交 SHA|钉的提交没有登记) → ${ref}`
+        `requirements/README\\.md:3: 指向 aiao-io/rxdb 的文件引用(没有钉 40 位提交 SHA|钉的提交没有登记) → ${ref}（`
       ),
       text
     );
@@ -420,7 +421,7 @@ test('裸 URL 后面的标点、CJK 括号引号、markdown 强调符号不算�
   const g = await fixture(t);
   await g.put('requirements/README.md', '# 包需求\n\n见 https://github.com/aiao-io/rxdb/blob/main/README.md。\n');
   assert.deepEqual((await checkRequirements(g)).errors, [
-    'requirements/README.md: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → main'
+    'requirements/README.md:3: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → main（https://github.com/aiao-io/rxdb/blob/main/README.md）'
   ]);
 });
 
@@ -464,35 +465,157 @@ test('一行里多个 URL 各自检查：用 ，、、或 ASCII 逗号相连时�
     );
     assert.deepEqual(
       (await checkRequirements(f)).errors,
-      ['requirements/README.md: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → main'],
+      [
+        'requirements/README.md:3: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → main（https://github.com/aiao-io/rxdb/blob/main/b.md）'
+      ],
       joiner
     );
   }
 });
 
-test('开头识别：_https://… 照样扫到，foo_https://… 这类前面是单词字符的不扫', async t => {
+// N.5：foo_https://… 会不会成为链接以 GFM 解析器为准——它把 foo_ 后面的部分渲染成链接，所以照查；xhttps://… 不是链接。
+test('开头识别以解析器为准：_https://… 与 foo_https://… 都是链接要查，xhttps://… 不是链接', async t => {
   const f = await fixture(t);
-  await f.put('requirements/README.md', '# 包需求\n\n_https://github.com/aiao-io/rxdb/blob/main/x.md_\n');
-  assert.deepEqual((await checkRequirements(f)).errors, [
-    'requirements/README.md: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → main'
-  ]);
-  const g = await fixture(t);
-  await g.put(
+  await f.put(
     'requirements/README.md',
-    '# 包需求\n\nfoo_https://github.com/aiao-io/rxdb/blob/main/x.md xhttps://github.com/aiao-io/rxdb/blob/main/y.md\n'
+    '# 包需求\n\n_https://github.com/aiao-io/rxdb/blob/main/x.md_\nfoo_https://github.com/aiao-io/rxdb/blob/dev/y.md\nxhttps://github.com/aiao-io/rxdb/blob/v1/z.md\n'
   );
-  assert.deepEqual((await checkRequirements(g)).errors, []);
+  assert.deepEqual((await checkRequirements(f)).errors, [
+    'requirements/README.md:3: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → main（https://github.com/aiao-io/rxdb/blob/main/x.md）',
+    'requirements/README.md:4: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → dev（https://github.com/aiao-io/rxdb/blob/dev/y.md）'
+  ]);
 });
 
-test('trimRxdbUrl：反复去掉结尾 ASCII 标点，)、] 只在没有对应左括号时去掉', () => {
+test('urlsInText：空白或非 ASCII 截断，内嵌的下一个 URL 单独切出，去掉结尾 ASCII 标点', () => {
   const base = `https://github.com/aiao-io/rxdb/blob/${'a'.repeat(40)}`;
-  assert.equal(trimRxdbUrl(`${base}/foo_.md`), `${base}/foo_.md`);
-  assert.equal(trimRxdbUrl(`${base}/a(1).md)`), `${base}/a(1).md`);
-  assert.equal(trimRxdbUrl(`${base}/a(1).md`), `${base}/a(1).md`);
-  assert.equal(trimRxdbUrl(`${base}/x.md).`), `${base}/x.md`);
-  assert.equal(trimRxdbUrl(`${base}/x.md]**,`), `${base}/x.md`);
-  assert.equal(trimRxdbUrl(`${base}/x[1].md`), `${base}/x[1].md`);
-  assert.equal(trimRxdbUrl("https://github.com/aiao-io/rxdb/pull/275.'"), 'https://github.com/aiao-io/rxdb/pull/275');
+  const urls = text => urlsInText(text).map(({ url }) => url);
+  assert.deepEqual(urls(`${base}/foo_.md`), [`${base}/foo_.md`]);
+  assert.deepEqual(urls(`${base}/a(1).md)`), [`${base}/a(1).md`]);
+  assert.deepEqual(urls(`${base}/x.md).`), [`${base}/x.md`]);
+  assert.deepEqual(urls(`${base}/x.md]**,`), [`${base}/x.md`]);
+  assert.deepEqual(urls("'https://github.com/aiao-io/rxdb/pull/275.'"), ['https://github.com/aiao-io/rxdb/pull/275']);
+  assert.deepEqual(urls('https://github.com/aiao-io/rxdb/pull/1，https://github.com/aiao-io/rxdb/pull/2'), [
+    'https://github.com/aiao-io/rxdb/pull/1',
+    'https://github.com/aiao-io/rxdb/pull/2'
+  ]);
+  assert.deepEqual(urls("['https://a.example/x','//github.com/aiao-io/rxdb/pull/3'];"), [
+    'https://a.example/x',
+    '//github.com/aiao-io/rxdb/pull/3'
+  ]);
+  assert.deepEqual(urls('// 注释 与 ../relative.md'), []);
+});
+
+// N：链接用 GFM 解析器提取（link / image / definition / html），code、inlineCode 与 frontmatter 另外补扫。
+const SHA = 'a'.repeat(40);
+const PINNED = `https://github.com/aiao-io/rxdb/blob/${SHA}/a.md`;
+const UNPINNED = 'https://github.com/aiao-io/rxdb/blob/main/b.md';
+const unpinnedAt = (line, url = UNPINNED, ref = 'main') =>
+  `requirements/README.md:${line}: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${ref}（${url}）`;
+const errorsOf = async (t, body) => {
+  const f = await fixture(t);
+  await f.put('requirements/README.md', `# 包需求\n\n${body}\n`);
+  return (await checkRequirements(f)).errors;
+};
+
+test('相邻的 markdown 链接、徽章、图片、加粗包裹、一行三个、; 连接、仓库根后紧跟链接：第二个未钉 SHA 都报出来', async t => {
+  const cases = [
+    `[a](${PINNED})[b](${UNPINNED})`,
+    `[a](${PINNED}),[b](${UNPINNED})`,
+    `[a](${PINNED})/[b](${UNPINNED})`,
+    `[![ci](https://github.com/aiao-io/rxdb/blob/${SHA}/badge.svg)](${UNPINNED})`,
+    `![a](${PINNED})![b](${UNPINNED})`,
+    `**[a](https://github.com/aiao-io/rxdb/pull/1)**,**[b](${UNPINNED})**`,
+    `[a](https://github.com/aiao-io/rxdb/pull/1) [b](https://github.com/aiao-io/rxdb/pull/2) [c](${UNPINNED})`,
+    `https://github.com/aiao-io/rxdb/pull/1;${UNPINNED}`,
+    `[github.com/aiao-io/rxdb](<${UNPINNED}>)`,
+    `https://github.com/aiao-io/rxdb[x](${UNPINNED})`
+  ];
+  for (const body of cases) assert.deepEqual(await errorsOf(t, body), [unpinnedAt(3)], body);
+});
+
+test('两个合法的 pull 链接挨在一起不误报', async t => {
+  assert.deepEqual(
+    await errorsOf(t, '[a](https://github.com/aiao-io/rxdb/pull/1)[b](https://github.com/aiao-io/rxdb/pull/2)'),
+    []
+  );
+  assert.deepEqual(
+    await errorsOf(t, 'https://github.com/aiao-io/rxdb/pull/1,https://github.com/aiao-io/rxdb/pull/2'),
+    []
+  );
+});
+
+test('frontmatter 里的 URL 补扫，单引号 YAML 列表逐个检查，报 frontmatter 里的行号', async t => {
+  const f = await fixture(t);
+  await f.put(
+    'requirements/README.md',
+    `---\npr: https://github.com/aiao-io/rxdb/pull/3\nrefs: ['${PINNED}','${UNPINNED}']\nnote: 见 //github.com/aiao-io/rxdb/tree/dev，旧版\n---\n\n# 包需求\n`
+  );
+  assert.deepEqual((await checkRequirements(f)).errors, [
+    unpinnedAt(3),
+    unpinnedAt(4, '//github.com/aiao-io/rxdb/tree/dev', 'dev')
+  ]);
+});
+
+test('协议相对写法 //github.com/…、//raw.githubusercontent.com/… 按 https 判定', async t => {
+  assert.deepEqual(
+    await errorsOf(
+      t,
+      '[x](//github.com/aiao-io/rxdb/blob/main/a)\n![y](//raw.githubusercontent.com/aiao-io/rxdb/v1/b.png)'
+    ),
+    [
+      unpinnedAt(3, '//github.com/aiao-io/rxdb/blob/main/a'),
+      unpinnedAt(4, '//raw.githubusercontent.com/aiao-io/rxdb/v1/b.png', 'v1')
+    ]
+  );
+  assert.deepEqual(await errorsOf(t, `[x](//www.github.com/aiao-io/rxdb/blob/${SHA}/a.md)`), []);
+});
+
+test('百分号编码或直接写中文的路径照常判定 SHA', async t => {
+  assert.deepEqual(
+    await errorsOf(
+      t,
+      `[x](https://github.com/aiao-io/rxdb/blob/${SHA}/%E9%9C%80%E6%B1%82.md) [y](https://github.com/aiao-io/rxdb/blob/${SHA}/需求.md)`
+    ),
+    []
+  );
+  assert.deepEqual(await errorsOf(t, '[x](https://github.com/aiao-io/rxdb/blob/main/%E9%9C%80%E6%B1%82.md)'), [
+    unpinnedAt(3, 'https://github.com/aiao-io/rxdb/blob/main/%E9%9C%80%E6%B1%82.md')
+  ]);
+});
+
+test('代码块与行内代码里的 URL 补扫，报出所在行', async t => {
+  assert.deepEqual(
+    await errorsOf(
+      t,
+      `行内 \`${UNPINNED}\` 与 \`${PINNED}\`\n\n\`\`\`js\nconst ok = '${PINNED}';\nfetch("https://github.com/aiao-io/rxdb/blob/dev/d.json");\n\`\`\``
+    ),
+    [unpinnedAt(3), unpinnedAt(7, 'https://github.com/aiao-io/rxdb/blob/dev/d.json', 'dev')]
+  );
+});
+
+test('HTML 里的 href / src 也查', async t => {
+  assert.deepEqual(
+    await errorsOf(
+      t,
+      `<p align="center"><a href='${UNPINNED}'><img src="https://raw.githubusercontent.com/aiao-io/rxdb/${SHA}/i.png"></a></p>`
+    ),
+    [unpinnedAt(3)]
+  );
+});
+
+test('classifyRxdbUrl：new URL() 判定 host 与前两段路径，解析不了或不是 aiao-io/rxdb 的不算', () => {
+  assert.deepEqual(classifyRxdbUrl('https://['), { kind: 'none' });
+  assert.deepEqual(classifyRxdbUrl('https://gitlab.com/aiao-io/rxdb/blob/main/x'), { kind: 'none' });
+  assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb-other/blob/main/x'), { kind: 'none' });
+  assert.deepEqual(classifyRxdbUrl('ftp://github.com/aiao-io/rxdb/blob/main/x'), { kind: 'none' });
+  assert.deepEqual(classifyRxdbUrl('https://WWW.GitHub.com/AIAO-IO/RXDB/tree/main'), { kind: 'file', ref: 'main' });
+  assert.deepEqual(classifyRxdbUrl('https://raw.githubusercontent.com/aiao-io/rxdb'), { kind: 'unknown', detail: '' });
+  assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb/tree'), { kind: 'unknown', detail: 'tree' });
+  assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb/pull/275#issuecomment-1'), { kind: 'other' });
+  assert.deepEqual(classifyRxdbUrl('https://github.com/aiao-io/rxdb/pull/275/files'), {
+    kind: 'unknown',
+    detail: 'pull/275/files'
+  });
 });
 
 test('非文件引用明确放行：仓库根、pull/N、issues/N、commit/<40 位 SHA>；其它写法报无法识别', async t => {

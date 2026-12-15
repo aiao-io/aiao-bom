@@ -2,6 +2,7 @@ import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseDocument } from 'yaml';
+
 import {
   acIdsOf,
   checkLinks,
@@ -12,6 +13,7 @@ import {
   STATUS_EMOJI,
   SUMMARY_ROWS
 } from '../../../scripts/audit/requirements-consistency.mjs';
+import { findRxdbLinks } from './rxdb-links.mjs';
 
 const views = ['status-overview.md', 'roadmap.md', 'capability-matrix.md', 'verification-report.md'];
 const requiredFiles = [
@@ -267,70 +269,10 @@ async function checkCapabilities(stories, workspaceRoot, errors) {
 
 /** 指向 aiao-io/rxdb 文件的绝对链接只能钉在这些登记过的提交上（相对仓库根）。 */
 export const RXDB_PINNED_COMMITS = 'requirements/external/rxdb-pinned-commits.json';
-/** URL 主体允许的字符：RFC 3986 里的 ASCII 字符。任何非 ASCII（全角标点、CJK 括号引号、“”‘’、中文正文）都让 URL 截止。 */
-const URL_CHAR = String.raw`[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]`;
-
 /**
- * 需求文档里任何指向 aiao-io/rxdb 的 URL（不区分大小写、不限写法：行内、引用式、尖括号、裸 URL），分词参照 GFM 自动链接：
- * - 开头前面不能是字母数字，也不能是「字母数字 + 下划线」（`_https://…` 照扫，`foo_https://…` 不扫）；
- * - 主体只吃 URL_CHAR，遇到非 ASCII、空白、`<` `>` `` ` `` `"` 截止；遇到下一个 `http(s)://` 也截止，相连的 URL 各自检查；
- * - 结尾标点与不配对的括号由 trimRxdbUrl 去掉。
- */
-const RXDB_URL = new RegExp(
-  String.raw`(?<![A-Za-z0-9]_*)https?:\/\/(?:github\.com|raw\.githubusercontent\.com)\/aiao-io\/rxdb(?![A-Za-z0-9_-])(?:(?!https?:\/\/)${URL_CHAR})*`,
-  'gi'
-);
-
-/** 结尾反复去掉的 ASCII 标点。 */
-const TRAILING_PUNCTUATION = `.,;:!?*_'"`;
-
-const count = (text, char) => text.split(char).length - 1;
-
-/**
- * 去掉结尾标点后的 URL；分类与报错用的都是它。`.` `,` `;` `:` `!` `?` `*` `_` `'` `"` 反复去掉；
- * `)`、`]` 只在 URL 里没有对应的左括号时去掉（GFM 的括号配平），URL 里合法的 `(...)` 不受影响。
- * @param {string} match RXDB_URL 匹配到的原文
- * @returns {string} 链接本身
- */
-export function trimRxdbUrl(match) {
-  let url = match;
-  for (;;) {
-    const last = url.at(-1);
-    const unbalanced =
-      (last === ')' && count(url, '(') < count(url, ')')) || (last === ']' && count(url, '[') < count(url, ']'));
-    if (!TRAILING_PUNCTUATION.includes(last) && !unbalanced) return url;
-    url = url.slice(0, -1);
-  }
-}
-
-/**
- * 把一个指向 aiao-io/rxdb 的 URL 归类。
- *
- * - 文件引用：`blob` / `tree` / `raw` / `raw.githubusercontent.com` 下的 `<ref>`（`tree/<ref>` 不带路径也算），
- *   必须钉登记过的 40 位 SHA；
- * - 非文件引用（放行）：仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>`；
- * - 其它写法一律报「无法识别」，不默认放行。
- * @param {string} url 去掉结尾标点后的 URL（见 trimRxdbUrl）
- * @returns {{ kind: 'file', ref: string } | { kind: 'other' } | { kind: 'unknown', detail: string }} 分类
- */
-export function classifyRxdbUrl(url) {
-  const raw = /^https?:\/\/raw\.githubusercontent\.com\/aiao-io\/rxdb\/([^/?#]+)/i.exec(url);
-  if (raw) return { kind: 'file', ref: raw[1] };
-  const rest = url
-    .replace(/^https?:\/\/github\.com\/aiao-io\/rxdb/i, '')
-    .replace(/[#?].*$/, '')
-    .replace(/\/+$/, '');
-  if (rest === '') return { kind: 'other' };
-  if (!rest.startsWith('/')) return { kind: 'unknown', detail: rest };
-  const file = /^\/(?:blob|tree|raw)\/([^/]+)/i.exec(rest);
-  if (file) return { kind: 'file', ref: file[1] };
-  if (/^\/(?:pull|issues)\/\d+$/i.test(rest) || /^\/commit\/[0-9a-f]{40}$/i.test(rest)) return { kind: 'other' };
-  return { kind: 'unknown', detail: rest.slice(1) };
-}
-
-/**
- * 两处需求目录（含模板）里指向 aiao-io/rxdb 的 URL：文件引用必须钉 40 位提交 SHA，且该提交在登记表里；
- * 非文件引用（仓库根、pull、issues、commit/<SHA>）放行；其它写法报错。只校验钉的是哪个提交，不校验路径在那个
+ * 两处需求目录（含模板）里指向 aiao-io/rxdb 的 URL：凡是 GitHub 会渲染成链接的，以及代码与 frontmatter 里出现的
+ * （提取与分类见 rxdb-links.mjs）。文件引用必须钉 40 位提交 SHA，且该提交在登记表里；非文件引用（仓库根、pull、
+ * issues、commit/<SHA>）放行；其它写法报错。报错带文件、行号与 URL。只校验钉的是哪个提交，不校验路径在那个
  * 提交里是否存在（离线做不到；路径由写链接时核对）。模板里带占位符的链接也查 SHA。
  */
 async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
@@ -354,13 +296,16 @@ async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
   ];
   for (const file of files) {
     const rel = path.relative(workspaceRoot, file).split(path.sep).join('/');
-    for (const [match] of (await readFile(file, 'utf8')).matchAll(RXDB_URL)) {
-      const link = classifyRxdbUrl(trimRxdbUrl(match));
-      if (link.kind === 'unknown') errors.push(`${rel}: 无法识别的 aiao-io/rxdb 链接写法 → ${link.detail}`);
+    const { links, frontmatterError } = findRxdbLinks(await readFile(file, 'utf8'));
+    if (frontmatterError)
+      errors.push(`${rel}: frontmatter 不是合法 YAML，其中的 rxdb 链接无法检查（${frontmatterError}）`);
+    for (const { url, line, link } of links) {
+      const where = `${rel}:${line}`;
+      if (link.kind === 'unknown') errors.push(`${where}: 无法识别的 aiao-io/rxdb 链接写法 → ${link.detail}（${url}）`);
       else if (link.kind === 'file' && !/^[0-9a-f]{40}$/.test(link.ref))
-        errors.push(`${rel}: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${link.ref}`);
+        errors.push(`${where}: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${link.ref}（${url}）`);
       else if (link.kind === 'file' && !shas.has(link.ref))
-        errors.push(`${rel}: 指向 aiao-io/rxdb 的文件引用钉的提交没有登记 → ${link.ref}`);
+        errors.push(`${where}: 指向 aiao-io/rxdb 的文件引用钉的提交没有登记 → ${link.ref}（${url}）`);
     }
   }
 }
