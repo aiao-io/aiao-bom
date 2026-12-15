@@ -37,21 +37,48 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   bumps the four packages. The only prefix exception is GitHub's `Revert "…"` (rxdb's `wip` / `Release` exceptions
   were for local husky commits and are gone). It is a separate workflow because adding `edited` to `ci.yml` would
   produce a second `gate` result for the same SHA. The type list equals the types `nx release` knows (its defaults
-  plus `cleanup`), every Nx project is a valid scope, and `nx.json` sets
-  `release.conventionalCommits.useCommitScope: false`: which packages a commit affects comes from the files it
-  changes, so `feat(repo)!:` touching the packages still bumps major (with nx's default `true`, a scope outside the
-  release group caps it at patch). The unit tests run nx's own parser and `determineSemverChange` to prove this.
+  plus `cleanup`) and every Nx project is a valid scope. On top of the format, commit-lint checks each header
+  against the files it changes (the PR title against the whole PR diff), so that the header bumps the packages the
+  way it says (see "How commits bump the packages" below).
+- **How commits bump the packages** (`nx release`, fixed group, conventional commits). A commit counts for the
+  packages when nx's own file → project mapping (the one `nx affected` uses) says it touches them: their files, a
+  lockfile change of a dependency they use (`pluginsConfig["@nx/js"].projectsAffectedByDependencyUpdates: "auto"`;
+  nx's default `"all"` counted every lockfile change against every project), or `nx.json` / `tsconfig.base.json`,
+  which nx counts against every project. App, CI, docs, root ESLint config and other root files do not count. Of the
+  types only `feat` and `fix` bump; `!` always does. The packages are 0.x and nx shifts bumps down by one under 0.x
+  (`adjustSemverBumpsForZeroMajorVersion`, default on): `fix` and `feat` give a patch, `!` gives a minor. nx's
+  default `useCommitScope: true` is kept: a commit whose scope is not one of the four packages counts at most as a
+  patch. commit-lint therefore requires a package scope for a `feat` or `!` commit that changes package files
+  (otherwise its `!` would be lost), and rejects `feat` / `fix` / `!` on a commit that changes `nx.json` or
+  `tsconfig.base.json` without package files and without a package scope (otherwise all four packages would get a
+  patch with no package change; use `chore` / `build` / `ci` / `docs` / `test` / `refactor`). `useCommitScope:
+false` was tried and dropped: it keeps `!` on cross-package scopes, but then any `feat(aiao-bom)!` that also
+  touches `nx.json` bumps all four packages to the next minor. `scripts/nx-release-bump.spec.mjs` runs nx's own
+  `releaseVersion` (dry run) on real commits in a scratch repository for each case: app only, CI only, `nx.json` /
+  `tsconfig.base.json`, lockfile, package files, and the `useCommitScope: false` / `"all"` comparisons, and checks
+  that commit-lint rejects exactly the commits whose bump would be wrong.
 - **Third-party action pins** (`scripts:action-pins`): parses every workflow and composite action in `.github` with a
-  YAML parser (`jobs.*.steps[*].uses`, `jobs.*.uses`, `runs.steps[*].uses`, `runs.image`) and fails closed on parse
-  errors or unexpected shapes. Every third-party `uses:` must be a 40-character commit SHA; `docker://` images must
-  carry an `@sha256:` digest. rxdb's line-by-line regex missed flow-style steps and quoted keys.
+  YAML parser (`jobs.*.steps[*].uses`, `jobs.*.uses`, `runs.steps[*].uses`, `runs.image`, `jobs.*.container`,
+  `jobs.*.services.*.image`) and fails closed on parse errors, unexpected shapes, YAML aliases (`*x`, `<<: *x`,
+  whose target the walker would not see) and container images written as expressions. Every third-party `uses:`
+  must be a 40-character commit SHA; `docker://` images, job containers and service containers must carry an
+  `@sha256:` digest (none are used today; test-pg runs the runner's own PostgreSQL). rxdb's line-by-line regex
+  missed flow-style steps and quoted keys.
 - **Workspace patches** (`scripts:workspace-patches`): `patchedDependencies` must not cover a runtime dependency
   (`dependencies` / `peerDependencies` / `optionalDependencies`) of the published packages — patches are not
   shipped, so npm users would get the unpatched package. Today only the `typescript` dev patch exists.
-- **Public API surface** (`scripts:api-surface`): the exports of every entry of the four packages must match
-  `requirements/api-baseline/`; removed exports or changed kinds are breaking, new exports need
-  `node scripts/audit/api-surface.mjs --update`. Subpath entries are resolved through `tsconfig.base.json` paths
-  instead of rxdb's `@aiao/source` condition; rxdb's core-package naming rules were not carried over.
+- **Public API surface** (`scripts:api-surface`): every entry of the four packages must match
+  `requirements/api-baseline/`, which records each export's name, kind (type / value / both) and type signature
+  (function and constant types, all public members of interfaces and classes including inherited ones, constructor
+  signatures and statics, type alias definitions; printed by the TypeScript checker with union members and member
+  lines sorted). Any difference fails the check, so every public API change regenerates the baseline in the same
+  PR (`node scripts/audit/api-surface.mjs --update`) and is assessed there: removed exports and changed kinds are
+  breaking by definition; for a changed signature the reviewer decides (an added required parameter, a changed
+  return type or a removed or retyped field usually is); breaking changes need a `!` title and a migration note.
+  The baselines and the scanned packages must match one to one: a baseline without a package (deleted, made
+  private, main entry not `src/index.ts`) or a package without a baseline fails. Subpath entries are resolved
+  through `tsconfig.base.json` paths instead of rxdb's `@aiao/source` condition; rxdb's core-package naming rules
+  were not carried over. rxdb compared names and kinds only; signatures and the one-to-one check were added here.
 - **Nx project graph**: `pnpm exec nx show projects` runs first in the main job.
 - **`gate` job**: needs every other job of `ci.yml`, runs `if: always()` and fails unless each is `success` or
   `skipped`. `scripts:ci-gate` parses the workflows with a YAML parser, fails closed on unexpected shapes, and
@@ -65,7 +92,8 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
   template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
   placeholders, accepts `PKG-US-XXX` in `capabilities`, and finds every URL into aiao-io/rxdb in both requirement
-  trees (inline, reference-style, autolink, bare, `raw.githubusercontent.com`, any letter case): file references
+  trees (inline, reference-style, autolink, bare, `raw.githubusercontent.com`, any letter case; trailing
+  punctuation, CJK brackets and markdown emphasis after a bare URL are not part of it): file references
   (`blob` / `tree` / `raw`, `tree/<ref>` without a path included) must be pinned to a commit listed in
   `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); the repository root, `pull/<N>`,
   `issues/<N>` and `commit/<40-char SHA>` are allowed; anything else fails. The path inside the commit is not
@@ -169,4 +197,7 @@ Still open:
   parser, docker digests), `scripts/audit/workspace-patches.mjs`, `scripts/audit/lib/package-discovery.mjs`
   (`scanPackages` only), `scripts/audit/api-surface.mjs` and `scripts/audit/subpath-inventory.mjs` (subpaths via
   `tsconfig.base.json` paths, no SC-014 naming rules), all with their specs. `scripts/audit/ci-gate.mjs` is new here.
+- API surface limits: a type that is not exported but appears in a public signature is recorded by name only, so
+  a change to its shape is not caught. The Vue `.vue` components are typed by the `*.vue` shim, so their props
+  show up as `any`; `useBomView` and the shared types are checked, the components' props rely on review.
 - `examples/rxdb-dev-demos/` is an archive: not part of the workspace, CI or the format check.
