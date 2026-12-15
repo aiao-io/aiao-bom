@@ -11,7 +11,7 @@ allowBuilds:
   pnpm: true
   sharp: true
   workerd: false
-autoInstallPeers: true
+autoInstallPeers: false
 enablePrePostScripts: true
 minimumReleaseAge: 0
 gitShallowHosts:

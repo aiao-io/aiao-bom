@@ -50,6 +50,7 @@
   "devDependencies": {
     "@aiao/rxdb": "0.0.29",
     "@aiao/rxdb-plugin-bom": "workspace:*",
+    "rxjs": "^7.8.2",
     "vue": "^3.5.44"
   },
   "publishConfig": {

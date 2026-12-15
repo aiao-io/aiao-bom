@@ -50,7 +50,8 @@
   "devDependencies": {
     "@aiao/rxdb": "0.0.29",
     "@aiao/rxdb-plugin-bom": "workspace:*",
-    "react": "^19.3.1"
+    "react": "^19.3.1",
+    "rxjs": "^7.8.2"
   },
   "publishConfig": {
     "access": "public"
