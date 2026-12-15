@@ -9,24 +9,29 @@
  *   1. `commit-lint.mjs --message=…`  校验一条现成文案（CI 校验 **PR 标题**）；
  *   2. `commit-lint.mjs --range=A..B` 校验区间内**每一条**非 merge commit（CI 校验 PR 里的提交）。
  *
- * 两种都跑，因为两种合并方式都会把文案落到 main：squash merge 时 main 上只有 GitHub 用 PR 标题
- * 生成的那一条；merge commit（PR #1 用的就是它）时分支上的每一条提交原样进入 main，
- * nx release 按它们的标题决定升版与 changelog 分组。GitHub 生成的「Merge pull request …」
- * 本身不受检查，nx 把它归为不升版的 __INVALID__。
+ * 两种都跑（`.github/workflows/pr-title.yml`），因为几种合并方式都会把文案落到 main：squash merge 时
+ * main 上是 PR 标题（只有一个提交时是那个提交的标题）；merge commit（PR #1 用的就是它）与 rebase 时分支上的
+ * 每一条提交原样进入 main，nx release 按它们的标题决定升版与 changelog 分组。GitHub 生成的
+ * 「Merge pull request …」不在 PR 范围内，`--range` 也跳过 PR 里的 merge 提交。
  *
- * 规则：首行必须是 `<type>(<scope>)!?: subject`，type / scope 取自 `commit-convention.mjs`；
- * 或以 `Revert` / `Release` / `wip` 开头（锚定首行开头、完整的词）。
+ * 规则：首行必须是 `<type>(<scope>)!?: subject`（冒号后恰好一个 ASCII 空格），type / scope 取自
+ * `commit-convention.mjs`；唯一的前缀例外是 GitHub 生成的 `Revert "…"`。
  */
 
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { COMMIT_SCOPES, COMMIT_TYPES } from './commit-convention.mjs';
 
-/** 允许绕过 `type(scope):` 的首行前缀（大小写不敏感，但必须在开头，且必须是完整的词）。 */
-export const ALLOWED_PREFIXES = ['Revert', 'Release', 'wip'];
+/**
+ * 允许绕过 `type(scope): ` 的首行前缀，只有 GitHub「Revert」按钮生成的 `Revert "…"`（区分大小写、锚在开头）。
+ * rxdb 的 `wip` / `Release` 例外是给 husky 本地中间提交留的，那里 squash 后不进 main；本仓库用 merge commit，
+ * 分支提交原样进 main，nx release 会把它们当成 __INVALID__，所以不放行。
+ */
+export const ALLOWED_PREFIXES = ['Revert "'];
 
-/** 锚在首行开头 + 词边界：`wipe out`、`Released 1.2.3` 不算例外。 */
-const ALLOWED_PREFIX_REGEX = new RegExp(`^(?:${ALLOWED_PREFIXES.join('|')})\\b`, 'i');
+const ALLOWED_PREFIX_REGEX = new RegExp(
+  `^(?:${ALLOWED_PREFIXES.map(prefix => prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`
+);
 
 /**
  * 把不可见空白可视化，方便看出全角空格、制表符这类中文输入法常见问题。
@@ -47,7 +52,9 @@ export function buildSubjectRegex(types, scopes) {
   const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const typeAlt = types.map(type => escape(type.value)).join('|');
   const scopeAlt = scopes.map(scope => escape(scope.value)).join('|');
-  return new RegExp(`^(?:${typeAlt})\\((?:${scopeAlt})\\)!?:\\s*\\S.*$`);
+  // 冒号后恰好一个 ASCII 空格、再跟非空白描述，与 nx 的 ConventionalCommitRegex（`: (?<description>.+)`）一致；
+  // 少了空格、用制表符或全角空格，nx 会把整条提交归为 __INVALID__（不升版，! 也丢失）。
+  return new RegExp(`^(?:${typeAlt})\\((?:${scopeAlt})\\)!?: \\S.*$`);
 }
 
 /**
@@ -110,7 +117,8 @@ function reportFailure(firstLine, message) {
       '约定：type(scope): subject\n' +
       `✅ type：${COMMIT_TYPES.map(type => type.value).join(' | ')}\n` +
       `✅ scope：${COMMIT_SCOPES.map(scope => scope.value).join(' | ')}\n` +
-      `✅ 前缀例外：${ALLOWED_PREFIXES.join(' / ')}\n` +
+      `✅ 前缀例外：${ALLOWED_PREFIXES.map(prefix => `${prefix}…"`).join(' / ')}（GitHub Revert 按钮生成）\n` +
+      '✅ 冒号后恰好一个 ASCII 空格\n' +
       '示例：feat(rxdb-plugin-bom): 支持替代组；fix(aiao-bom)!: 破坏性修复带感叹号\n'
   );
 }

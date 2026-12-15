@@ -7,11 +7,12 @@
  * 从 aiao-io/rxdb 的 `scripts/commitizen.mjs` 裁剪：本仓库不用 czg / husky，只保留数据。
  *
  * - type 必须是 nx release 认识的 conventional commit type（nx 默认清单 + nx.json 的
- *   `release.conventionalCommits.types`）。合进 main 的提交标题决定 nx release 怎么升版：
- *   `feat` 升 minor、`fix` 升 patch、带 `!` 升 major，其余不升版；nx 不认识的 type 会被当成
+ *   `release.conventionalCommits.types`）。合进 main 的提交标题决定 nx release 怎么升版：改了四个发布包
+ *   文件的提交里，`feat` 升 minor、`fix` 升 patch、带 `!` 升 major，其余不升版；nx 不认识的 type 会被当成
  *   `__INVALID__`，既不升版也进不了 changelog 的正确分组。`commit-lint.spec.mjs` 核对两边一致。
  * - scope 是本仓库的 Nx 项目名加几个跨项目的范围；rxdb 的包名不在其中。新增 Nx 项目时在这里登记，
- *   `commit-lint.spec.mjs` 会检查。
+ *   `commit-lint.spec.mjs` 会检查。nx.json 设了 `useCommitScope: false`：哪些包受影响按提交改动的文件判断，
+ *   scope 只用于 changelog 展示，所以 `feat(repo)!:` 改了四个包也照样升 major（nx 默认会把它降成 patch）。
  */
 
 /** 允许的 type。升版规则见 nx release 的 conventionalCommits 配置。 */
