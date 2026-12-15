@@ -60,7 +60,7 @@ PR 描述加 `## Related Stories` 小节列出关联 story。
 
 ## 需求门禁
 
-更新需求后运行应用自己的门禁（`pnpm nx run aiao-bom:requirements-check`），自动核对状态、关闭硬依赖、派生视图与本地链接；通过结构门禁不等于通过真实能力验收。
+更新需求后运行应用自己的门禁（`pnpm nx run aiao-bom:requirements-check`），自动核对状态、关闭硬依赖、派生视图与本地链接；指向 aiao-io/rxdb 的绝对链接只校验是否钉在[固定提交登记表](../../../requirements/external/rxdb-pinned-commits.json)里的 40 位 SHA 上，不校验路径。通过结构门禁不等于通过真实能力验收。
 
 门禁回归使用 `pnpm nx run aiao-bom:requirements-test`（默认 coverage 配置，脚本的行 / 分支 / 函数覆盖率均至少 80%）；代码验收使用应用 README 中的串行 Nx 命令。四份派生视图均保留状态汇总表与逐故事状态索引，由门禁核对；每次状态变化同步修改，禁止在派生视图另定状态。
 

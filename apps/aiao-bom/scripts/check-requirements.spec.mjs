@@ -52,6 +52,10 @@ async function fixture(t) {
     'requirements/external/rxdb-platform-stories.json': JSON.stringify([
       { id: 'US-001', title: '定义数据模型', path: 'requirements/stories/core/US-001-x.md', url: 'https://x' }
     ]),
+    // 指向 aiao-io/rxdb 的绝对链接只能钉在这里登记的提交上。
+    'requirements/external/rxdb-pinned-commits.json': JSON.stringify([
+      { sha: 'a'.repeat(40), purpose: '测试用登记提交' }
+    ]),
     'apps/aiao-bom/README.md': '# BOM 应用\n',
     'apps/aiao-bom/requirements/stories/platform/BOM-US-001-workspace.md': story('BOM-US-001'),
     'apps/aiao-bom/requirements/epics/BOM-EPIC-001.md':
@@ -325,6 +329,48 @@ test('capabilities 认仓库根的包故事 PKG-US-XXX，但模板本身不算�
   assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: PKG-US-XXX/);
   await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[PKG-US-002]'));
   assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: PKG-US-002/);
+});
+
+test('指向 aiao-io/rxdb 的绝对链接必须钉在登记过的 40 位 SHA 上，模板里的也查', async t => {
+  const registered = `https://github.com/aiao-io/rxdb/blob/${'a'.repeat(40)}/requirements/CONVENTIONS.md`;
+  const f = await fixture(t);
+  await f.put('requirements/CONVENTIONS.md', `# 包需求\n\n[约定](${registered})\n`);
+  assert.deepEqual((await checkRequirements(f)).errors, []);
+  const cases = [
+    [
+      'requirements/README.md',
+      'https://github.com/aiao-io/rxdb/blob/main/README.md',
+      /requirements\/README\.md: 指向 aiao-io\/rxdb 的链接没有钉 40 位提交 SHA → main/
+    ],
+    [
+      'requirements/stories/story.template.md',
+      'https://github.com/aiao-io/rxdb/tree/3e75ddd35/requirements',
+      /story\.template\.md: 指向 aiao-io\/rxdb 的链接没有钉 40 位提交 SHA → 3e75ddd35/
+    ],
+    [
+      'apps/aiao-bom/requirements/README.md',
+      `https://github.com/aiao-io/rxdb/raw/${'b'.repeat(40)}/x.json`,
+      /apps\/aiao-bom\/requirements\/README\.md: 指向 aiao-io\/rxdb 的链接钉的提交没有登记 → b{40}/
+    ]
+  ];
+  for (const [file, link, pattern] of cases) {
+    const g = await fixture(t);
+    const base = file.endsWith('.template.md') ? `---\nid: PKG-US-XXX\n---\n` : '# 文档\n';
+    await g.put(file, `${base}\n[链接](${link})\n`);
+    assert.match((await checkRequirements(g)).errors.join('\n'), pattern);
+  }
+});
+
+test('rxdb 固定提交登记表缺失或格式不对时明确报错', async t => {
+  const f = await fixture(t);
+  await rm(path.join(f.workspaceRoot, 'requirements/external/rxdb-pinned-commits.json'));
+  assert.match((await checkRequirements(f)).errors.join('\n'), /rxdb-pinned-commits\.json: 登记表不存在/);
+  const g = await fixture(t);
+  await g.put('requirements/external/rxdb-pinned-commits.json', '[{"sha":"main"}]');
+  assert.match(
+    (await checkRequirements(g)).errors.join('\n'),
+    /rxdb-pinned-commits\.json: 必须是 \[\{sha: 40 位提交, purpose\}\] 列表/
+  );
 });
 
 test('无 frontmatter 的故事辅助材料不进入状态统计，截断 YAML 仍拒绝', async t => {

@@ -265,6 +265,42 @@ async function checkCapabilities(stories, workspaceRoot, errors) {
   }
 }
 
+/** 指向 aiao-io/rxdb 文件的绝对链接只能钉在这些登记过的提交上（相对仓库根）。 */
+export const RXDB_PINNED_COMMITS = 'requirements/external/rxdb-pinned-commits.json';
+const RXDB_LINK = /https:\/\/github\.com\/aiao-io\/rxdb\/(?:blob|tree|raw)\/([^/\s)#]+)/g;
+
+/**
+ * 两处需求目录（含模板）里指向 aiao-io/rxdb 的绝对链接：必须钉 40 位提交 SHA，且该提交在登记表里。
+ * 只校验钉的是哪个提交，不校验路径在那个提交里是否存在（离线做不到；路径由写链接时核对）。
+ */
+async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
+  let registered;
+  try {
+    registered = JSON.parse(await readFile(path.join(workspaceRoot, RXDB_PINNED_COMMITS), 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') errors.push(`${RXDB_PINNED_COMMITS}: 登记表不存在`);
+    else if (error instanceof SyntaxError) errors.push(`${RXDB_PINNED_COMMITS}: 不是合法 JSON（${error.message}）`);
+    else throw error;
+    return;
+  }
+  if (!Array.isArray(registered) || !registered.every(entry => /^[0-9a-f]{40}$/.test(entry?.sha))) {
+    errors.push(`${RXDB_PINNED_COMMITS}: 必须是 [{sha: 40 位提交, purpose}] 列表`);
+    return;
+  }
+  const shas = new Set(registered.map(entry => entry.sha));
+  const files = [
+    ...(await markdownFiles(path.join(appRoot, 'requirements'))),
+    ...(await markdownFiles(path.join(workspaceRoot, 'requirements')))
+  ];
+  for (const file of files) {
+    const rel = path.relative(workspaceRoot, file).split(path.sep).join('/');
+    for (const [, ref] of (await readFile(file, 'utf8')).matchAll(RXDB_LINK)) {
+      if (!/^[0-9a-f]{40}$/.test(ref)) errors.push(`${rel}: 指向 aiao-io/rxdb 的链接没有钉 40 位提交 SHA → ${ref}`);
+      else if (!shas.has(ref)) errors.push(`${rel}: 指向 aiao-io/rxdb 的链接钉的提交没有登记 → ${ref}`);
+    }
+  }
+}
+
 async function checkTemplates(appRoot, workspaceRoot, errors) {
   for (const [where, file, placeholder] of templatePlaceholders) {
     const absolute = path.join(where === 'app' ? appRoot : workspaceRoot, 'requirements', file);
@@ -342,6 +378,7 @@ export async function checkRequirements({
   );
   if (errors.length) return { errors, counts };
   await checkTemplates(appRoot, workspaceRoot, errors);
+  await checkRxdbLinks(appRoot, workspaceRoot, errors);
   const [stories, epics] = await Promise.all([
     documents(path.join(directory, 'stories'), errors, true),
     documents(path.join(directory, 'epics'), errors)
