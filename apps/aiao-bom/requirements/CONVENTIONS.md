@@ -60,7 +60,7 @@ PR 描述加 `## Related Stories` 小节列出关联 story。
 
 ## 需求门禁
 
-更新需求后运行应用自己的门禁（`pnpm nx run aiao-bom:requirements-check`），自动核对状态、关闭硬依赖、派生视图与本地链接；指向 aiao-io/rxdb 的 URL 不论写法（行内、引用式、尖括号、裸 URL、`raw.githubusercontent.com`，大小写不敏感）都会被找出来：文件引用（`blob` / `tree` / `raw` 与 `raw.githubusercontent.com`，`tree/<ref>` 不带路径也算）必须钉在[固定提交登记表](../../../requirements/external/rxdb-pinned-commits.json)里的 40 位 SHA 上；仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>` 是非文件引用，放行；其它写法报错。只校验钉的提交，不校验路径在那个提交里是否存在。通过结构门禁不等于通过真实能力验收。
+更新需求后运行应用自己的门禁（`pnpm nx run aiao-bom:requirements-check`），自动核对状态、关闭硬依赖、派生视图与本地链接；指向 aiao-io/rxdb 的 URL 不论写法（行内、引用式、尖括号、裸 URL、`raw.githubusercontent.com`，大小写不敏感）都会被找出来（裸 URL 结尾的标点、全角标点、CJK 括号引号与 markdown 强调符号不算进链接）：文件引用（`blob` / `tree` / `raw` 与 `raw.githubusercontent.com`，`tree/<ref>` 不带路径也算）必须钉在[固定提交登记表](../../../requirements/external/rxdb-pinned-commits.json)里的 40 位 SHA 上；仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>` 是非文件引用，放行；其它写法报错。只校验钉的提交，不校验路径在那个提交里是否存在。通过结构门禁不等于通过真实能力验收。
 
 门禁回归使用 `pnpm nx run aiao-bom:requirements-test`（默认 coverage 配置，脚本的行 / 分支 / 函数覆盖率均至少 80%）；代码验收使用应用 README 中的串行 Nx 命令。四份派生视图均保留状态汇总表与逐故事状态索引，由门禁核对；每次状态变化同步修改，禁止在派生视图另定状态。
 

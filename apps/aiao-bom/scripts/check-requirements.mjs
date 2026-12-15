@@ -267,9 +267,22 @@ async function checkCapabilities(stories, workspaceRoot, errors) {
 
 /** 指向 aiao-io/rxdb 文件的绝对链接只能钉在这些登记过的提交上（相对仓库根）。 */
 export const RXDB_PINNED_COMMITS = 'requirements/external/rxdb-pinned-commits.json';
-/** 需求文档里任何指向 aiao-io/rxdb 的 URL（不区分大小写、不限写法：行内、引用式、尖括号、裸 URL）。 */
+/**
+ * 需求文档里任何指向 aiao-io/rxdb 的 URL（不区分大小写、不限写法：行内、引用式、尖括号、裸 URL）。
+ * 只吃 URL 里会出现的 ASCII 字符：全角标点、CJK 括号引号、`)`、`]`、`>`、引号、反引号都在链接之外。
+ */
 const RXDB_URL =
-  /https?:\/\/(?:github\.com\/aiao-io\/rxdb(?![\w.-])|raw\.githubusercontent\.com\/aiao-io\/rxdb(?![\w.-]))[^\s)>\]"'`]*/gi;
+  /https?:\/\/(?:github\.com|raw\.githubusercontent\.com)\/aiao-io\/rxdb(?![\w-])[\w\-.~:/?#@!$&*+,;=%]*/gi;
+
+/** 裸 URL 后面跟的句读与 markdown 强调符号（`.` `,` `;` `:` `!` `?` `*` `_` `~`）不属于链接。 */
+const TRAILING = /[.,;:!?*_~]+$/;
+
+/**
+ * 去掉结尾标点后的 URL；分类与报错用的都是它。
+ * @param {string} match RXDB_URL 匹配到的原文
+ * @returns {string} 链接本身
+ */
+export const trimRxdbUrl = match => match.replace(TRAILING, '');
 
 /**
  * 把一个指向 aiao-io/rxdb 的 URL 归类。
@@ -278,7 +291,7 @@ const RXDB_URL =
  *   必须钉登记过的 40 位 SHA；
  * - 非文件引用（放行）：仓库根、`pull/<N>`、`issues/<N>`、`commit/<40 位 SHA>`；
  * - 其它写法一律报「无法识别」，不默认放行。
- * @param {string} url 匹配到的 URL
+ * @param {string} url 去掉结尾标点后的 URL（见 trimRxdbUrl）
  * @returns {{ kind: 'file', ref: string } | { kind: 'other' } | { kind: 'unknown', detail: string }} 分类
  */
 export function classifyRxdbUrl(url) {
@@ -289,6 +302,7 @@ export function classifyRxdbUrl(url) {
     .replace(/[#?].*$/, '')
     .replace(/\/+$/, '');
   if (rest === '') return { kind: 'other' };
+  if (!rest.startsWith('/')) return { kind: 'unknown', detail: rest };
   const file = /^\/(?:blob|tree|raw)\/([^/]+)/i.exec(rest);
   if (file) return { kind: 'file', ref: file[1] };
   if (/^\/(?:pull|issues)\/\d+$/i.test(rest) || /^\/commit\/[0-9a-f]{40}$/i.test(rest)) return { kind: 'other' };
@@ -321,8 +335,8 @@ async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
   ];
   for (const file of files) {
     const rel = path.relative(workspaceRoot, file).split(path.sep).join('/');
-    for (const [url] of (await readFile(file, 'utf8')).matchAll(RXDB_URL)) {
-      const link = classifyRxdbUrl(url);
+    for (const [match] of (await readFile(file, 'utf8')).matchAll(RXDB_URL)) {
+      const link = classifyRxdbUrl(trimRxdbUrl(match));
       if (link.kind === 'unknown') errors.push(`${rel}: 无法识别的 aiao-io/rxdb 链接写法 → ${link.detail}`);
       else if (link.kind === 'file' && !/^[0-9a-f]{40}$/.test(link.ref))
         errors.push(`${rel}: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${link.ref}`);

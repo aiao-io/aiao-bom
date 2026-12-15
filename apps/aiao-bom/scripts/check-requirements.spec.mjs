@@ -392,6 +392,38 @@ test('指向 aiao-io/rxdb 的文件引用不论写法都要钉登记的 SHA：�
   assert.deepEqual((await checkRequirements(g)).errors, []);
 });
 
+test('裸 URL 后面的标点、CJK 括号引号、markdown 强调符号不算进链接，合法引用不误报', async t => {
+  const sha = 'a'.repeat(40);
+  const pr = 'https://github.com/aiao-io/rxdb/pull/275';
+  const f = await fixture(t);
+  await f.put(
+    'requirements/README.md',
+    [
+      '# 包需求',
+      '',
+      `见 ${pr}.`,
+      `${pr}, 已合并`,
+      `${pr}，已合并`,
+      `提交 https://github.com/aiao-io/rxdb/commit/${'d'.repeat(40)}.`,
+      `目录 https://github.com/aiao-io/rxdb/tree/${sha}.`,
+      `「${pr}」`,
+      `【${pr}】`,
+      `**${pr}**`,
+      `_${pr}_`,
+      `${pr}！`,
+      `仓库 https://github.com/aiao-io/rxdb。`,
+      `\`${pr}\`;`
+    ].join('\n')
+  );
+  assert.deepEqual((await checkRequirements(f)).errors, []);
+  // 去掉标点后的 URL 既用来分类也用来报错，报出来的就是真正检查的那个
+  const g = await fixture(t);
+  await g.put('requirements/README.md', '# 包需求\n\n见 https://github.com/aiao-io/rxdb/blob/main/README.md。\n');
+  assert.deepEqual((await checkRequirements(g)).errors, [
+    'requirements/README.md: 指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → main'
+  ]);
+});
+
 test('非文件引用明确放行：仓库根、pull/N、issues/N、commit/<40 位 SHA>；其它写法报无法识别', async t => {
   const f = await fixture(t);
   await f.put(
