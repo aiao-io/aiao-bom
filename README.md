@@ -92,21 +92,20 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   `requirements/app-template/`; the repository-root `requirements/` (the four packages, legacy `US-507`..`US-525`
   plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
   template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
-  placeholders, accepts `PKG-US-XXX` in `capabilities`, and checks, in both requirement trees, every
-  aiao-io/rxdb URL that GitHub renders as a link plus every one that appears in code or frontmatter. Links come from
-  a GFM parser (`mdast-util-from-markdown` with `micromark-extension-gfm` / `mdast-util-gfm`: inline links,
-  reference definitions, `<…>`, bare-URL and `www.` autolinks, images, HTML `href` / `src`); code, inline code and every
-  frontmatter string value are scanned as text. Each address is cut at whitespace or the first non-ASCII character,
-  trailing ASCII punctuation is dropped and adjacent URLs are split apart (a bare-URL autolink can swallow the
-  Chinese text and the next URL after it). URLs are judged with `new URL()` (`//…` as https, case-insensitive
-  host, `www.` ignored, only github.com and raw.githubusercontent.com, first two path segments aiao-io/rxdb), and
-  errors name the file, line and URL. File references
-  (`blob` / `tree` / `raw`, `tree/<ref>` without a path included) must be pinned to a commit listed in
-  `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); the repository root, `pull/<N>` (and
-  its `files` / `commits` / `checks` pages), `issues/<N>` and `commit/<40-char SHA>` are allowed with a fixed
-  number of segments; anything else fails. Paths are judged after `new URL()` normalization, so `..` or `%2e%2e`
-  cannot dress a file reference up as an allowed page. The path inside the commit is not
-  verified.
+  placeholders, accepts `PKG-US-XXX` in `capabilities`, and checks every occurrence of
+  `github.com/aiao-io/rxdb` or `raw.githubusercontent.com/aiao-io/rxdb` in both requirement trees (templates,
+  frontmatter and code blocks included), whatever the notation and whether or not GitHub renders it as a link. Each
+  line is decoded first (HTML entities, `\` → `/`, unreserved `%XX`), then every occurrence is found by position
+  (`www.`, no scheme and `//` count; `rxdb-test` and `notgithub.com` do not) and judged on at most four path
+  segments after the repository; errors name the file, line, the original text and a fix. File references (`blob` /
+  `tree` / `raw` / `blame`, and raw.githubusercontent.com; `tree/<ref>` without a path included) must be pinned to a
+  commit listed in `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`); only templates may use
+  a `<…>` / `XXX` placeholder ref. The repository root, `pull/<N>` (and its `files` / `commits` / `checks` pages),
+  `issues/<N>`, `commit/<40-char SHA>` and `actions/runs/<N>` (and `job` / `attempts`) are allowed with a fixed
+  number of segments; `.` / `..` segments (including `%2e%2e` and a `/../..` right after the segments read) and
+  anything else fail. The path inside the commit is not verified. This replaced an extraction that mimicked GitHub's
+  rendering with a GFM parser: it missed unclosed `[`, bare URLs in HTML blocks, entity-encoded or backslashed
+  hrefs, `srcset`, percent-encoded owners and `/../..` after a cut-off URL.
 
 Repository settings still to do (maintainer):
 
