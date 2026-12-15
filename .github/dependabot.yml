@@ -46,6 +46,9 @@ updates:
       - dependency-name: typescript
     groups:
       # @aiao/* 由 aiao-io/rxdb 同批发版，彼此是精确版本的 peer，必须一起升。
+      # Dependabot 只改 dependencies / devDependencies，不改 peerDependencies；四个发布包的
+      # `"@aiao/rxdb": "^0.0.x"` peer（沿用 rxdb 的 workspace:^ 发布约定，0.0.x 下只匹配那一个版本）要在
+      # 同一个 PR 里手工改成 ^<新版本>。CI 的 scripts:release-peers 会先把这类 PR 标红，提醒同步。
       aiao:
         patterns: ['@aiao/*']
       # Angular 各包版本必须对齐。

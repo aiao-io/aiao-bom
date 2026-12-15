@@ -27,7 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # nx release 解析版本时会读 git tag 与提交历史
+          # nx release 按 git tag（v0.0.29 起）取当前版本，并从上一个 tag 起读提交历史生成 changelog，
+          # 浅克隆既没有 tag 也没有历史
           fetch-depth: 0
       - uses: ./.github/actions/setup-workspace
         with:
@@ -58,12 +59,25 @@ jobs:
       # Cloudflare Workers 部署配置与静态资源的离线校验，不需要账号凭据。
       - name: Cloudflare deploy dry run
         run: pnpm nx run aiao-bom:deploy-check --output-style=static
-      # 四包由本仓库用 nx release 发版。这里只验证：固定分组一起升版、Angular 包写进 dist 清单、
-      # 发布 tarball 能打出来且 workspace:^ 被改写成真实版本。不打 tag、不推送、不发布。
+      # @aiao/* 的 peer 必须与 devDependencies 里实际构建、测试的版本同步（Dependabot 只升后者）。
+      - name: Release peer ranges
+        run: pnpm nx run scripts:release-peers --output-style=static
+      # 四包由本仓库用 nx release 发版。这里把完整流程（version + changelog）与 publish 各 dry run 一遍：
+      # 显式给 patch，保证无论提交类型如何 version 和 changelog 都真的执行；再把四个发布 tarball 打出来，
+      # 核对 workspace: 协议已改写成真实版本、没有测试产物。不打 tag、不推送、不发布。
       - name: Release dry run
         run: |
-          pnpm nx release version patch --dry-run
+          set -euo pipefail
+          pnpm nx release patch --dry-run --skip-publish | tee "$RUNNER_TEMP/release.log"
+          grep -q 'Previewing an entry in CHANGELOG.md for v' "$RUNNER_TEMP/release.log"
           pnpm nx release publish --dry-run
+          packs="$RUNNER_TEMP/packs"
+          mkdir -p "$packs"
+          for dir in packages/rxdb-plugin-bom packages/rxdb-plugin-bom-react packages/rxdb-plugin-bom-vue \
+            dist/packages/rxdb-plugin-bom-angular; do
+            (cd "$dir" && pnpm pack --pack-destination "$packs" > /dev/null)
+          done
+          node scripts/audit/release-manifests.mjs packed "$packs"/*.tgz
 
   test:
     name: test
@@ -138,14 +152,17 @@ jobs:
       - name: Install additional BOM browsers
         run: timeout 600 pnpm exec nx run aiao-bom-e2e:install-browsers --output-style=stream
       - name: E2E
+        id: e2e
         run: pnpm nx run-many -t e2e --parallel=1 --output-style=static
       # cloudflare/ 下 6 条部署冒烟用例：同一份构建产物经本地 wrangler dev（workerd）提供时的
       # SPA 深链、COOP/COEP 头与 WASM MIME。
       - name: E2E on local Cloudflare Workers runtime
+        id: e2e_cloudflare
         run: pnpm nx run aiao-bom-e2e:e2e-cloudflare --output-style=static
       # 两份报告各用一个上传步骤：upload-artifact 把多个 path 合并计数，合在一步里只有两份都缺才会失败。
+      # 只在对应的 e2e 步骤真的跑过（成功或失败）时上传；前面失败导致它被跳过时不再报「找不到文件」。
       - name: Upload Playwright report (e2e)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
@@ -153,7 +170,7 @@ jobs:
           path: apps/aiao-bom-e2e/test-output/playwright/**
           if-no-files-found: error
       - name: Upload Playwright report (e2e-cloudflare)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (steps.e2e_cloudflare.outcome == 'success' || steps.e2e_cloudflare.outcome == 'failure') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report-cloudflare

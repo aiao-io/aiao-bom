@@ -116,11 +116,18 @@
       }
     },
     "version": {
-      "currentVersionResolver": "disk",
+      "conventionalCommits": true,
       "preVersionCommand": "pnpm nx run-many -t build --projects='packages/*'",
       "generatorOptions": {
         "updateDependents": "auto"
       }
+    },
+    "changelog": {
+      "workspaceChangelog": {
+        "file": "{workspaceRoot}/CHANGELOG.md",
+        "createRelease": false
+      },
+      "projectChangelogs": false
     }
   },
   "targetDefaults": {
