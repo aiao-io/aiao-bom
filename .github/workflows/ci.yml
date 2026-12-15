@@ -69,7 +69,9 @@ jobs:
         run: |
           set -euo pipefail
           pnpm nx release patch --dry-run --skip-publish | tee "$RUNNER_TEMP/release.log"
-          grep -q 'Previewing an entry in CHANGELOG.md for v' "$RUNNER_TEMP/release.log"
+          # nx 的输出带颜色码（版本号前后各有一段），先去掉再断言 changelog 步骤确实生成了条目
+          sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/release.log" > "$RUNNER_TEMP/release.plain.log"
+          grep -q 'Previewing an entry in CHANGELOG.md for v' "$RUNNER_TEMP/release.plain.log"
           pnpm nx release publish --dry-run
           packs="$RUNNER_TEMP/packs"
           mkdir -p "$packs"
