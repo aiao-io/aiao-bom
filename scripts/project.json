@@ -7,10 +7,17 @@
   "targets": {
     "test": {
       "executor": "nx:run-commands",
-      "cache": true,
-      "inputs": ["{projectRoot}/**/*"],
+      "cache": false,
+      "//": "不缓存：requirements-consistency.spec 的「仓库现状」用例读仓库根 requirements/ 及其链接目标，范围无法用 inputs 精确描述。",
       "options": {
         "command": "node --test 'scripts/**/*.spec.mjs'"
+      }
+    },
+    "release-peers": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node scripts/audit/release-manifests.mjs peers"
       }
     }
   }

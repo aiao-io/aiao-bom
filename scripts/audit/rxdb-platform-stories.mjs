@@ -7,7 +7,8 @@
  * ID、标题、路径与 GitHub 永久链接冻结成这份索引，`apps/aiao-bom/scripts/check-requirements.mjs` 与本地
  * `requirements/stories` 一起对照校验。
  *
- * 索引只在需要对齐新的 rxdb 提交时重新生成，CI 不访问 rxdb。
+ * 对齐新的 rxdb 提交时手工重新生成并提交。CI 的 rxdb-story-index job 会检出 aiao-io/rxdb 的固定提交、
+ * 用本脚本重新生成并 `git diff`，防止索引被手改或与提交不符。
  *
  * @example
  * ```bash
