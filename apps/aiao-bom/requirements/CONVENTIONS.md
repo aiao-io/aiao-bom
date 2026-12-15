@@ -1,17 +1,19 @@
 # 应用级约定（Conventions）
 
-本文件是应用需求目录的**增量约定**，只写与根 `requirements/` 不同的规则；命名、状态、写作规范与根完全一致，见根 `requirements/CONVENTIONS.md` 与 `requirements/README.md`，不重复定义。本应用短前缀为 `BOM`。
+本文件是应用需求目录的**增量约定**，只写与通用规则不同的部分。命名、状态、写作规范沿用 aiao-io/rxdb 的[需求约定](https://github.com/aiao-io/rxdb/blob/bc30421ef23bed54ea596377141a8b91e7f42eb6/requirements/CONVENTIONS.md)（固定提交链接），本仓库不重复定义。本应用短前缀为 `BOM`。
+
+本仓库有两处需求根目录：本目录是 BOM 工作台应用（`apps/aiao-bom`、`aiao-bom-e2e`、`modules/bom-workspace`）的产品需求；仓库根 [requirements/](../../../requirements/README.md) 是四个发布包（`@aiao/rxdb-plugin-bom` 及 Angular / React / Vue 绑定）的领域能力需求。应用故事经 `capabilities` 引用包故事，不把包需求复制进来。
 
 ## 文档类型与编号段
 
-应用内四类带编号的文档沿用根的四类结构，id 前缀加上应用短前缀 `BOM`：
+应用内四类带编号的文档沿用 rxdb 需求约定的四类结构，id 前缀加上应用短前缀 `BOM`：
 
-| 类型           | id 前缀        | 编号段 / 规则                                                                              | 目录                |
-| -------------- | -------------- | ------------------------------------------------------------------------------------------ | ------------------- |
-| 用户故事 story | `BOM-US-XXX`   | 按领域分段（见下）                                                                         | `stories/<domain>/` |
-| 史诗 epic      | `BOM-EPIC-XXX` | 递增，与 `epics/*.md` 文件名一致                                                           | `epics/`            |
-| review 记录    | `RV-XXX`       | `RV-001` 起递增，不与 `US` / `CS` 混用                                                     | `reviews/`          |
-| code-scanning  | `CS-XXX`       | 与 GitHub code scanning 告警 `number` 一一对应；工作集条目，关闭后归档进 README 并删除文件 | `code-scanning/`    |
+| 类型           | id 前缀        | 编号段 / 规则                                                                              | 目录                                        |
+| -------------- | -------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| 用户故事 story | `BOM-US-XXX`   | 按领域分段（见下）                                                                         | `stories/<domain>/`                         |
+| 史诗 epic      | `BOM-EPIC-XXX` | 递增，与 `epics/*.md` 文件名一致                                                           | `epics/`                                    |
+| review 记录    | `RV-<uuid>`    | 应用的新问题也写在仓库根；本目录 `reviews/` 只保留旧记录入口                               | 仓库根 `requirements/reviews/<projectKey>/` |
+| code-scanning  | `CS-XXX`       | 与 GitHub code scanning 告警 `number` 一一对应；工作集条目，关闭后归档进 README 并删除文件 | `code-scanning/`                            |
 
 `stories/` 按以下领域分段；新增故事就近取未占用编号，不重排已有编号。
 
@@ -22,27 +24,27 @@
 | `production/` | 生产改版核对、交接摘要与真实业务试用 | BOM-US-201~299 |
 | `data/`       | 导入导出、草稿恢复和实例事实         | BOM-US-301~399 |
 
-`dependsOn` 必须是本应用 story ID 列表；`capabilities` 必须是 `rxdb:US-XXX` 列表。两个字段均必填，允许空列表。平台状态不作为应用硬依赖的关闭状态。
+`dependsOn` 必须是本应用 story ID 列表；`capabilities` 引用包与平台能力：`rxdb:US-XXX`（仓库根随迁的 BOM 平台故事 US-507～US-525，或 [rxdb 平台故事镜像索引](../../../requirements/external/rxdb-platform-stories.json) 里的故事）或 `PKG-US-XXX`（仓库根新增的包故事）。两个字段均必填，允许空列表。包或平台状态不作为应用硬依赖的关闭状态。
 
 ## 命名规范
 
 - 用户故事：`BOM-US-XXX-description.md`
 - 史诗：`BOM-EPIC-XXX.md`
-- review：`RV-XXX-描述.md`
+- review：新问题统一写仓库根 `requirements/reviews/<projectKey>/RV-<uuid>.md`，命名、状态与转移表见[仓库根评审说明](../../../requirements/reviews/README.md)；本目录里的旧记录按原 ID 就地处理，关闭后保留处置。
 - code-scanning：`CS-XXX-*.md`（编号与 GitHub 告警 number 对应）
 
-其余与根一致：不用字母后缀文件（大故事文件内分「交付阶段」）；辅助文件与所属 story 同目录、无 frontmatter、不进状态统计；计划与验收记录放 `plans/`，不参与状态统计。
+其余与 rxdb 需求约定一致：不用字母后缀文件（大故事文件内分「交付阶段」）；辅助文件与所属 story 同目录、无 frontmatter、不进状态统计；计划与验收记录放 `plans/`，不参与状态统计。
 
 ## 状态定义
 
-五态（`Backlog` / `In Progress` / `In Review` / `Done` / `Blocked`）与真相源规则与根一致：story 的 YAML `status` 是唯一真相源，`status-overview.md`、`roadmap.md`、`capability-matrix.md`、`verification-report.md` 与各 epic 文件都是派生视图。见根 `requirements/CONVENTIONS.md`「状态定义」。
+五态（`Backlog` / `In Progress` / `In Review` / `Done` / `Blocked`）与真相源规则与 rxdb 需求约定一致：story 的 YAML `status` 是唯一真相源，`status-overview.md`、`roadmap.md`、`capability-matrix.md`、`verification-report.md` 与各 epic 文件都是派生视图。见 rxdb [需求约定](https://github.com/aiao-io/rxdb/blob/bc30421ef23bed54ea596377141a8b91e7f42eb6/requirements/CONVENTIONS.md#状态定义)「状态定义」。
 
 ## 工作流
 
 1. 从 [story.template.md](stories/story.template.md) 复制出新 story，选正确领域目录、未占用编号。
 2. 完整填写 frontmatter（id / title / status / priority / epic / created / updated / tags）、目标、AC 表、范围边界、实现文件。
 3. 推进过程中持续更新 `status`、`priority`、`updated`、`References`。
-4. 合并后：YAML `status: Done`，补 PR 链接。
+4. 当前承诺的 AC 全部 ✅ 时，在实现 PR 内把 YAML `status` 改成 `Done` 并补 PR 链接，合并即生效；`In Review` 只留给仍有未 ✅ 的 AC、或硬依赖尚未 `Done` 的故事（见状态定义）。
 
 ## 提交与 PR 关联方式
 
@@ -70,9 +72,9 @@ PR 描述加 `## Related Stories` 小节列出关联 story。
 
 ## 模板位置
 
-| 类型          | 模板                                                                               |
-| ------------- | ---------------------------------------------------------------------------------- |
-| story         | [stories/story.template.md](stories/story.template.md)                             |
-| epic          | [epics/epic.template.md](epics/epic.template.md)                                   |
-| review        | [reviews/review.template.md](reviews/review.template.md)                           |
-| code-scanning | [code-scanning/code-scanning.template.md](code-scanning/code-scanning.template.md) |
+| 类型          | 模板                                                                                                                 |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| story         | [stories/story.template.md](stories/story.template.md)                                                               |
+| epic          | [epics/epic.template.md](epics/epic.template.md)                                                                     |
+| review        | 仓库根 [requirements/reviews/review.template.md](../../../requirements/reviews/review.template.md)（应用不另放副本） |
+| code-scanning | [code-scanning/code-scanning.template.md](code-scanning/code-scanning.template.md)                                   |
