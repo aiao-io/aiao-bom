@@ -24,6 +24,36 @@ pnpm nx graph      # project graph
 pnpm nx run-many -t lint test build
 ```
 
+## 从 rxdb 继承的通用门禁
+
+These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their unit tests; the scripts live in
+`scripts/` and their tests run in `scripts:test`.
+
+- **Commit messages** (`scripts/commit-lint.mjs`, types and scopes in `scripts/commit-convention.mjs`): on pull
+  requests CI checks the PR title and every commit in the PR against `type(scope): subject`. Both, because a squash
+  merge puts the title on `main` and a merge commit puts every branch commit there; either way those headers decide
+  how `nx release` bumps the four packages. The type list equals the conventional-commit types `nx release` knows
+  (its defaults plus `cleanup` from `nx.json`), and every Nx project is a valid scope; both are enforced by the unit
+  test. The title and SHAs reach the script through `env`, never interpolated into the shell.
+- **Third-party action pins** (`scripts:action-pins`): every `uses:` in `.github` (workflows and composite actions)
+  must be a 40-character commit SHA.
+- **Workspace patches** (`scripts:workspace-patches`): `patchedDependencies` must not cover a runtime dependency
+  (`dependencies` / `peerDependencies` / `optionalDependencies`) of the published packages — patches are not
+  shipped, so npm users would get the unpatched package. Today only the `typescript` dev patch exists.
+- **Nx project graph**: `pnpm exec nx show projects` runs first in the main job.
+- **`gate` job**: needs every other job of `ci.yml`, runs `if: always()` and fails unless each is `success` or
+  `skipped`; `scripts:ci-gate` fails CI if a new job is missing from `gate.needs`. Branch protection only needs to
+  require `gate`.
+- **Dependency review** (`.github/workflows/dependency-review.yml`) on pull requests that touch dependencies, and
+  **CodeQL** (`.github/workflows/codeql.yml`, `actions` and `javascript-typescript`, archive
+  `examples/rxdb-dev-demos/` ignored). Neither is part of `gate`.
+- **PR and issue templates** in `.github/`.
+- **Requirement templates**: `apps/aiao-bom/requirements/` (workbench, `BOM-US-XXX`) was aligned with rxdb's
+  `requirements/app-template/`; the repository-root `requirements/` (the four packages, legacy `US-507`..`US-525`
+  plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
+  template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
+  placeholders and accepts `PKG-US-XXX` in `capabilities`.
+
 ## 拆分后的已知问题（Status after the split）
 
 Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
@@ -97,7 +127,9 @@ Still open:
   (`bom:interaction` mark → table `after_render`) is p95 22–26ms, the rest is automation and paint wait. The 7763
   runners have only about 10ms of headroom, so an unusually slow host can still exceed the budget; that would be a
   real failure to investigate, not something to re-run away.
-- The root-level `requirements/` (US-507..US-525) has no derived views (`status-overview.md` etc.), so the
+- The root-level `requirements/` (four packages: US-507..US-525 and new PKG-US-XXX) has no derived views (`status-overview.md` etc.), so the
   rxdb-wide `scripts/audit/requirements-consistency.mjs` gate is not run as a whole; its link check is applied to
-  that directory (through `aiao-bom:requirements-check` and the `scripts:test` regression test).
+  that directory (through `aiao-bom:requirements-check` and the `scripts:test` regression test). The structure of
+  package stories themselves (AC numbering, statuses, dependencies) is not gated yet; only their templates, links
+  and the `capabilities` references from workbench stories are.
 - `examples/rxdb-dev-demos/` is an archive: not part of the workspace, CI or the format check.
