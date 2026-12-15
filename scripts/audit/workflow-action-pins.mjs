@@ -13,10 +13,11 @@
  *   - `pnpm nx run scripts:action-pins`（手动）
  *   - `.github/workflows/ci.yml` 的 main job（阻塞门禁）
  *
- * 豁免两类：
- *   - `./…` 本仓库内的 reusable workflow / 复合 action —— 它们跟着同一个 commit 走，
- *     钉 SHA 只会让每次改动都要同步改调用方；
- *   - `docker://…` 镜像引用 —— 它没有 commit SHA 这一说（镜像 digest 是另一套机制）。
+ * 豁免一类：`./…` 本仓库内的 reusable workflow / 复合 action —— 它们跟着同一个 commit 走，
+ * 钉 SHA 只会让每次改动都要同步改调用方。
+ *
+ * `docker://…` 镜像引用（`uses:` 与 docker 型 action 的 `image:`）没有 commit SHA，但镜像 tag 同样能被
+ * 重新指向，必须钉 `@sha256:<64 位十六进制>` digest（rxdb 原版整体豁免 docker://，本仓库收紧）。
  */
 
 import { readFile, readdir } from 'node:fs/promises';
@@ -25,6 +26,12 @@ import { pathToFileURL } from 'node:url';
 
 /** `uses:` 行（数组项或裸 key 均可）。行首出现 `#` 的注释行天然匹配不上。 */
 const USES_LINE = /^\s*(?:-\s+)?uses:\s*(.+?)\s*$/;
+
+/** docker 型 action 的 `image:` 行；只有 `docker://` 开头的才是外部镜像（否则是仓库内的 Dockerfile）。 */
+const IMAGE_LINE = /^\s*image:\s*(.+?)\s*$/;
+
+/** 镜像的不可变引用：`docker://<镜像>@sha256:<64 位十六进制>`。 */
+const PINNED_IMAGE = /^docker:\/\/[^@\s]+@sha256:[0-9a-f]{64}$/;
 
 /** 不可变引用的唯一形态：`owner/repo@` + 40 位十六进制 commit SHA。 */
 const PINNED_REF = /@[0-9a-f]{40}$/;
@@ -43,12 +50,18 @@ export function findUnpinnedUses(file, lines) {
   const offenders = [];
 
   lines.forEach((line, index) => {
-    const matched = USES_LINE.exec(line);
-    if (matched === null) return;
-
-    const ref = normalizeRef(matched[1]);
-    if (ref.startsWith('./') || ref.startsWith('docker://')) return;
-    if (PINNED_REF.test(ref)) return;
+    const uses = USES_LINE.exec(line);
+    const image = IMAGE_LINE.exec(line);
+    const ref =
+      uses ? normalizeRef(uses[1])
+      : image ? normalizeRef(image[1])
+      : null;
+    if (ref === null) return;
+    if (ref.startsWith('docker://')) {
+      if (!PINNED_IMAGE.test(ref)) offenders.push(`${file}:${index + 1} -> ${ref}`);
+      return;
+    }
+    if (!uses || ref.startsWith('./') || PINNED_REF.test(ref)) return;
 
     offenders.push(`${file}:${index + 1} -> ${ref}`);
   });

@@ -45,8 +45,36 @@ test('本仓库的 reusable workflow（./.github/…）豁免', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('docker:// 形式的 uses 不适用 commit SHA 规则', () => {
-  assert.deepEqual(findUnpinnedUses('ci.yml', ['      - uses: docker://alpine:3.20']), []);
+// 镜像 tag 和 git tag 一样能被重新指向，容器 step 拿得到工作区与 token；docker 引用必须钉 sha256 digest。
+test('docker:// 引用必须带 @sha256 digest，可变 tag 被抓', () => {
+  const digest = 'a'.repeat(64);
+  assert.deepEqual(
+    findUnpinnedUses('ci.yml', [
+      '      - uses: docker://alpine:3.20',
+      '      - uses: docker://ghcr.io/x/y:latest',
+      `      - uses: docker://alpine:3.20@sha256:${digest}`,
+      '      - uses: docker://alpine@sha256:abc'
+    ]),
+    [
+      'ci.yml:1 -> docker://alpine:3.20',
+      'ci.yml:2 -> docker://ghcr.io/x/y:latest',
+      'ci.yml:4 -> docker://alpine@sha256:abc'
+    ]
+  );
+});
+
+test('docker 型 action 的 image: docker://… 同样要钉 digest；Dockerfile 路径不算外部镜像', () => {
+  const digest = 'b'.repeat(64);
+  assert.deepEqual(
+    findUnpinnedUses('action.yml', [
+      'runs:',
+      '  using: docker',
+      "  image: 'docker://node:26'",
+      `  image: docker://node:26@sha256:${digest}`,
+      '  image: Dockerfile'
+    ]),
+    ['action.yml:3 -> docker://node:26']
+  );
 });
 
 test('完全没有 ref 的 uses 也是可变引用', () => {
