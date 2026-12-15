@@ -142,7 +142,7 @@ op 从 j（含）至末工序——与第 5 步投料同一方向，工序 20 �
 
 **用量四态的边界：**
 
-- `qty` 与 `qty_formula` 恰好一项非空（单行 CHECK，落点 [US-030](../core/US-030-declarative-storage-constraints.md) 阶段 A）；
+- `qty` 与 `qty_formula` 恰好一项非空（单行 CHECK，落点 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 阶段 A）；
 - 公式只接受受限语法：十进制字面量、`+ − × ÷`、括号、命名参数；持久化时同时记 `formula_grammar_version`，
   语法升级不改旧公式的含义；缺参、语法错、除零、非有限值、负值都拒绝整次展开（AC#14），不以 0 或跳过兜底；
 - 定量用量与固定损耗的粒度是「每条路径的每个父批次」：同一子装配经两条路径出现，就是两个装配批次，各计一次（AC#15）；
@@ -156,14 +156,14 @@ op 从 j（含）至末工序——与第 5 步投料同一方向，工序 20 �
 
 **十进制值合同。** 34 位有效数字只约束计算不够：输入 `1.000000000000000000000000000000001` 经 JS `number` 或 PGlite 的
 `double precision` 回读即为 `1`，已经丢掉的位后面的计算库补不回来（RV-080 用实际 PGlite 走 text → double precision → text 与
-text → numeric → text 复核过，前者丢末位、后者保留）。现有 [`PropertyType`](../../../packages/rxdb/src/entity/property-types.interface.ts)
-没有 decimal，PGlite 把 `number` 映射到 `double precision`，[`assertFiniteNumber`](../../../packages/rxdb-adapter-pglite/src/pglite.utils.ts)
+text → numeric → text 复核过，前者丢末位、后者保留）。现有 [`PropertyType`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb/src/entity/property-types.interface.ts)
+没有 decimal，PGlite 把 `number` 映射到 `double precision`，[`assertFiniteNumber`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-adapter-pglite/src/pglite.utils.ts)
 的说明本就要求任意精度改用字符串承载。所以：
 
 - **规范十进制串**：可选负号、整数部分无前导零（单个 `0` 除外）、无指数、小数部分无尾随零、`-0` 写作 `0`，至多 34 位有效数字。
   输入接受指数写法并在入口规范化；超过 34 位、非有限值、空串、语法错一律拒绝（AC#23），不截断、不舍入后接受；
 - **存储**：实体属性声明为字符串，两后端都存规范串。格式校验由插件**自己发的触发器**承担（同 [US-509](US-509-bom-dag-cycle-detection.md) 的做法），
-  不走 [US-030](../core/US-030-declarative-storage-constraints.md) 的 CHECK——它的操作符白名单没有 `LIKE` / 正则，而文本的 `<` 在 PG 下随库排序规则变，
+  不走 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 的 CHECK——它的操作符白名单没有 `LIKE` / 正则，而文本的 `<` 在 PG 下随库排序规则变，
   不能拿来判数值。存储层对十进制文本只做格式、符号，以及能写成逐字节谓词的范围判断：非负 ⇔ `substr(s, 1, 1) <> '-'`，
   良率制 `0 ≤ s < 1` ⇔ `s = '0' OR substr(s, 1, 2) = '0.'`。直连 SQL 写入非规范串（`1.5E-3`、`01`、`1.50`、`-0`）一律拒绝，规范化只发生在插件入口；
   本合同首期没有允许负值的字段，负号语法留给日后字段；
@@ -259,7 +259,7 @@ text → numeric → text 复核过，前者丢末位、后者保留）。现有
 - [US-520 工艺路线挂接与工序投料分摊](US-520-bom-routing-operation.md) — 阶段 B2 的前置；`operation_seq`
 - [US-524 工艺路线本体](US-524-routing-master-model.md) — 阶段 B2 的前置；阶段 D 的工序损耗与 convention
 - [US-513 联产品与副产品](US-513-bom-coproduct-byproduct.md) — `flow_direction` 的来源
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — AC#7 / #21 的单行 CHECK 落点；AC#12 的十进制范围判断由 BOM 插件格式触发器承担（见「十进制值合同」）
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — AC#7 / #21 的单行 CHECK 落点；AC#12 的十进制范围判断由 BOM 插件格式触发器承担（见「十进制值合同」）
 
 ## 最终验收
 

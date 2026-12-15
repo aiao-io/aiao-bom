@@ -4,12 +4,12 @@
 **Created**: 2026-10-15
 **Status**: Implemented
 
-**Input**: 首轮切片第 1~6 步已交付（建图 → 视图 → 展开 → 反查 → 数量 → 时间轴，affected 全绿）；本步按 [epic 切片表](../../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 第 5 步的「演示与真实需求驱动的后续阶段」与 [US-525 阶段 D](../../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) 的引导，交付双图、卷算与门禁。
+**Input**: 首轮切片第 1~6 步已交付（建图 → 视图 → 展开 → 反查 → 数量 → 时间轴，affected 全绿）；本步按 [epic 切片表](../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 第 5 步的「演示与真实需求驱动的后续阶段」与 [US-525 阶段 D](../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) 的引导，交付双图、卷算与门禁。
 
-- [US-524 工艺路线本体](../../../requirements/stories/domain/US-524-routing-master-model.md) — 阶段 B（AC#3/#4）+ C（AC#5）
-- [US-514 成本卷算](../../../requirements/stories/domain/US-514-bom-cost-rollup.md) — 全部 AC#1~#19
-- [US-516 EBOM↔MBOM 映射与差异对比](../../../requirements/stories/domain/US-516-ebom-mbom-mapping.md) — 全部 AC#1~#22
-- [US-525 BOM 端到端 demo](../../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 D（AC#13~#16）
+- [US-524 工艺路线本体](../../requirements/stories/domain/US-524-routing-master-model.md) — 阶段 B（AC#3/#4）+ C（AC#5）
+- [US-514 成本卷算](../../requirements/stories/domain/US-514-bom-cost-rollup.md) — 全部 AC#1~#19
+- [US-516 EBOM↔MBOM 映射与差异对比](../../requirements/stories/domain/US-516-ebom-mbom-mapping.md) — 全部 AC#1~#22
+- [US-525 BOM 端到端 demo](../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 D（AC#13~#16）
 
 ## 用户故事与优先级
 

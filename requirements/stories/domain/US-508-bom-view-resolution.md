@@ -90,7 +90,7 @@ tags: [domain, bom, query]
 也不能是 `(bom_header_id, line_no, child_item_id)`：那样同一逻辑行同一时段换成另一子件就能两条都生效，
 等于一行同时是两种东西。PGlite 侧可用 `daterange` + GiST `EXCLUDE`；SQLite 侧无此能力，退回触发器等价物，
 两侧的**错误语义必须一致**（见 US-521 AC#2 的逐行报错要求）。这两项声明能力本仓当前都没有，
-落点是 [US-030](../core/US-030-declarative-storage-constraints.md) 阶段 B 与 C。
+落点是 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 阶段 B 与 C。
 
 **「版本」在本故事里只有一个意思：修订。** `bom_header` 挂 `parent_revision_id`
 （[US-507](US-507-bom-graph-skeleton.md)），所以视图的四个轴是类型、组织、修订与时点；
@@ -148,7 +148,7 @@ manifest 记录结构依据（头、修订、发生项 ID），[US-511](US-511-b
 
 - [epic-009 BOM 领域模型](../../epics/epic-009-bom-domain-model.md)
 - [US-507 BOM 图骨架](US-507-bom-graph-skeleton.md) — 前置；`bom_header` 的修订归属与两层行身份
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — AC#2 的区间排他落点；AC#10 的条件唯一（阶段 B）
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — AC#2 的区间排他落点；AC#10 的条件唯一（阶段 B）
 - [US-515 变更管理](US-515-bom-change-management.md) — 发生项可见性与 ECN 状态；AC#12 / #16；AC#16 的宿主当日只限改期 / 取消（其 AC#7）
 - [US-525 BOM 端到端 demo](US-525-bom-end-to-end-demo.md) — 历史装载通道的第一个消费方（确定性种子，依赖批次号可复现，AC#18）
 

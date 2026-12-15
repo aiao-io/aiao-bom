@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/nx/schemas/project-schema.json",
-  "//": "BOM 基准，2026-12-14 随 BOM 插件从 aiao-io/rxdb 的 benchmarks/ 迁入；@aiao/rxdb、@aiao/rxdb-adapter-pglite 来自 npm。",
+  "//": "BOM 基准，2026-12-14 随 BOM 插件从 aiao-io/rxdb 的 benchmarks/ 迁入。benchmark-bom* 是本机独占 CPU 的计时门禁；*-smoke 是 CI 冒烟（1 轮、不判计时、不写报告）。",
   "name": "benchmarks",
   "projectType": "application",
   "sourceRoot": "benchmarks",
@@ -10,9 +10,7 @@
       "cache": false,
       "dependsOn": [
         {
-          "projects": [
-            "rxdb-plugin-bom"
-          ],
+          "projects": ["rxdb-plugin-bom"],
           "target": "build"
         }
       ],
@@ -26,9 +24,7 @@
       "cache": false,
       "dependsOn": [
         {
-          "projects": [
-            "rxdb-plugin-bom"
-          ],
+          "projects": ["rxdb-plugin-bom"],
           "target": "build"
         }
       ],
@@ -42,15 +38,75 @@
       "cache": false,
       "dependsOn": [
         {
-          "projects": [
-            "rxdb-plugin-bom"
-          ],
+          "projects": ["rxdb-plugin-bom"],
           "target": "build"
         }
       ],
       "options": {
         "cwd": "benchmarks",
         "command": "node --experimental-strip-types bom.bench.ts"
+      }
+    },
+    "audit-bom-bundle": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "target": "build",
+          "projects": ["rxdb-plugin-bom", "rxdb-plugin-bom-angular", "rxdb-plugin-bom-react", "rxdb-plugin-bom-vue"]
+        }
+      ],
+      "options": {
+        "command": "node scripts/audit/bom-bundle.mjs"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^production"],
+      "options": {
+        "command": "tsc -p benchmarks/tsconfig.typecheck.json"
+      }
+    },
+    "benchmark-bom-smoke": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": ["rxdb-plugin-bom"],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "cwd": "benchmarks",
+        "command": "node --experimental-strip-types bom.bench.ts --smoke"
+      }
+    },
+    "benchmark-bom-reach-smoke": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": ["rxdb-plugin-bom"],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "cwd": "benchmarks",
+        "command": "node --expose-gc --experimental-strip-types bom-reach.bench.ts --smoke"
+      }
+    },
+    "benchmark-bom-reach-prototype-smoke": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        {
+          "projects": ["rxdb-plugin-bom"],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "cwd": "benchmarks",
+        "command": "node --expose-gc --experimental-strip-types bom-reach.bench.ts --reach-prototype --smoke"
       }
     }
   }

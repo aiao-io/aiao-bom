@@ -2,7 +2,7 @@
 
 **日期**：2026-10-18。**状态**：Done。功能、性能、最终完整351任务及8包严格覆盖率全部验收通过，见validation.md。
 
-**驱动**：用户要求处理本轮 BOM 全部剩余待办，包含此前价值待证的 [US-519 AC#3/#7](../../requirements/stories/domain/US-519-bom-extension-attributes.md) 与其前置 [US-030 阶段 D / AC#5](../../requirements/stories/core/US-030-declarative-storage-constraints.md)。本切片沿当前分支，不创建分支或提交；实现和验收均沿本分支完成，不创建分支或提交。
+**驱动**：用户要求处理本轮 BOM 全部剩余待办，包含此前价值待证的 [US-519 AC#3/#7](../../requirements/stories/domain/US-519-bom-extension-attributes.md) 与其前置 [US-030 阶段 D / AC#5](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md)。本切片沿当前分支，不创建分支或提交；实现和验收均沿本分支完成，不创建分支或提交。
 
 ## 用户场景与验收
 

@@ -9,6 +9,7 @@ import { RxDBCheckViolationError } from '@aiao/rxdb';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BomHeader, BomItem, BomItemRevision, BomLine, BomLineOccurrence } from '../entities.js';
 import { BomDecimalFormatError } from '../types.js';
+import { nextLineNo } from './line-no.js';
 import { BomTestAdapter, createBomTestAdapter, disposeBomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -47,7 +48,7 @@ const makeOccurrence = async (
 ): Promise<BomLineOccurrence> => {
   const line = new BomLine();
   line.headerId = header.id;
-  line.lineNo = 10 + Math.floor(Math.random() * 100000);
+  line.lineNo = nextLineNo();
   await line.save();
   const occurrence = new BomLineOccurrence();
   occurrence.lineId = line.id;
@@ -197,7 +198,7 @@ for (const backend of BACKENDS) {
       const { header, child } = await setup();
       const rawLine = new BomLine();
       rawLine.headerId = header.id;
-      rawLine.lineNo = 500 + Math.floor(Math.random() * 100000);
+      rawLine.lineNo = nextLineNo();
       await rawLine.save();
       const tableRef = backend === 'wa-sqlite' ? `"bom$bom_line_occurrence"` : `"bom"."bom_line_occurrence"`;
       const raw = await settled(

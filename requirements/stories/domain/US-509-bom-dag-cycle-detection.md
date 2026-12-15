@@ -29,7 +29,7 @@ tags: [domain, bom, graph, integrity]
   决定作用域与父端点的结构归属列——修订的 `item_id`，头的 `parent_revision_id` / `bom_type` / `org_id`，逻辑行的 `bom_header_id`，
   发生项的 `bom_line_id`——创建后不可改（[US-507](US-507-bom-graph-skeleton.md) AC#13），于是不需要为它们再挂检查
 - 自反边（`child_item_id = parent_item_id`）由同一个可达性触发器拒绝：它是路径长度 0 的退化环（子件「已能到达」父件），
-  不另设 CHECK，也不依赖 [US-030](../core/US-030-declarative-storage-constraints.md)
+  不另设 CHECK，也不依赖 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md)
 - 当前判环先查 `bom_reach` 物料对，成环见证与负向深度检查保留128硬停；旧库由系统迁移回填并验证闭包，缺失或损坏的闭包明确拒绝连接
 - 只有 `flow_direction = 'consume'` 的边参与环检测，该列已由 [US-513](US-513-bom-coproduct-byproduct.md) 阶段 A 引入，插入与方向更新均受保护（AC#4）。
   历史首轮在该列落地前没有这条过滤或更新入口；当时的探针证明不能提前引用缺失列：两后端均会创建触发器成功、首次 INSERT 才报错（SQLite `no such column`，PGlite `record "new" has no field`）
@@ -43,7 +43,7 @@ tags: [domain, bom, graph, integrity]
 - 联产品/副产品语义本身（→ US-513；本故事只负责把非 consume 边排除在检测外；`consume` 子图无环不等于允许任意回流工艺，回流范围由 US-513 界定）
 - 「只约束可同时成立的解析视图」的精确政策——需要它的驱动样本出现前不做，见技术笔记
 - BOM 实体的离线同步与合并（解锁需另立故事，届时须让 pull / merge / replay 经过同一发布边界）
-- 元数据层的声明式约束 DSL（→ [US-030](../core/US-030-declarative-storage-constraints.md)）。可达性要读整张边表，
+- 元数据层的声明式约束 DSL（→ [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md)）。可达性要读整张边表，
   装不进声明式约束，其触发器（含 AC#2 的自反边）由本故事自己发 DDL
 
 ## 验收标准
@@ -77,7 +77,7 @@ tags: [domain, bom, graph, integrity]
 成环与自环都能写入，这是**既定语义**——`directed-weighted.spec.ts`「查找循环交易」、
 `directed-unweighted.spec.ts` / `undirected-unweighted.spec.ts`「自环边场景（当前实现允许）」与
 `graph-semantics.spec.ts`「自环边」等用例把它钉住。读侧由
-[`query_graph_sql.ts`](../../../packages/rxdb-plugin-graph/src/sqlite/query_graph_sql.ts) 的 `cycle` 判定与
+[`query_graph_sql.ts`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-plugin-graph/src/sqlite/query_graph_sql.ts) 的 `cycle` 判定与
 `GRAPH_MAX_PATH_EXPANSIONS` 保证终止，`findPaths` 只返回节点不重复的路径（`fromId === toId` 时返回真实环路，如 `A→B→A`）。BOM 需要的是在这之上**再加**一条写入期约束。
 
 **「存储层」不是一个普适的位置，它到哪一层取决于适配器。** 适配器见 `packages/rxdb-adapter-*`
@@ -91,11 +91,11 @@ tags: [domain, bom, graph, integrity]
 | DDL 在远端   | `supabase` / `http`                                                                                                     | 本仓发不出去  | ❌，按 AC#6 / AC#7 降级 |
 
 触发器生成有现成先例：FTS 按方言各有一份生成器，PGlite 的
-[`fts/build-fts-triggers.ts`](../../../packages/rxdb-adapter-pglite/src/fts/build-fts-triggers.ts) 与 SQLite 共享层的
-[`fts5/build-fts-triggers.ts`](../../../packages/rxdb-adapter-sqlite-core/src/fts5/build-fts-triggers.ts)。可复用的是机制，不是那份 SQL。
+[`fts/build-fts-triggers.ts`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-adapter-pglite/src/fts/build-fts-triggers.ts) 与 SQLite 共享层的
+[`fts5/build-fts-triggers.ts`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-adapter-sqlite-core/src/fts5/build-fts-triggers.ts)。可复用的是机制，不是那份 SQL。
 
 **降级必须是显式的，这是本仓已经付过一次学费的地方。**
-[`@aiao/rxdb-plugin-working-tree` 的 README](../../../packages/rxdb-plugin-working-tree/README.md)
+[`@aiao/rxdb-plugin-working-tree` 的 README](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-plugin-working-tree/README.md)
 在「能力边界」一节里写的是：
 
 > 不假装拦得住比拦不住更重要：一道号称拦得住却拦不住的门禁，会让人把「没报错」当成「没被绕过」。
@@ -125,7 +125,7 @@ ECN 改期、备选切换都会在**没有任何行写入**的情况下改变解
 - 卷算的拓扑排序在任何解析上下文里都不会遇到环。
 
 **「环错误码」指 `BomCycleError`**（携带 `path`；触发器消息前缀 `rxdb:bom_cycle:`），命名与两后端归一见
-[US-030 违约错误的判别](../core/US-030-declarative-storage-constraints.md#技术笔记)。AC#1 / #2 / #9 与 US-515 AC#10 断言的都是这个类。
+[US-030 违约错误的判别](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md#技术笔记)。AC#1 / #2 / #9 与 US-515 AC#10 断言的都是这个类。
 
 **AC#9 的区分是插件对错误的补充，不是第二道校验。** 触发器只回答「并集里能不能到」，报同一个环错误码与路径；
 插件在 API 层接住这个错误后，读出路径上各条边的发生项，若**路径上**不存在所有边同时生效的时点，就附 `union_only`。
@@ -133,7 +133,7 @@ ECN 改期、备选切换都会在**没有任何行写入**的情况下改变解
 直连 SQL 被拒时只拿到错误码与路径，没有这个标记，这是有意的：标记不改变拒绝与否，只服务于产品判断。
 
 **错误里的路径是动态文本**，SQLite 触发器要用 `RAISE(ABORT, <表达式>)` 拼出来，3.47.0 起才支持；
-宿主版本门槛与 Tauri 的升级前置见 [US-030](../core/US-030-declarative-storage-constraints.md) AC#7。
+宿主版本门槛与 Tauri 的升级前置见 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) AC#7。
 
 作用域按 `(bom_type, org_id)` 切：一次解析只在一种类型、一个组织内递归（US-508），跨类型的「环」走不到。
 
@@ -186,12 +186,12 @@ ECN 改期、备选切换都会在**没有任何行写入**的情况下改变解
 ## References
 
 - [epic-009 BOM 领域模型](../../epics/epic-009-bom-domain-model.md)
-- [US-503 图数据插件](../plugin/US-503-graph-data.md) — 现有图能力与其边界
+- [US-503 图数据插件](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/plugin/US-503-graph-data.md) — 现有图能力与其边界
 - [US-507 BOM 图骨架](US-507-bom-graph-skeleton.md) — 前置；行发生项的来源
 - [US-508 BOM 视图解析](US-508-bom-view-resolution.md) — 解析上下文；本故事刻意不按它约束
 - [US-513 联产品与副产品](US-513-bom-coproduct-byproduct.md) — AC#4 的前置；`flow_direction` 的来源
 - [US-510 多级展开与 where-used 反查](US-510-bom-multilevel-explosion.md) — AC#8 依赖其阶段 B
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — AC#7 的 SQLite 宿主版本门槛
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — AC#7 的 SQLite 宿主版本门槛
 - [US-515 变更管理](US-515-bom-change-management.md) — ECN 撤回 / 取消对并集的影响；AC#15 / #16；宿主日期只限改期 / 取消（其 AC#7）
 
 ## 最终验收

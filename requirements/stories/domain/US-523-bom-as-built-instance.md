@@ -96,7 +96,7 @@ tags: [domain, bom, traceability, service]
 
 **这些写入期约束的落点。** 单父、同一父下安装区间不重叠与「同一序列件同一时刻只装一处」都是
 「相等列 + 区间维」的排他形状（相等列 = 实例节点或序列号，区间维 = `[installed_at, removed_at)`），
-走 [US-030](../core/US-030-declarative-storage-constraints.md) 阶段 C 的区间排他，与 US-508 AC#2 同机制；
+走 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 阶段 C 的区间排他，与 US-508 AC#2 同机制；
 实例图无环（AC#9）要读整张实例边表，走插件自有触发器（[US-509](US-509-bom-dag-cycle-detection.md) 的先例，自父 = 路径长度 0 的退化环）；
 错误点名相交区间与引用实例数（AC#7 / #13）的动态消息依赖 SQLite ≥ 3.47（US-030 AC#7 的宿主版本门槛）。
 
@@ -135,7 +135,7 @@ AC#4 的「装机区间可查」意味着实例节点需要 `installed_at` / `re
 - [US-507 BOM 图骨架](US-507-bom-graph-skeleton.md) — 前置；来源行发生项与发布后不可改写；阶段 A 的 `item.serialized` 由 AC#12 消费
 - [US-508 BOM 视图解析](US-508-bom-view-resolution.md) — 日期生效期与装机区间形似而语义不同，不共用实现
 - [US-510 多级展开与 where-used 反查](US-510-bom-multilevel-explosion.md) — 前置（AC#5 的 `bom_reach` 零写入断言，随其阶段 B）；可达性表分离的对照
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — 前置（阶段 C）：单父 / 区间不重叠 / 单处互斥的排他落点（AC#8 / #10 / #13）；动态错误消息的宿主版本门槛（其 AC#7）
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — 前置（阶段 C）：单父 / 区间不重叠 / 单处互斥的排他落点（AC#8 / #10 / #13）；动态错误消息的宿主版本门槛（其 AC#7）
 - [US-509 DAG 约束与环路检测](US-509-bom-dag-cycle-detection.md) — 实例图无环（AC#9）的插件触发器先例（自父 = 路径长度 0）
 - [US-515 变更管理](US-515-bom-change-management.md) — 前置（AC#7 的 ECN 路径）；撤回 / 取消级联与不可取消条件，AC#7 在其取消校验上追加「被实例引用」
 - [US-518 序列与批次有效性](US-518-bom-unit-lot-effectivity.md) — 序列号维度

@@ -20,8 +20,13 @@ import { loadBomViewFixture } from '@aiao/rxdb-plugin-bom/testing';
 import { filter, firstValueFrom, map, ReplaySubject, timeout } from 'rxjs';
 import { summarise } from './node/bench-stats.ts';
 
-const WARMUP = 5;
-const SAMPLES = 20;
+/**
+ * `--smoke`：CI 冒烟。每项只跑 1 轮、不预热，结果照常经 verify 校验，但不写报告、不按计时预算判失败——
+ * 共享 runner 上的耗时没有可比性，冒烟只证明基准脚本与 BOM API 在当前依赖下能跑通、结果正确。
+ */
+const SMOKE = process.argv.includes('--smoke');
+const WARMUP = SMOKE ? 0 : 5;
+const SAMPLES = SMOKE ? 1 : 20;
 const READ_LINES = 100;
 const INSTANCE_NODES = 100;
 const VIEW_NODES = 100;
@@ -478,6 +483,13 @@ const run = async () => {
 };
 
 const report = await run();
+if (SMOKE) {
+  console.log(
+    `BOM benchmark smoke passed: ${report.metrics.length} 项 API 指标、${report.view.metrics.length} 项活视图指标、` +
+      `导入 ${report.import.records} 条记录（计时不判定）`
+  );
+  process.exit(0);
+}
 const reportPath = resolve(import.meta.dirname, 'reports/bom-latest.json');
 await mkdir(dirname(reportPath), { recursive: true });
 await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');

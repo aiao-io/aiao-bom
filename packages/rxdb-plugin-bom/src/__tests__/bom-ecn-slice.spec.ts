@@ -12,6 +12,7 @@ import { BomEcn, BomHeader, BomItem, BomLine, BomLineOccurrence, BomSubstituteGr
 import { bomSqlDialectFor } from '../resolve/bom-sql.js';
 import { loadHistory } from '../resolve/history-loader.js';
 import { resolveBom } from '../resolve/resolver.js';
+import { nextLineNo } from './line-no.js';
 import { createBomTestAdapter, disposeBomTestAdapter, type BomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -88,7 +89,7 @@ for (const backend of BACKENDS) {
     ): Promise<BomLineOccurrence> => {
       const line = new BomLine();
       line.headerId = header.id;
-      line.lineNo = lineNo ?? 10 + Math.floor(Math.random() * 10000);
+      line.lineNo = lineNo ?? nextLineNo();
       if (ecn) line.ecnInId = ecn.id;
       await line.save();
       const occurrence = new BomLineOccurrence();
@@ -210,7 +211,7 @@ for (const backend of BACKENDS) {
       const e4 = await makeEcn('s24b', '2099-12-01');
       const plainLine = new BomLine();
       plainLine.headerId = header.id;
-      plainLine.lineNo = 90 + Math.floor(Math.random() * 10000);
+      plainLine.lineNo = nextLineNo();
       plainLine.ecnInId = e4.id;
       await plainLine.save();
       const plainOccurrence = new BomLineOccurrence();

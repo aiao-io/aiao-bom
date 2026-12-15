@@ -131,7 +131,7 @@ D 是 [US-511](US-511-bom-quantity-semantics.md) 阶段 B2 的前置。驱动场
 - [US-520 工艺路线挂接与工序投料分摊](US-520-bom-routing-operation.md) — 消费 `(routing_id, operation_seq)` 的引用完整性；AC#7 的停用后未覆盖判定落在其 AC#11
 - [US-514 成本卷算](US-514-bom-cost-rollup.md) — 消费三类工时、`time_uom`、费率与 `rate_uom`（其 AC#18 / #19）
 - [US-511 展开数量正确性](US-511-bom-quantity-semantics.md) — 工序损耗记法的共用来源
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — AC#3 的区间排他落点（阶段 C）
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — AC#3 的区间排他落点（阶段 C）
 
 ## 最终验收
 

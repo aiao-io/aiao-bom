@@ -1,10 +1,10 @@
 {
   "name": "@aiao/rxdb-plugin-bom-vue",
-  "version": "0.0.26",
+  "version": "0.0.29",
   "description": "Vue bindings and components for the Aiao RxDB BOM plugin.",
   "homepage": "https://rxdb.aiao.io/docs/plugins",
   "bugs": {
-    "url": "https://github.com/aiao-io/rxdb/issues"
+    "url": "https://github.com/aiao-io/aiao-bom/issues"
   },
   "keywords": [
     "aiao",
@@ -17,7 +17,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aiao-io/rxdb.git",
+    "url": "git+https://github.com/aiao-io/aiao-bom.git",
     "directory": "packages/rxdb-plugin-bom-vue"
   },
   "files": [
@@ -42,14 +42,15 @@
     }
   },
   "peerDependencies": {
-    "@aiao/rxdb": "^0.0.28",
+    "@aiao/rxdb": "^0.0.29",
     "@aiao/rxdb-plugin-bom": "workspace:^",
     "rxjs": "^7.8.2",
     "vue": "^3.5.43"
   },
   "devDependencies": {
-    "@aiao/rxdb": "0.0.28",
+    "@aiao/rxdb": "0.0.29",
     "@aiao/rxdb-plugin-bom": "workspace:*",
+    "rxjs": "^7.8.2",
     "vue": "^3.5.44"
   },
   "publishConfig": {

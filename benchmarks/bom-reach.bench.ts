@@ -19,8 +19,13 @@ import { resolve } from 'node:path';
 import { createBomBenchmarkDatabase } from './bom-database.ts';
 import { summarise } from './node/bench-stats.ts';
 
-const WARMUP = 5;
-const SAMPLES = 20;
+/**
+ * `--smoke`：CI 冒烟。只跑 100 料组件图与 20 串菱形图，每项 1 轮、不预热；每轮的正确性 oracle 照常校验，
+ * 但不写报告（不覆盖签入的基线）、不按计时预算判失败。
+ */
+const SMOKE = process.argv.includes('--smoke');
+const WARMUP = SMOKE ? 0 : 5;
+const SAMPLES = SMOKE ? 1 : 20;
 const QUERY_BUDGET_MS = 16;
 const WRITE_BUDGET_MS = 100;
 const DATE = '2026-01-01T00:00:00.000Z';
@@ -772,7 +777,11 @@ const comparisons = (samples: Sample[]) =>
 const run = async (): Promise<void> => {
   const migration = PROTOTYPE ? await migrationCost() : undefined;
   const graphs: Awaited<ReturnType<typeof runGraph>>[] = [];
-  for (const size of PROTOTYPE ? [10_000] : [100, 1000, 10_000]) graphs.push(await runGraph(components(size)));
+  const sizes =
+    SMOKE ? [100]
+    : PROTOTYPE ? [10_000]
+    : [100, 1000, 10_000];
+  for (const size of sizes) graphs.push(await runGraph(components(size)));
   graphs.push(await runGraph(diamonds()));
   const samples = graphs.flatMap(graph => graph.results);
   const report = {
@@ -817,6 +826,10 @@ const run = async (): Promise<void> => {
     graphs,
     comparisons: comparisons(samples)
   };
+  if (SMOKE) {
+    console.info(`BOM Reach benchmark smoke passed: ${graphs.map(graph => graph.graph).join(', ')}（计时不判定）`);
+    return;
+  }
   const directory = resolve(import.meta.dirname, 'reports');
   await mkdir(directory, { recursive: true });
   if (PROTOTYPE) {

@@ -31,7 +31,7 @@ BOM（物料清单）领域插件，提供修订、生效域、数量展开、�
 
 ## 使用
 
-宿主在连接前注册对应适配器，并把适配器侧的 `BomRepository` 映射到 SQLite 的 `SqliteRepository` 或 PGlite 的 `PGliteRepository`（适配器 `options.repositories`）。漏注册时插件在 `connect()` 的安装期即报 `BomBackendCapabilityError` 并给出应注册的写法，不拖到首次读写。下列配置与宿主装配配合使用；完整装配见 [Angular 消费页](https://github.com/aiao-io/rxdb/blob/a71c7682714ba63224e30019d6ac06592bc9368e/apps/dev-rxdb-angular/src/app/pages/bom-view.ts)。
+宿主在连接前注册对应适配器，并把适配器侧的 `BomRepository` 映射到 SQLite 的 `SqliteRepository` 或 PGlite 的 `PGliteRepository`（适配器 `options.repositories`）。漏注册时插件在 `connect()` 的安装期即报 `BomBackendCapabilityError` 并给出应注册的写法，不拖到首次读写。下列配置与宿主装配配合使用；完整装配见 [Angular 消费页](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/apps/dev-rxdb-angular/src/app/pages/bom-view.ts)。
 
 ```typescript
 import { RxDB, SyncType } from '@aiao/rxdb';
@@ -156,7 +156,7 @@ try {
 
 六个命令在三端相同：`setInput`、`refresh`、`toggle`、`loadOccurrence`、`saveOccurrence`、`calculate`。绑定释放共享handle与订阅，数据库资源仍由宿主管理。Angular/Vue绑定更换数据库时重建其组件或作用域。
 
-包体积通过 `pnpm nx run @aiao/source:audit-bom-bundle` 复测：报告区分静态依赖和完整动态可达分块，外部peer单独列出；成本、数量、ECN差异/影响与导入导出在实际调用时加载，公开返回值与错误合同保持。
+包体积通过 `pnpm nx run benchmarks:audit-bom-bundle` 复测：报告区分静态依赖和完整动态可达分块，外部peer单独列出；成本、数量、ECN差异/影响与导入导出在实际调用时加载，公开返回值与错误合同保持。
 
 ## 扩展属性热字段与显式迁移
 

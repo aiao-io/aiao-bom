@@ -90,7 +90,7 @@ AC#2 / #3 要 [US-508](US-508-bom-view-resolution.md) 的 imprecise 解析规则
 **现有两个插件都不可复用，这是本故事必须新建 schema 的原因。**
 
 `@aiao/rxdb-plugin-graph` 的边表工厂（`graph_edge_entity.ts` 的默认导出）硬编码了一条组合唯一索引
-[`sourceId_targetId`](../../../packages/rxdb-plugin-graph/src/graph_edge_entity.ts)：
+[`sourceId_targetId`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-plugin-graph/src/graph_edge_entity.ts)：
 
 ```ts
 { name: 'sourceId_targetId', unique: true, properties: ['sourceId', 'targetId'] },
@@ -142,15 +142,15 @@ SQLite 也没有事务提交期触发器。所以落点是**状态转移**：
 - `bom_header` 上 `draft → released` 的 UPDATE 由插件触发器（同 [US-509](US-509-bom-dag-cycle-detection.md) 的先例）
   在同一语句里对整张头做聚合校验，失败即 `RAISE` 回滚整次转移；触发器体内可以读子表，不受 CHECK 的子查询限制。
   错误类为 `BomPublishValidationError`（AC#5），成员表的协议外写入为 `BomWriteProtocolError`（AC#10），归一方式见
-  [US-030 违约错误的判别](../core/US-030-declarative-storage-constraints.md#技术笔记)；
+  [US-030 违约错误的判别](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md#技术笔记)；
   错误里带出位号数与 `qty` 两个数，要求 `RAISE()` 接受表达式——SQLite 3.47.0 起才有，宿主版本门槛见
-  [US-030](../core/US-030-declarative-storage-constraints.md) AC#7；
+  [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) AC#7；
 - 成员表（发生项、位号）的 INSERT / UPDATE / DELETE 触发器在所属头已发布时只放行
   [US-515 写入协议](US-515-bom-change-management.md#已发布头的写入协议)的形态。那些形态写进来的发生项挂在 `draft` ECN 上，
   ECN 发布前不可见（[US-508](US-508-bom-view-resolution.md) AC#12）、发布时整批校验——直连 SQL 走同一条路，
   产出的也只是待校验的草稿，绕不过发布校验点；
 - 同一机制服务 [US-512](US-512-bom-substitute-group.md) AC#5 与 [US-520](US-520-bom-routing-operation.md) AC#4 的另两条聚合，
-  不扩展 [US-030](../core/US-030-declarative-storage-constraints.md) 为跨表规则引擎。
+  不扩展 [US-030](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) 为跨表规则引擎。
 
 **关闭条件**：逻辑行 `(bom_header_id, line_no)` 唯一、`(parent_revision_id, child_item_id)` 不唯一、
 同一逻辑行发生项区间不重叠，三条同时在存储层成立；结构归属列创建后不可改；位号聚合从空草稿可构造、非法不可发布、发布后不可直连改写。
@@ -176,8 +176,8 @@ SQLite 也没有事务提交期触发器。所以落点是**状态转移**：
 ## References
 
 - [epic-009 BOM 领域模型](../../epics/epic-009-bom-domain-model.md)
-- [`sourceId_targetId`](../../../packages/rxdb-plugin-graph/src/graph_edge_entity.ts) — 边表唯一索引，不可复用的证据锚点
-- [US-030 实体元数据层的声明式存储约束](../core/US-030-declarative-storage-constraints.md) — 前置：阶段 A 的 SQLite 版本门槛（US-030 AC#7，本故事 AC#5 / #10 的触发器动态消息）与阶段 C（本故事 AC#9 的发生项区间排他）；跨行聚合不在其范围
+- [`sourceId_targetId`](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/packages/rxdb-plugin-graph/src/graph_edge_entity.ts) — 边表唯一索引，不可复用的证据锚点
+- [US-030 实体元数据层的声明式存储约束](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/requirements/stories/core/US-030-declarative-storage-constraints.md) — 前置：阶段 A 的 SQLite 版本门槛（US-030 AC#7，本故事 AC#5 / #10 的触发器动态消息）与阶段 C（本故事 AC#9 的发生项区间排他）；跨行聚合不在其范围
 - [US-509 DAG 约束与环路检测下沉存储层](US-509-bom-dag-cycle-detection.md) — 插件触发器先例；SQLite 宿主版本门槛
 - [US-515 变更管理](US-515-bom-change-management.md) — 已发布头的写入协议（AC#10 的放行形态）
 - [US-511 展开数量正确性](US-511-bom-quantity-semantics.md) — `qty` 的十进制值合同

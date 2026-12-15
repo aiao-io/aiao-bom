@@ -1,5 +1,4 @@
 /// <reference types='vitest' />
-import { codecovVitePlugin } from '@codecov/vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import * as path from 'path';
 import { defineConfig } from 'vite';
@@ -14,17 +13,7 @@ export default defineConfig(() => ({
       entryRoot: 'src',
       pathsToAliases: false,
       tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json')
-    }),
-    ...(process.env.CI === 'true' && process.env.CODECOV_TOKEN ?
-      [
-        codecovVitePlugin({
-          enableBundleAnalysis: true,
-          telemetry: false,
-          bundleName: 'rxdb-plugin-bom-vue',
-          uploadToken: process.env.CODECOV_TOKEN
-        })
-      ]
-    : [])
+    })
   ],
   build: {
     outDir: './dist',

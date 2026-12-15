@@ -12,6 +12,7 @@ import { ecnDiff, ecnImpact } from '../resolve/ecn.js';
 import { loadHistory } from '../resolve/history-loader.js';
 import { BomResolutionError } from '../resolve/resolution.js';
 import { fixtureDay as day } from './fixture-date.js';
+import { nextLineNo } from './line-no.js';
 import { createBomTestAdapter, disposeBomTestAdapter, type BomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -49,7 +50,7 @@ for (const backend of BACKENDS) {
     ): Promise<BomLineOccurrence> => {
       const line = new BomLine();
       line.headerId = header.id;
-      line.lineNo = 10 + Math.floor(Math.random() * 10000);
+      line.lineNo = nextLineNo();
       if (ecn) line.ecnInId = ecn.id;
       await line.save();
       const occurrence = new BomLineOccurrence();
@@ -153,7 +154,7 @@ for (const backend of BACKENDS) {
       // 新增 1：E 头新行 I
       const lineI = new BomLine();
       lineI.headerId = headerE.id;
-      lineI.lineNo = 20 + Math.floor(Math.random() * 10000);
+      lineI.lineNo = nextLineNo();
       lineI.ecnInId = ecn.id;
       await lineI.save();
       const occI = new BomLineOccurrence();

@@ -4,10 +4,10 @@
 **Created**: 2026-10-15
 **Status**: Implemented
 
-**Input**: 第 1~5 步已交付（含第 5 步的替代组/多输出/路线/工序损耗，affected 279/279 全绿）；按 [epic 切片表](../../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 6 步——US-525 阶段 C（时间轴：评估日、ECN 影响面与整体回退）的前置 US-515。
+**Input**: 第 1~5 步已交付（含第 5 步的替代组/多输出/路线/工序损耗，affected 279/279 全绿）；按 [epic 切片表](../../requirements/epics/epic-009-bom-domain-model.md#首轮可开工切片) 推进第 6 步——US-525 阶段 C（时间轴：评估日、ECN 影响面与整体回退）的前置 US-515。
 
-- [US-515 变更管理（ECN）驱动的生效期](../../../requirements/stories/domain/US-515-bom-change-management.md) — 全部 AC#1~#26
-- [US-525 BOM 端到端 demo](../../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 C（AC#10~#12）
+- [US-515 变更管理（ECN）驱动的生效期](../../requirements/stories/domain/US-515-bom-change-management.md) — 全部 AC#1~#26
+- [US-525 BOM 端到端 demo](../../requirements/stories/domain/US-525-bom-end-to-end-demo.md) — 阶段 C（AC#10~#12）
 
 ## 用户故事与优先级
 

@@ -13,6 +13,7 @@ import { BomCostError, rollupCost } from '../quantity/cost.js';
 import { explodeBom } from '../quantity/explosion.js';
 import { loadHistory } from '../resolve/history-loader.js';
 import { BomDecimalFormatError, BomPublishValidationError, BomQuantityError, BomWriteProtocolError } from '../types.js';
+import { nextLineNo } from './line-no.js';
 import { createBomTestAdapter, disposeBomTestAdapter, type BomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -75,7 +76,7 @@ const makeMember = async (
 ): Promise<BomLineOccurrence> => {
   const line = new BomLine();
   line.headerId = header.id;
-  line.lineNo = 10 + Math.floor(Math.random() * 100000);
+  line.lineNo = nextLineNo();
   await line.save();
   const occurrence = new BomLineOccurrence();
   occurrence.lineId = line.id;
@@ -175,7 +176,7 @@ for (const backend of BACKENDS) {
       // 直连 SQL 同样拒绝
       const line = new BomLine();
       line.headerId = header.id;
-      line.lineNo = 500 + Math.floor(Math.random() * 100000);
+      line.lineNo = nextLineNo();
       await line.save();
       const table = backend === 'wa-sqlite' ? `"bom$bom_line_occurrence"` : `"bom"."bom_line_occurrence"`;
       const raw = await adapter

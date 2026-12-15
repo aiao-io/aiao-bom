@@ -12,6 +12,7 @@ import { BOM_ENTITIES, BomHeader, BomItem, BomLine, BomLineOccurrence } from '..
 import { buildReachInstallDdl } from '../reach/install.js';
 import { loadHistory } from '../resolve/history-loader.js';
 import { BomCycleError } from '../types.js';
+import { nextLineNo } from './line-no.js';
 import { BomTestAdapter, createBomTestAdapter, disposeBomTestAdapter, type BomTestBackend } from './test-utils.js';
 
 const BACKENDS: BomTestBackend[] = ['wa-sqlite', 'pglite'];
@@ -97,7 +98,7 @@ for (const backend of BACKENDS) {
     ): Promise<BomLineOccurrence> => {
       const line = new BomLine();
       line.headerId = header.id;
-      line.lineNo = 10 + Math.floor(Math.random() * 1000);
+      line.lineNo = nextLineNo();
       await line.save();
       const occurrence = new BomLineOccurrence();
       occurrence.lineId = line.id;
