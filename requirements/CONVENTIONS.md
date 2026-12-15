@@ -24,7 +24,7 @@
 
 ## 包需求的额外规则
 
-- **公共 API**：四包的公共导出由 `pnpm nx run scripts:api-surface`（CI main job）与 [api-baseline/](api-baseline/) 比对：新增导出在同一 PR 用 `node scripts/audit/api-surface.mjs --update` 更新基线；移除导出或改变种类是破坏性变化，提交标题带 `!`（`nx release` 据此升 major）并在故事里写明迁移说明。
+- **公共 API**：四包每个入口的导出（名称、种类、类型签名）由 `pnpm nx run scripts:api-surface`（CI main job）与 [api-baseline/](api-baseline/) 比对，任何差异都让门禁失败。公共 API 的任何变化都要在同一个 PR 里用 `node scripts/audit/api-surface.mjs --update` 更新基线，并评估是否破坏性：删除导出、改变种类一律算破坏性；签名变化（加必填参数、改返回类型、删字段或改字段类型等）门禁拦下，是否破坏性由评审判断。破坏性变化的提交标题带 `!`（四包在 0.x，`nx release` 据此升 minor），并在故事里写明迁移说明。签名里引用的未导出类型只记名字，Vue `.vue` 组件的 props 经 shim 显示为 `any`，这两处靠评审。
 - **三框架对称**：绑定能力在 Angular / React / Vue 三个包同时交付、同一 PR 验证；单端缺失不算完成。
 - **发布产物**：影响包产物的故事，验收证据包括 `benchmarks:audit-bom-bundle` 体积预算与 `nx release publish --dry-run` 的 tarball 核对（CI main job 的 Release dry run）。
 

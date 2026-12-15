@@ -3,31 +3,60 @@
     ".": [
       {
         "name": "BomLineEditor",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["any"]
       },
       {
         "name": "BomTree",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["any"]
       },
       {
         "name": "BomViewBinding",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["commands: BomViewCommands", "state: Readonly<ShallowRef<BomViewState>>"]
       },
       {
         "name": "BomViewCommands",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "calculate: () => Promise<ExplosionResult>",
+          "loadOccurrence: (id: string) => Promise<void>",
+          "refresh: () => void",
+          "saveOccurrence: (patch: Partial<Pick<BomLineOccurrence, \"componentScrap\" | \"effectiveFrom\" | \"effectiveTo\" | \"operationSeq\" | \"qty\">>) => Promise<void>",
+          "setInput: (input: BomViewInput) => void",
+          "toggle: (path: readonly string[]) => void"
+        ]
       },
       {
         "name": "BomViewInput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "budgets?: ExpansionBudgets | undefined",
+          "context: ResolutionContext",
+          "params?: Record<string, string> | undefined",
+          "plannedQty: PlannedQuantity",
+          "target: ResolveTarget"
+        ]
       },
       {
         "name": "BomViewState",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "editor: BomLineEditorState",
+          "error: unknown",
+          "nodes: readonly BomViewNode[]",
+          "phase: \"empty\" | \"error\" | \"idle\" | \"loading\" | \"success\"",
+          "quantityError: unknown",
+          "refreshing: boolean",
+          "truncated: { reason: TruncationReason; } | null",
+          "unresolved: readonly BomViewCandidate[]"
+        ]
       },
       {
         "name": "useBomView",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(db: MaybeRefOrGetter<RxDB>, input: MaybeRefOrGetter<BomViewInput>) => BomViewBinding"]
       }
     ]
   }

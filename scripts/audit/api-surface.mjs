@@ -1,19 +1,27 @@
 /**
  * scripts/audit/api-surface.mjs
  *
- * API 表面基线 / diff 工具 —— 在 PR 改动四个发布包的公共 API 时拦截破坏性变化。从 aiao-io/rxdb 迁来。
+ * API 表面基线 / diff 工具 —— 四个发布包的公共 API 任何变化都要在同一个 PR 里更新基线并评估是否破坏性。从 aiao-io/rxdb 迁来。
  *
  * 工作方式：
- *   - 对每个公开包（非 private、有 src/index.ts）枚举 `exports` 声明的**全部**入口（主入口 + 子路径），
- *     用 TypeScript 编译器解析各自的源文件，展开 export * / re-export，得到真实可见的
- *     `{ name, kind: 'type' | 'value' | 'both' }[]`；
- *   - 对比 requirements/api-baseline/<pkg>.json：
- *       removed / kind changed  → 破坏性，PR 必须附迁移说明，提交标题带 `!`（nx release 据此升 major）；
+ *   - 对每个公开包（packages/ 下非 private 的包，主入口固定为 src/index.ts）枚举 `exports` 声明的**全部**入口
+ *     （主入口 + 子路径），用 TypeScript 编译器解析各自的源文件，展开 export * / re-export，得到真实可见的
+ *     `{ name, kind: 'type' | 'value' | 'both', signature: string[] }[]`；
+ *   - signature 是导出的类型签名：函数 / 常量的类型，接口与类的全部公开成员（含继承来的、构造签名、静态成员），
+ *     类型别名展开一层的定义。由 TypeScript 的类型检查器打印，联合类型成员与成员行排序，不受声明顺序影响；
+ *     引用到的具名类型只写名字（它自己若是导出，形状记在它自己的条目里）；
+ *   - 对比 requirements/api-baseline/<pkg>.json，任何差异都让 --check 失败：
+ *       removed / kind changed  → 破坏性，PR 写迁移说明，提交标题带 `!`；
+ *       signature changed       → 门禁拦下，是否破坏性由评审判断（加必填参数、改返回类型、改字段类型通常是），
+ *                                 破坏性的同样带 `!`；
  *       added only              → 基线漂移，跑 --update 同步即可；
- *       完全一致                → 通过。
+ *   - 基线与被扫描的包必须一一对应：基线没有对应的包（包被删、标成 private、主入口改名）或包没有基线都直接报错。
+ *
+ * 局限：没有导出的内部类型被公共签名引用时，它的形状变化不会被发现（签名里只有它的名字）。
  *
  * 与 rxdb 的差别：子路径入口的源文件取自 tsconfig.base.json 的 paths（见 subpath-inventory.mjs），
- * 不读 `@aiao/source` 条件、不设 customConditions；rxdb 核心包专用的 SC-014 命名规则没有迁来。
+ * 不读 `@aiao/source` 条件、不设 customConditions；rxdb 核心包专用的 SC-014 命名规则没有迁来；rxdb 只比对名称和
+ * 种类，签名比对与基线 ↔ 包的一一对应是这里加的。
  *
  * 用法：
  *   pnpm nx run scripts:api-surface                  # --check（CI 门禁）
@@ -45,21 +53,49 @@ const ASSET_SUBPATHS = new Map();
 const mode = process.argv.includes('--update') ? 'update' : 'check';
 
 /**
- * 列出需要纳入 API 表面扫描的公开包。
- * 规则：
- *   - 必须位于 packages/ 下、是目录；
- *   - 必须有 src/index.ts（主入口解析目标固定）；
- *   - 必须有 package.json，且 private !== true；
- *   - 默认排除 rxdb-test（测试夹具，不属于产品 API）。
- * @returns {string[]} 包名（目录名）排序后
+ * 列出需要纳入 API 表面扫描的公开包：packages/ 下有 package.json、private !== true、不在 EXCLUDED 里的目录。
+ * 公开包没有 src/index.ts（主入口解析目标固定）时报问题，不悄悄跳过。
+ * @param {string} dir packages 目录
+ * @returns {{ packages: string[], problems: string[] }} 包名（目录名）排序后，以及问题说明
  */
-function listPublicPackages() {
-  return scanPackages(
-    packagesDir,
-    directory => !EXCLUDED.has(basename(directory)) && existsSync(join(directory, 'src/index.ts'))
-  )
+export function listPublicPackages(dir) {
+  const records = scanPackages(dir, directory => !EXCLUDED.has(basename(directory)));
+  const problems = records
+    .filter(record => !existsSync(join(record.directory, 'src/index.ts')))
+    .map(record => `${basename(record.directory)}: 公开包没有 src/index.ts，无法扫描主入口`);
+  const packages = records
+    .filter(record => existsSync(join(record.directory, 'src/index.ts')))
     .map(record => basename(record.directory))
     .sort();
+  return { packages, problems };
+}
+
+/**
+ * 基线文件与被扫描的包必须一一对应。
+ * @param {string[]} packages 被扫描到的包（目录名）
+ * @param {string[]} baselineFiles requirements/api-baseline/ 下的文件名
+ * @param {'check' | 'update'} mode update 模式会为新包写基线，只核对多余的基线
+ * @returns {string[]} 问题说明
+ */
+export function baselineCoverageProblems(packages, baselineFiles, mode) {
+  const scanned = new Set(packages);
+  const baselines = new Set(baselineFiles.filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)));
+  const problems = baselineFiles
+    .filter(name => !name.endsWith('.json'))
+    .map(name => `api-baseline/${name}: 不是 .json 基线文件`);
+  for (const name of [...baselines].sort()) {
+    if (!scanned.has(name)) {
+      problems.push(
+        `api-baseline/${name}.json: 没有对应的被扫描包（包被删除、标成 private，或主入口不是 src/index.ts）`
+      );
+    }
+  }
+  if (mode === 'check') {
+    for (const name of packages) {
+      if (!baselines.has(name)) problems.push(`${name}: 没有基线文件 api-baseline/${name}.json，请运行 --update`);
+    }
+  }
+  return problems;
 }
 
 /**
@@ -74,11 +110,109 @@ if (baseConfig.error) {
 }
 const workspacePaths = baseConfig.config.compilerOptions?.paths ?? {};
 
-/** 收集包 src 下的 `.d.ts`（如 vue-shims），作为 program 根文件以加载 ambient module 声明。 */
+/** 收集包 src 下的 `.d.ts`（如 vue-shims），作为 program 根文件以加载 ambient module 声明。排序：readdir 的顺序随文件系统而变。 */
 function listAmbientDeclarations(srcDir) {
   return readdirSync(srcDir, { recursive: true })
     .filter(name => typeof name === 'string' && name.endsWith('.d.ts'))
+    .sort()
     .map(name => join(srcDir, name));
+}
+
+const NODE_FLAGS =
+  ts.NodeBuilderFlags.NoTruncation |
+  ts.NodeBuilderFlags.IgnoreErrors |
+  ts.NodeBuilderFlags.UseAliasDefinedOutsideCurrentScope |
+  ts.NodeBuilderFlags.AllowUniqueESSymbolType;
+const printer = ts.createPrinter({ removeComments: true });
+const scratchFile = ts.createSourceFile('api-surface.d.ts', '', ts.ScriptTarget.ESNext, false, ts.ScriptKind.TS);
+const printNode = node => printer.printNode(ts.EmitHint.Unspecified, node, scratchFile).replace(/\s+/g, ' ').trim();
+
+/** 联合类型成员按打印结果排序：检查器按内部 type id 排列成员，id 取决于检查顺序，不能进基线。 */
+const sortUnions = context => {
+  const visit = node => {
+    const visited = ts.visitEachChild(node, visit, context);
+    if (!ts.isUnionTypeNode(visited)) return visited;
+    const types = [...visited.types].sort((a, b) => printNode(a).localeCompare(printNode(b), 'en'));
+    return context.factory.updateUnionTypeNode(visited, context.factory.createNodeArray(types));
+  };
+  return node => ts.visitNode(node, visit);
+};
+
+function canonical(node, what) {
+  if (!node) throw new Error(`无法打印 ${what} 的类型`);
+  const { transformed } = ts.transform(node, [sortUnions]);
+  const text = printNode(transformed[0]);
+  // 没有 enclosingDeclaration 时检查器只写类型名；万一写出 import("绝对路径")，基线会随机器变化，直接报错
+  if (text.includes('import(')) throw new Error(`${what} 的签名含 import(...)：${text}`);
+  return text;
+}
+
+/**
+ * 一个导出的类型签名，每行一项，便于基线 diff 定位到具体成员。
+ * @param {import('typescript').Symbol} resolved 别名解析后的符号
+ * @param {import('typescript').TypeChecker} checker 同一 program 的类型检查器
+ * @returns {string[]} 签名行
+ */
+function signatureOf(resolved, checker) {
+  const name = resolved.getName();
+  const flags = ts.SymbolFlags;
+  const printType = (type, extra = 0) => canonical(checker.typeToTypeNode(type, undefined, NODE_FLAGS | extra), name);
+  const printSignature = (signature, kind) =>
+    canonical(checker.signatureToSignatureDeclaration(signature, kind, undefined, NODE_FLAGS), name);
+  const typeParameters = type =>
+    (type.typeParameters ?? []).map(parameter => {
+      const constraint = parameter.getConstraint();
+      const fallback = parameter.getDefault();
+      return `<${printType(parameter)}${constraint ? ` extends ${printType(constraint)}` : ''}${fallback ? ` = ${printType(fallback)}` : ''}>`;
+    });
+  const members = (type, prefix = '') => {
+    const lines = [
+      ...type.getCallSignatures().map(signature => printSignature(signature, ts.SyntaxKind.FunctionType)),
+      ...type.getConstructSignatures().map(signature => printSignature(signature, ts.SyntaxKind.ConstructorType)),
+      ...checker
+        .getIndexInfosOfType(type)
+        .map(info => `${info.isReadonly ? 'readonly ' : ''}[key: ${printType(info.keyType)}]: ${printType(info.type)}`)
+    ];
+    for (const property of checker.getPropertiesOfType(type)) {
+      const modifiers = ts.getDeclarationModifierFlagsFromSymbol(property);
+      // private 与 #private 成员不是公共 API；prototype 是构造函数类型自带的
+      if (modifiers & ts.ModifierFlags.Private || property.name.startsWith('#') || property.name === 'prototype')
+        continue;
+      const getterOnly = property.flags & flags.GetAccessor && !(property.flags & flags.SetAccessor);
+      const readonly = modifiers & ts.ModifierFlags.Readonly || getterOnly ? 'readonly ' : '';
+      const access = modifiers & ts.ModifierFlags.Protected ? 'protected ' : '';
+      const optional = property.flags & flags.Optional ? '?' : '';
+      lines.push(
+        `${prefix}${access}${readonly}${property.name}${optional}: ${printType(checker.getTypeOfSymbol(property))}`
+      );
+    }
+    return lines.sort((a, b) => a.localeCompare(b, 'en'));
+  };
+
+  if (resolved.flags & flags.Class) {
+    const instance = checker.getDeclaredTypeOfSymbol(resolved);
+    return [
+      ...typeParameters(instance),
+      ...members(checker.getTypeOfSymbol(resolved), 'static '),
+      ...members(instance)
+    ];
+  }
+  if (resolved.flags & (flags.Enum | flags.Module)) {
+    throw new Error(`${name}: 枚举 / 命名空间导出的签名还没有实现，先补上再导出`);
+  }
+  const lines = [];
+  if (resolved.flags & flags.Interface) {
+    const declared = checker.getDeclaredTypeOfSymbol(resolved);
+    lines.push(...typeParameters(declared), ...members(declared));
+  }
+  if (resolved.flags & flags.TypeAlias) {
+    const declaration = resolved.declarations.find(ts.isTypeAliasDeclaration);
+    const parameters = (declaration.typeParameters ?? []).map(node => checker.getTypeAtLocation(node));
+    lines.push(...typeParameters({ typeParameters: parameters }));
+    lines.push(`= ${printType(checker.getDeclaredTypeOfSymbol(resolved), ts.NodeBuilderFlags.InTypeAlias)}`);
+  }
+  if (resolved.flags & flags.Value) lines.push(printType(checker.getTypeOfSymbol(resolved)));
+  return lines;
 }
 
 /**
@@ -121,8 +255,8 @@ function isTypeOnlyAliasDeclaration(declaration) {
 }
 
 /**
- * 用 TypeScript 编译器解析入口文件真实可见的导出，返回 `{ name, kind }[]`。
- * kind: 'type' | 'value' | 'both'
+ * 用 TypeScript 编译器解析入口文件真实可见的导出，返回 `{ name, kind, signature }[]`。
+ * kind: 'type' | 'value' | 'both'；signature 见 signatureOf
  * @param {string} entryFile 入口路径（如 packages/rxdb-core/src/index.ts）
  * @param {string} srcDir 同包 src/ 目录，用于加载 .d.ts ambient 声明
  */
@@ -136,6 +270,8 @@ export function extractExports(entryFile, srcDir) {
     jsx: ts.JsxEmit.Preserve,
     noEmit: true,
     skipLibCheck: true,
+    // 不开 strictNullChecks 时检查器把 `string | null` 打成 `string`，可空性变化就看不见了
+    strict: true,
     allowJs: false
   });
   const checker = program.getTypeChecker();
@@ -165,7 +301,7 @@ export function extractExports(entryFile, srcDir) {
       isType && isValue ? 'both'
       : isValue ? 'value'
       : 'type';
-    results.push({ name: symbol.getName(), kind });
+    results.push({ name: symbol.getName(), kind, signature: signatureOf(resolved, checker) });
   }
   return results.sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -188,6 +324,10 @@ function loadBaseline(pkg) {
   if (typeof parsed.entries !== 'object' || parsed.entries === null) {
     throw new Error('基线为旧的单入口格式，请运行 --update 全量重写为 { entries: { ... } }');
   }
+  const outdated = Object.values(parsed.entries)
+    .flat()
+    .some(entry => !Array.isArray(entry.signature));
+  if (outdated) throw new Error('基线缺少 signature（旧的只记名称和种类的格式），请运行 --update 全量重写');
   return parsed.entries;
 }
 
@@ -201,19 +341,37 @@ function serialize(entriesBySubpath) {
  * 计算新旧两个导出列表的差集：
  *   - removed：上一版有、这一版没；
  *   - added：上一版没、这一版有；
- *   - changed：name 都在但 kind 不同（type/value/both 任一变化都算）。
- * @param {Array<{ name: string, kind: 'type' | 'value' | 'both' }>} previous
- * @param {Array<{ name: string, kind: 'type' | 'value' | 'both' }>} current
+ *   - changed：name 都在但 kind 不同（type/value/both 任一变化都算）；
+ *   - signatures：name 与 kind 都没变但签名变了，逐行列出删掉的（-）和新增的（+）签名行。
+ * @param {Array<{ name: string, kind: 'type' | 'value' | 'both', signature: string[] }>} previous
+ * @param {Array<{ name: string, kind: 'type' | 'value' | 'both', signature: string[] }>} current
  */
-function diff(previous, current) {
-  const prevMap = new Map(previous.map(e => [e.name, e.kind]));
-  const currMap = new Map(current.map(e => [e.name, e.kind]));
+export function diff(previous, current) {
+  const prevMap = new Map(previous.map(e => [e.name, e]));
+  const currMap = new Map(current.map(e => [e.name, e]));
   const removed = previous.filter(e => !currMap.has(e.name)).map(e => e.name);
   const added = current.filter(e => !prevMap.has(e.name)).map(e => e.name);
   const changed = current
-    .filter(e => prevMap.has(e.name) && prevMap.get(e.name) !== e.kind)
-    .map(e => `${e.name} (${prevMap.get(e.name)} → ${e.kind})`);
-  return { removed, added, changed };
+    .filter(e => prevMap.has(e.name) && prevMap.get(e.name).kind !== e.kind)
+    .map(e => `${e.name} (${prevMap.get(e.name).kind} → ${e.kind})`);
+  const signatures = current
+    .filter(e => prevMap.has(e.name) && prevMap.get(e.name).kind === e.kind)
+    .map(e => {
+      const before = prevMap.get(e.name).signature;
+      return {
+        name: e.name,
+        lines: [
+          ...before.filter(line => !e.signature.includes(line)).map(line => `- ${line}`),
+          ...e.signature.filter(line => !before.includes(line)).map(line => `+ ${line}`)
+        ]
+      };
+    })
+    // 行集合相同、只是顺序变了（如重载顺序）也算签名变化，lines 为空
+    .filter(
+      change =>
+        JSON.stringify(prevMap.get(change.name).signature) !== JSON.stringify(currMap.get(change.name).signature)
+    );
+  return { removed, added, changed, signatures };
 }
 
 /**
@@ -235,14 +393,24 @@ function diffEntries(previous, current) {
     .filter(subpath => subpath in previous)
     .sort()
     .map(subpath => ({ subpath, ...diff(previous[subpath], current[subpath]) }))
-    .filter(d => d.removed.length > 0 || d.added.length > 0 || d.changed.length > 0);
+    .filter(d => d.removed.length > 0 || d.added.length > 0 || d.changed.length > 0 || d.signatures.length > 0);
   return { removedEntries, addedEntries, perEntry };
 }
 
 /** CLI 主流程：枚举包 → 提取表面 → 与基线比对（或重写基线）。 */
 function main() {
-  const packages = listPublicPackages();
+  const { packages, problems: packageProblems } = listPublicPackages(packagesDir);
   if (mode === 'update' && !existsSync(baselineDir)) mkdirSync(baselineDir, { recursive: true });
+  const coverageProblems = [
+    ...packageProblems,
+    ...baselineCoverageProblems(packages, existsSync(baselineDir) ? readdirSync(baselineDir) : [], mode)
+  ];
+  if (coverageProblems.length > 0) {
+    console.log('❌ API 基线与被扫描的包不一一对应：');
+    for (const problem of coverageProblems) console.log(`   ${problem}`);
+    console.log('   → 删包或改成 private 时同一 PR 删掉它的基线；新包运行 --update 生成基线。');
+    process.exit(1);
+  }
 
   // —— 第一遍：枚举入口并解析源文件位置 ——
   // 入口清单错了，基线内容就是错的，因此两种模式下都先拦住：`--update` 若带着「解析不了的
@@ -269,6 +437,7 @@ function main() {
   }
 
   let breaking = 0; // 入口移除 / 符号 removed / 种类 changed —— 需迁移说明
+  let signatureChanges = 0; // 签名变化 —— 评审判断是否破坏性
   let drift = 0; // 仅新增入口或新增符号 —— 更新基线即可
   let errors = 0; // 解析失败 / 缺基线
   let updated = 0;
@@ -324,9 +493,10 @@ function main() {
 
     const { removedEntries, addedEntries, perEntry } = diffEntries(baseline, current);
     const hasBreaking = removedEntries.length > 0 || perEntry.some(d => d.removed.length > 0 || d.changed.length > 0);
+    const hasSignature = perEntry.some(d => d.signatures.length > 0);
     const hasDrift = addedEntries.length > 0 || perEntry.some(d => d.added.length > 0);
 
-    if (!hasBreaking && !hasDrift) {
+    if (!hasBreaking && !hasSignature && !hasDrift) {
       console.log(`✅ ${pkg}: 表面无变化（${entries.length} 个入口 / ${symbolCount} 个导出）`);
       continue;
     }
@@ -334,16 +504,23 @@ function main() {
     if (hasBreaking) {
       breaking++;
       console.log(`❌ ${pkg}: 破坏性 API 变化`);
+    } else if (hasSignature) {
+      signatureChanges++;
+      console.log(`❌ ${pkg}: 导出的签名变了（是否破坏性由评审判断）`);
     } else {
       drift++;
       console.log(`🟡 ${pkg}: 仅新增入口 / 导出（基线漂移）`);
     }
     if (removedEntries.length > 0) console.log(`   入口移除（破坏性）：${removedEntries.join(', ')}`);
     if (addedEntries.length > 0) console.log(`   入口新增：${addedEntries.join(', ')}`);
-    for (const { subpath, removed, added, changed } of perEntry) {
+    for (const { subpath, removed, added, changed, signatures } of perEntry) {
       if (removed.length > 0) console.log(`   ${subpath} 移除（破坏性）：${removed.join(', ')}`);
       if (changed.length > 0) console.log(`   ${subpath} 种类变化（破坏性）：${changed.join(', ')}`);
       if (added.length > 0) console.log(`   ${subpath} 新增：${added.join(', ')}`);
+      for (const change of signatures) {
+        console.log(`   ${subpath} 签名变化：${change.name}`);
+        for (const line of change.lines) console.log(`      ${line}`);
+      }
     }
   }
 
@@ -356,13 +533,19 @@ function main() {
     process.exit(0);
   }
 
-  if (breaking + drift + errors > 0) {
+  if (breaking + signatureChanges + drift + errors > 0) {
     console.log('');
     if (errors > 0) console.log(`📋 ${errors} 处解析失败 / 缺少基线文件 / 基线格式过期，请先排查 / 运行 --update。`);
     if (breaking > 0) {
       console.log(
         `📋 ${breaking} 个包存在破坏性变化（入口或符号移除 / 种类变化）：更新基线之外，` +
           `还需在 PR 中提供迁移说明（breaking note），提交标题带 \`!\`。`
+      );
+    }
+    if (signatureChanges > 0) {
+      console.log(
+        `📋 ${signatureChanges} 个包的导出签名变了：运行 --update 更新基线，在 PR 里评估是否破坏性` +
+          `（加必填参数、改返回类型、删字段或改字段类型通常是），破坏性的提供迁移说明、提交标题带 \`!\`。`
       );
     }
     if (drift > 0) {
