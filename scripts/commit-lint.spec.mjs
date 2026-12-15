@@ -14,7 +14,6 @@ import {
   parseFilesRange,
   parseMessage,
   parseRange,
-  releaseScopeProblems,
   validateCommitMessage,
   visualizeWhitespace
 } from './commit-lint.mjs';
@@ -78,13 +77,17 @@ test('--message / --range 两种写法都能解析，缺值报错', () => {
   assert.equal(parseFilesRange(['node', 'x', '--files-range=a...b']), 'a...b');
 });
 
-test('--message 必须同时给 --files-range：PR 标题要按整个 PR 改动的文件核对', () => {
+test('--message 必须同时给 --files-range：PR 标题要连同整个 PR 的改动核对', () => {
   const run = (...args) =>
-    spawnSync(process.execPath, [path.join(ROOT, 'scripts/commit-lint.mjs'), ...args], { cwd: ROOT, encoding: 'utf8' });
+    spawnSync(process.execPath, [path.join(ROOT, 'scripts/commit-lint.mjs'), ...args], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      env: { ...process.env, NX_DAEMON: 'false', NX_NO_CLOUD: 'true' }
+    });
   const missing = run('--message=chore(repo): x');
   assert.notEqual(missing.status, 0);
   assert.match(missing.stderr, /--message 必须同时给 --files-range/);
-  // 空区间（HEAD...HEAD）没有改动文件：只校验格式
+  // 空区间（HEAD...HEAD）：squash 后的提交没有改动，nx 不会让任何包升版
   assert.equal(run('--message=feat(aiao-bom): x', '--files-range=HEAD...HEAD').status, 0);
 });
 
@@ -147,39 +150,8 @@ test('lint 放行的标题与 nx 的 conventional commit 解析一致', () => {
   }
 });
 
-// nx 默认 useCommitScope=true（本仓库沿用）：scope 不是发布组项目的提交，即使改了包也只算「间接相关」，最多升 patch。
-// 所以改了发布包的 feat / 破坏性提交必须写发布包 scope，否则 lint 与 nx 的升版判断对不上。
-test('改了发布包的 feat 或 ! 提交，scope 必须是四个发布包之一', () => {
-  const pkgFiles = ['packages/rxdb-plugin-bom-react/src/index.ts', 'apps/aiao-bom/src/main.ts'];
-  assert.deepEqual(releaseScopeProblems('feat(rxdb-plugin-bom-react): 新增绑定', pkgFiles), []);
-  assert.deepEqual(releaseScopeProblems('fix(rxdb-plugin-bom)!: 改名', ['packages/rxdb-plugin-bom/src/x.ts']), []);
-  assert.deepEqual(releaseScopeProblems('fix(repo): 修三端绑定', pkgFiles), []);
-  assert.deepEqual(releaseScopeProblems('docs(repo): 改 README', ['packages/rxdb-plugin-bom/README.md']), []);
-  assert.match(
-    releaseScopeProblems('feat(repo): 三端绑定同时新增', pkgFiles).join('\n'),
-    /改了发布包的 feat \/ 破坏性提交，scope 必须是发布包/
-  );
-  assert.match(releaseScopeProblems('fix(aiao-bom)!: 改名', pkgFiles).join('\n'), /scope 必须是发布包/);
-});
-
-// nx.json、tsconfig.base.json 的任何改动都被 nx 算成影响全部项目：非发布包 scope 的 fix / feat / ! 会让四个包
-// 在没有包改动时升版。这类提交 type 只能是不升版的那几类。
-test('只改全局文件（nx.json、tsconfig.base.json）的升版类提交被拒，scope 是发布包或 type 不升版时放行', () => {
-  assert.match(releaseScopeProblems('fix(scripts): 改 nx.json', ['nx.json', 'scripts/x.mjs']).join('\n'), /nx\.json/);
-  assert.match(
-    releaseScopeProblems('feat(aiao-bom)!: 改 tsconfig', ['tsconfig.base.json']).join('\n'),
-    /会让四个发布包都升版/
-  );
-  assert.deepEqual(releaseScopeProblems('chore(repo): 改 nx.json', ['nx.json']), []);
-  assert.deepEqual(releaseScopeProblems('ci(ci): 改 nx.json', ['nx.json']), []);
-  assert.deepEqual(releaseScopeProblems('fix(rxdb-plugin-bom): 调整 paths', ['tsconfig.base.json']), []);
-  // 锁文件与根 package.json 交给 nx 的 projectsAffectedByDependencyUpdates: auto，按依赖是否真的变了判断，不在此列
-  assert.deepEqual(
-    releaseScopeProblems('feat(aiao-bom)!: 换路由库', ['pnpm-lock.yaml', 'package.json', 'apps/aiao-bom/src/main.ts']),
-    []
-  );
-});
-
+// 升版是否和 nx release 的计算一致，由 release-bump-lint.mjs 直接调用 nx 的函数判定，
+// 端到端用例在 nx-release-bump.spec.mjs（临时仓库里的真实提交 + nx releaseVersion dry-run）。
 test('升版类 type 与 nx release 配置一致：semverBump 不是 none 的只有 feat、fix', () => {
   const nxJson = JSON.parse(readFileSync(path.join(ROOT, 'nx.json'), 'utf8'));
   const types = {

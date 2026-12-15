@@ -27,18 +27,18 @@ jobs:
   pr-title:
     name: pr-title
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    env:
+      NX_DAEMON: 'false'
+      NX_NO_CLOUD: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # --range 要能从 base 一路走到 head
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-      # commit-lint.mjs 只依赖 node 内置模块与 scripts/commit-convention.mjs，不需要安装依赖。
-      # 标题还要按整个 PR 改动的文件核对 scope 与 type（squash 后落到 main 的就是这些文件），见 commit-lint.mjs 的
-      # releaseScopeProblems：改了发布包的 feat / ! 要写发布包 scope，只改 nx.json / tsconfig.base.json 的不能用升版类 type。
+      # 升版核对直接调用 nx release 自己的解析与受影响项目计算（scripts/release-bump-lint.mjs），要装依赖、建 nx 项目图。
+      - uses: ./.github/actions/setup-workspace
+      # 标题按 squash 后落到 main 的提交核对：PR 标题加各提交的完整文案、整个 PR 的改动。
       - name: PR title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
