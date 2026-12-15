@@ -24,7 +24,9 @@ export default [
       '**/vitest.config.*.timestamp*',
       '**/test-output',
       '**/playwright-report',
-      '**/build'
+      '**/build',
+      // API 表面与子路径清单脚本的单测夹具，故意写成各种导出形状（含空函数），不是可维护源码
+      'scripts/audit/__fixtures__'
     ]
   },
   {

@@ -1,0 +1,13 @@
+{
+  "name": "@fixture/asset-entry",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./assets/thing.wasm": "./assets/thing.wasm",
+    "./runtime": {
+      "import": "./dist/runtime.js"
+    }
+  }
+}

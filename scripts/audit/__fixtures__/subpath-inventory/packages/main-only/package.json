@@ -1,0 +1,9 @@
+{
+  "name": "@fixture/main-only",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "import": "./src/decoy-not-the-main-entry.ts"
+    }
+  }
+}

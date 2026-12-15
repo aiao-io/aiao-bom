@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/nx/schemas/project-schema.json",
-  "//": "仓库根 scripts/ 下的工具脚本（e2e 静态服务器、需求一致性、镜像索引生成、发布清单、从 rxdb 继承的提交标题 / action 钉 SHA / 工作区补丁 / CI gate 门禁），单测用 node:test。",
+  "//": "仓库根 scripts/ 下的工具脚本（e2e 静态服务器、需求一致性、镜像索引生成、发布清单、从 rxdb 继承的提交标题 / action 钉 SHA / 工作区补丁 / CI 必需检查 / API 表面门禁），单测用 node:test。",
   "name": "scripts",
   "projectType": "library",
   "sourceRoot": "scripts",
@@ -39,6 +39,13 @@
       "cache": false,
       "options": {
         "command": "node scripts/audit/ci-gate.mjs"
+      }
+    },
+    "api-surface": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node scripts/audit/api-surface.mjs --check"
       }
     }
   }
