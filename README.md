@@ -33,9 +33,10 @@ Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
   `@aiao/rxdb-devtools`, `@aiao/rxdb-plugin-history`, `@aiao/rxdb-plugin-working-tree`, `@aiao/utils`. The four
   BOM packages are workspace packages of this repository and are released from here (see below).
 - Every workspace importer (root, `apps/*`, `packages/*`) declares the non-optional peers of its own direct
-  dependencies in `dependencies` / `devDependencies`, so nothing relies on `autoInstallPeers`.
-  `pnpm-workspace.yaml` only keeps settings for packages that are in the lockfile, and its `overrides` do not pin
-  direct dependencies (except the patched `typescript`), so Dependabot bumps take effect.
+  dependencies (and the packages' own peers) in `dependencies` / `devDependencies`. `autoInstallPeers` is `false`
+  in `pnpm-workspace.yaml`; switching it off left the lockfile's resolution unchanged. `pnpm-workspace.yaml` only
+  keeps settings for packages that are in the lockfile, and its `overrides` do not pin direct dependencies (except
+  the patched `typescript`), so Dependabot bumps take effect.
 - TypeScript resolves the BOM packages through `paths` in `tsconfig.base.json`; there is no custom export
   condition.
 - Requirements: links that pointed into the old monorepo now use permanent GitHub URLs at
@@ -44,12 +45,29 @@ Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
   `requirements/external/rxdb-platform-stories.json` (201 stories). The gate fails if the index is missing,
   is not valid JSON or has the wrong shape. CI regenerates the index from aiao-io/rxdb at that commit and fails on
   any difference (`node scripts/audit/rxdb-platform-stories.mjs --rxdb <rxdb checkout> --ref <sha>`).
-- Release: `nx release` is configured for the four packages as one fixed group (tag `v{version}`). The current
-  version is read from the package manifests (`currentVersionResolver: disk`; the repository has no `v*` tags
-  yet), so the next version is given explicitly, e.g. `pnpm nx release patch`. Bumping from conventional commits
-  would need the `git-tag` resolver and a baseline tag `v0.0.29`. CI only runs `nx release version patch --dry-run`
-  and `nx release publish --dry-run`. There is no publish workflow yet — publishing is a manual `pnpm nx release`
-  with npm credentials.
+- Release: `nx release` versions the four packages as one fixed group from conventional commits. The current
+  version comes from the latest `v{version}` git tag; the baseline tag `v0.0.29` marks the split (0.0.29 was
+  published from aiao-io/rxdb), and `CHANGELOG.md` starts there. Commands:
+
+  ```bash
+  pnpm nx release --dry-run --skip-publish   # preview the next version and the CHANGELOG.md entry
+  pnpm nx release --skip-publish             # bump, update CHANGELOG.md, commit and tag v<version>
+  git push --follow-tags
+  pnpm nx release publish                    # publish the four packages (built by the version step's preVersionCommand)
+  ```
+
+  `pnpm nx release <patch|minor|x.y.z>` forces a version when the commits would not bump one. The `@aiao/*`
+  peers of the packages are `^<version>` of the `devDependencies` they are built and tested with (rxdb's
+  `workspace:^` convention; under 0.0.x that matches exactly one version). Dependabot does not touch
+  `peerDependencies`, so an `@aiao/*` bump must update them in the same PR — `scripts:release-peers` fails CI
+  until it does. CI runs `nx release patch --dry-run --skip-publish` (version and changelog),
+  `nx release publish --dry-run`, and checks the packed tarballs for leftover `workspace:` ranges and test files.
+
+- Publishing to npm: there is no publish workflow yet. The plan is npm trusted publishing (GitHub OIDC, no npm
+  token): on npmjs.com, add `aiao-io/aiao-bom` and the future workflow file as a trusted publisher for each of
+  `@aiao/rxdb-plugin-bom`, `@aiao/rxdb-plugin-bom-angular`, `@aiao/rxdb-plugin-bom-react` and
+  `@aiao/rxdb-plugin-bom-vue`; the workflow needs `permissions: id-token: write` (plus `contents: write` to push
+  the release commit and tag) and publishes from a GitHub-hosted runner.
 - CI (`.github/workflows/ci.yml`): format (`--all`), requirements gate, lint with zero warnings
   (`--max-warnings=0` for every lint target via `nx.json` targetDefaults), typecheck (including
   `benchmarks:typecheck`) and build, BOM bundle budget (`benchmarks:audit-bom-bundle`, 50000 gzip bytes), Windrose
@@ -59,7 +77,7 @@ Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
   for the root scripts), `rxdb-plugin-bom:test-pg` on the runner's PostgreSQL, the rxdb story index check,
   Playwright e2e (Chromium, plus Firefox / WebKit for `compatibility.spec.ts`) and the 6 deployment smoke tests in
   `apps/aiao-bom-e2e/cloudflare/` against a local `wrangler dev`. Each Playwright report is uploaded by its own
-  step and a missing report fails the job.
+  step whenever its e2e step ran, and a missing report fails the job.
 - Dependabot (`.github/dependabot.yml`) updates the SHA-pinned GitHub Actions and the npm dependencies weekly.
 
 Still open:
