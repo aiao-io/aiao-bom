@@ -29,21 +29,32 @@ pnpm nx run-many -t lint test build
 These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their unit tests; the scripts live in
 `scripts/` and their tests run in `scripts:test`.
 
-- **Commit messages** (`scripts/commit-lint.mjs`, types and scopes in `scripts/commit-convention.mjs`): on pull
-  requests CI checks the PR title and every commit in the PR against `type(scope): subject`. Both, because a squash
-  merge puts the title on `main` and a merge commit puts every branch commit there; either way those headers decide
-  how `nx release` bumps the four packages. The type list equals the conventional-commit types `nx release` knows
-  (its defaults plus `cleanup` from `nx.json`), and every Nx project is a valid scope; both are enforced by the unit
-  test. The title and SHAs reach the script through `env`, never interpolated into the shell.
+- **Commit messages** (`.github/workflows/pr-title.yml`, job `pr-title`; `scripts/commit-lint.mjs`, types and
+  scopes in `scripts/commit-convention.mjs`): on `opened` / `edited` / `synchronize` / `reopened` the PR title and
+  every commit in the PR must match `type(scope): subject` with exactly one ASCII space after the colon — the same
+  shape `nx release` parses. Both are checked because a squash merge puts the title (or the single commit's title)
+  on `main`, and a merge commit or rebase puts every branch commit there; those headers decide how `nx release`
+  bumps the four packages. The only prefix exception is GitHub's `Revert "…"` (rxdb's `wip` / `Release` exceptions
+  were for local husky commits and are gone). It is a separate workflow because adding `edited` to `ci.yml` would
+  produce a second `gate` result for the same SHA. The type list equals the types `nx release` knows (its defaults
+  plus `cleanup`), every Nx project is a valid scope, and `nx.json` sets
+  `release.conventionalCommits.useCommitScope: false`: which packages a commit affects comes from the files it
+  changes, so `feat(repo)!:` touching the packages still bumps major (with nx's default `true`, a scope outside the
+  release group caps it at patch). The unit tests run nx's own parser and `determineSemverChange` to prove this.
 - **Third-party action pins** (`scripts:action-pins`): every `uses:` in `.github` (workflows and composite actions)
-  must be a 40-character commit SHA.
+  must be a 40-character commit SHA; `docker://` images (in `uses:` or a docker action's `image:`) must carry an
+  `@sha256:` digest.
 - **Workspace patches** (`scripts:workspace-patches`): `patchedDependencies` must not cover a runtime dependency
   (`dependencies` / `peerDependencies` / `optionalDependencies`) of the published packages — patches are not
   shipped, so npm users would get the unpatched package. Today only the `typescript` dev patch exists.
+- **Public API surface** (`scripts:api-surface`): the exports of every entry of the four packages must match
+  `requirements/api-baseline/`; removed exports or changed kinds are breaking, new exports need
+  `node scripts/audit/api-surface.mjs --update`. Subpath entries are resolved through `tsconfig.base.json` paths
+  instead of rxdb's `@aiao/source` condition; rxdb's core-package naming rules were not carried over.
 - **Nx project graph**: `pnpm exec nx show projects` runs first in the main job.
 - **`gate` job**: needs every other job of `ci.yml`, runs `if: always()` and fails unless each is `success` or
-  `skipped`; `scripts:ci-gate` fails CI if a new job is missing from `gate.needs`. Branch protection only needs to
-  require `gate`.
+  `skipped`. `scripts:ci-gate` parses the workflows with a YAML parser, fails closed on unexpected shapes, and
+  fails CI if a job is missing from `gate.needs` or `pr-title.yml` stops checking the title and every commit.
 - **Dependency review** (`.github/workflows/dependency-review.yml`) on pull requests that touch dependencies, and
   **CodeQL** (`.github/workflows/codeql.yml`, `actions` and `javascript-typescript`, archive
   `examples/rxdb-dev-demos/` ignored). Neither is part of `gate`.
@@ -52,7 +63,17 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   `requirements/app-template/`; the repository-root `requirements/` (the four packages, legacy `US-507`..`US-525`
   plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
   template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
-  placeholders and accepts `PKG-US-XXX` in `capabilities`.
+  placeholders, accepts `PKG-US-XXX` in `capabilities`, and requires every absolute link into aiao-io/rxdb to be
+  pinned to a commit listed in `requirements/external/rxdb-pinned-commits.json` (`3e75ddd35`, `bc30421`; the path
+  inside that commit is not verified).
+
+Repository settings still to do (maintainer):
+
+- **Branch protection / ruleset on `main`**: none exists yet, so `gate` and `pr-title` are not required checks and a
+  red PR can still be merged. Both should be required.
+- **Dependency graph**: not enabled, so `dependency-review` fails on every pull request that changes dependencies
+  (Dependabot's included) with "Dependency review is not supported on this repository". It is not part of `gate`,
+  so it does not block merging; enable it under Settings → Code security.
 
 ## 拆分后的已知问题（Status after the split）
 
