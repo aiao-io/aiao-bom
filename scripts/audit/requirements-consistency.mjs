@@ -796,7 +796,7 @@ function headingSlugs(text) {
 }
 
 /**
- * 相对链接、行号锚点与标题锚点。只看 `](...)` 形式，跳过 http(s) / mailto，
+ * 相对链接、行号锚点与标题锚点。只看 `](...)` 形式，跳过 http(s) / mailto / 协议相对的 //，
  * 以及代码块 / 行内代码里的同形文本（见 {@link maskCode}）。
  *
  * @remarks
@@ -828,7 +828,7 @@ export async function checkLinks(root) {
     const rel = path.relative(root, file);
     for (const m of text.matchAll(/\]\(([^)\s]+?)(#[^)\s]*)?\)/g)) {
       const target = m[1];
-      if (/^(https?:|mailto:)/.test(target) || target.startsWith('<')) continue;
+      if (/^(https?:|mailto:|\/\/)/.test(target) || target.startsWith('<')) continue;
       // `](#foo)` 形式：非贪婪的 m[1] 会把整段吃进去，m[2] 落空——文件内锚点按本文件校验
       if (target.startsWith('#')) {
         const slug = decodeURI(target).slice(1);
@@ -1256,7 +1256,7 @@ export async function checkAnchorEvidence(root) {
       for (const m of line.matchAll(/\[\s*`([^`\n]+)`\s*\]\(([^)\s]+?)\)/g)) {
         const symbol = symbolClaim(m[1]);
         const target = m[2].split('#')[0];
-        if (!symbol || /^(https?:|mailto:)/.test(target) || target.endsWith('.md')) continue;
+        if (!symbol || /^(https?:|mailto:|\/\/)/.test(target) || target.endsWith('.md')) continue;
         let source;
         try {
           source = await sourceOf(path.resolve(path.dirname(file), decodeURI(target)));
@@ -1269,7 +1269,7 @@ export async function checkAnchorEvidence(root) {
     for (const [index, line] of masked.entries()) {
       for (const m of line.matchAll(/\]\(([^)\s]+?)(#L(\d+)(?:-L(\d+))?)\)/g)) {
         const target = m[1];
-        if (/^(https?:|mailto:)/.test(target) || target.endsWith('.md')) continue;
+        if (/^(https?:|mailto:|\/\/)/.test(target) || target.endsWith('.md')) continue;
         const resolved = path.resolve(path.dirname(file), decodeURI(target));
         let source;
         try {
