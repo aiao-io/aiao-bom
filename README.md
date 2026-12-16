@@ -85,9 +85,11 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
 - **`gate` job**: needs every other job of `ci.yml`, runs `if: always()` and fails unless each is `success` or
   `skipped`. `scripts:ci-gate` parses the workflows with a YAML parser, fails closed on unexpected shapes, and
   fails CI if a job is missing from `gate.needs` or `pr-title.yml` stops checking the title and every commit.
-- **Dependency review** (`.github/workflows/dependency-review.yml`) on pull requests that touch dependencies, and
-  **CodeQL** (`.github/workflows/codeql.yml`, `actions` and `javascript-typescript`, archive
-  `examples/rxdb-dev-demos/` ignored). Neither is part of `gate`.
+- **Dependency review** (`.github/workflows/dependency-review.yml`) checks pull requests that touch dependencies
+  and fails on newly introduced high or critical vulnerabilities. Keep the repository's dependency graph enabled
+  for this check.
+- **CodeQL** (`.github/workflows/codeql.yml`) analyzes `actions` and `javascript-typescript` and skips the
+  `examples/rxdb-dev-demos/` archive. Both CodeQL and dependency review run separately from `gate`.
 - **PR and issue templates** in `.github/`.
 - **Requirement templates**: `apps/aiao-bom/requirements/` (workbench, `BOM-US-XXX`) was aligned with rxdb's
   `requirements/app-template/`; the repository-root `requirements/` (the four packages, legacy `US-507`..`US-525`
@@ -114,9 +116,6 @@ Repository settings still to do (maintainer):
 
 - **Branch protection / ruleset on `main`**: none exists yet, so `gate` and `pr-title` are not required checks and a
   red PR can still be merged. Both should be required.
-- **Dependency graph**: not enabled, so `dependency-review` fails on every pull request that changes dependencies
-  (Dependabot's included) with "Dependency review is not supported on this repository". It is not part of `gate`,
-  so it does not block merging; enable it under Settings → Code security.
 
 ## 拆分后的已知问题（Status after the split）
 
@@ -198,8 +197,6 @@ Still open:
   and the `capabilities` references from workbench stories are.
 - No branch protection or ruleset on `main` yet: `gate` and `pr-title` are not required checks, so a red PR can still
   be merged (maintainer to-do, see above).
-- Dependency graph is not enabled: `dependency-review` fails on every pull request that changes dependencies,
-  Dependabot's included (maintainer to-do, see above). It is not part of `gate`.
 - Scripts copied from aiao-io/rxdb no longer follow upstream; fixes there have to be ported by hand. From the split
   (rxdb `3e75ddd35`): `scripts/e2e-static-server.mjs`, `scripts/audit/requirements-consistency.mjs` (both with their
   specs; the link check there now also skips protocol-relative `//` links), `scripts/audit/link-release-peers.mjs`, `scripts/audit/bom-bundle.mjs`. From rxdb main `bc30421`:
