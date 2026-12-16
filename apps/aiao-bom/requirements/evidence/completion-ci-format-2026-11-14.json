@@ -156,7 +156,7 @@
     {
       "name": "setup-requirements",
       "exitCode": 0,
-      "log": "completion-ci-format-setup-requirements-2026-11-14.txt",
+      "log": "completion-ci-format-setup-story-gates-2026-11-14.txt",
       "sha256": "9b8d165b2d527397c1771930e141fba13e52ac3b67c46a491cf15399809e73f0",
       "rawSha256": "b9168b9c0c66b841ef3b9f2d57122be3def14eeaedd025f63af393f36b1422df",
       "rawBytes": 3922

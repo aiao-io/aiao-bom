@@ -3,1045 +3,2685 @@
     ".": [
       {
         "name": "assertCompleteResolution",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(result: ExpansionResult | ResolutionResult) => void"]
       },
       {
         "name": "BOM_CYCLE_DEPTH_LIMIT",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["128"]
       },
       {
         "name": "BOM_CYCLE_PREFIX",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"rxdb:bom_cycle:\""]
       },
       {
         "name": "BOM_DECIMAL_FORMAT_PREFIX",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"rxdb:bom_decimal_format:\""]
       },
       {
         "name": "BOM_EDITOR_INPUTS",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["readonly { field: keyof BomEditorFields; label: string; type: string; }[]"]
       },
       {
         "name": "BOM_EFFECTIVITY_OVERLAP_PREFIX",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"rxdb:bom_effectivity_overlap:\""]
       },
       {
         "name": "BOM_ENTITIES",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "readonly [typeof BomItem, typeof BomAttrDef, typeof BomConfigChar, typeof BomConfigCharValue, typeof BomConfigCondition, typeof BomConfigConstraint, typeof BomItemRevision, typeof BomHeader, typeof BomHistoryBatch, typeof BomEcn, typeof BomLine, typeof BomLineOccurrence, typeof BomInstanceNode, typeof BomLineDesignator, typeof BomSubstituteGroup, typeof BomWorkCenter, typeof BomActivityType, typeof BomActivityRate, typeof BomRouting, typeof BomRoutingOperation, typeof BomLineOperationSplit, typeof BomMapScope, typeof BomMap]"
+        ]
       },
       {
         "name": "BOM_INSTANCE_PREFIX",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"rxdb:bom_instance:\""]
       },
       {
         "name": "BOM_PUBLISH_VALIDATION_PREFIX",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"rxdb:bom_publish_validation:\""]
       },
       {
         "name": "BOM_VIEW_STYLES",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "\"\\n.bom-view { color: #172337; font: 15px/1.5 system-ui, sans-serif; }\\n.bom-tree, .bom-line-editor { background: #fff; border: 1px solid #c7d2df; border-radius: 8px; padding: 16px; }\\n.bom-tree [role=tree] { list-style: none; margin: 0; padding: 0; }\\n.bom-tree [role=treeitem] { min-height: 40px; border-bottom: 1px solid #e4eaf0; padding: 4px 0; }\\n.bom-view button, .bom-view input { font: inherit; border: 1px solid #718096; border-radius: 4px; padding: 6px 10px; }\\n.bom-view button { color: #172337; background: #f2f6fa; cursor: pointer; }\\n.bom-view :focus-visible { outline: 3px solid #1459b8; outline-offset: 2px; }\\n.bom-view :disabled { opacity: .65; cursor: default; }\\n.bom-view [role=alert] { color: #9b1c1c; }\\n.bom-line-editor label { display: grid; gap: 4px; margin-bottom: 12px; }\\n.bom-line-editor input { color: #172337; background: #fff; min-width: 0; }\\n.bom-node-content { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\\n.bom-node-quantity { font-variant-numeric: tabular-nums; }\\n.bom-view [role=status] { color: #40516a; }\\n\""
+        ]
       },
       {
         "name": "BOM_WRITE_PROTOCOL_PREFIX",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"rxdb:bom_write_protocol:\""]
       },
       {
         "name": "BomActivityRate",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomActivityRate",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "activityTypeId: string",
+          "currency: string",
+          "rate: string",
+          "rateUom: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomActivityRate>",
+          "reset: () => void",
+          "save: () => Promise<BomActivityRate>",
+          "validFrom: Date",
+          "workCenterId: string"
+        ]
       },
       {
         "name": "BomActivityType",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomActivityType",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "code: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomActivityType>",
+          "reset: () => void",
+          "save: () => Promise<BomActivityType>",
+          "workCenterId: string"
+        ]
       },
       {
         "name": "BomAttrDef",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomAttrDef",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "appliesTo: \"bom_header\" | \"bom_line_occurrence\" | \"item\"",
+          "code: string",
+          "dataType: \"boolean\" | \"date\" | \"number\" | \"string\"",
+          "enumValues: null | string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomAttrDef>",
+          "required: boolean",
+          "reset: () => void",
+          "save: () => Promise<BomAttrDef>",
+          "unit: null | string"
+        ]
       },
       {
         "name": "BomBackendCapabilityError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (adapterName: string, reason?: string | undefined) => BomBackendCapabilityError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly adapterName: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomBackendConfigurationError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (detail: string) => BomBackendConfigurationError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly code: \"BOM_BACKEND_CONFIGURATION\"",
+          "readonly detail: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomConfigChar",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomConfigChar",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "code: string",
+          "orgId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomConfigChar>",
+          "required: boolean",
+          "reset: () => void",
+          "save: () => Promise<BomConfigChar>"
+        ]
       },
       {
         "name": "BomConfigCharValue",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomConfigCharValue",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "charId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomConfigCharValue>",
+          "reset: () => void",
+          "save: () => Promise<BomConfigCharValue>",
+          "value: string"
+        ]
       },
       {
         "name": "BomConfigCondition",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomConfigCondition",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "expression: string",
+          "grammarVersion: string",
+          "orgId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomConfigCondition>",
+          "reset: () => void",
+          "save: () => Promise<BomConfigCondition>"
+        ]
       },
       {
         "name": "BomConfigConstraint",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomConfigConstraint",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "code: string",
+          "kind: \"exclude\" | \"require\"",
+          "leftConditionId: string",
+          "orgId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomConfigConstraint>",
+          "reset: () => void",
+          "rightConditionId: string",
+          "save: () => Promise<BomConfigConstraint>"
+        ]
       },
       {
         "name": "BomConfigError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (subject: string, detail: string) => BomConfigError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomConfigSyntaxError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (expression: string, offset: number, detail: string) => BomConfigSyntaxError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly expression: string",
+          "readonly offset: number",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomCostError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (subject: string, message: string, options?: ErrorOptions | undefined) => BomCostError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomCycleError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (path: string[], unionOnly?: boolean) => BomCycleError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly code: \"BOM_CYCLE\"",
+          "readonly path: string[]",
+          "readonly payload: { path: string[]; unionOnly: boolean; }",
+          "readonly unionOnly: boolean",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomDecimalFormatError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (field: string, detail: string) => BomDecimalFormatError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly field: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomEcn",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomEcn",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "ecnNo: string",
+          "effectiveDate: Date",
+          "historyBatchNo: null | string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "reason: null | string",
+          "remove: () => Promise<BomEcn>",
+          "reset: () => void",
+          "save: () => Promise<BomEcn>",
+          "state: \"cancelled\" | \"draft\" | \"released\""
+        ]
       },
       {
         "name": "bomEditorFields",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(value: BomLineEditorValue | null) => BomEditorFields"]
       },
       {
         "name": "BomEditorFields",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "componentScrap: string",
+          "effectiveFrom: string",
+          "effectiveTo: string",
+          "operationSeq: string",
+          "qty: string"
+        ]
       },
       {
         "name": "BomError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (message: string, name?: string) => BomError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "bomErrorText",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(error: unknown) => string"]
       },
       {
         "name": "BomExportPayload",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "dependencies?: BomExportDependencies | undefined",
+          "designators: unknown[]",
+          "exportedAt: string",
+          "headers: unknown[]",
+          "items: unknown[]",
+          "lines: unknown[]",
+          "manifest: Record<string, unknown>",
+          "occurrences: unknown[]",
+          "operationSplits: unknown[]",
+          "orgId: string",
+          "outputs: OutputLine[]",
+          "penetrations: PenetrationRecord[]",
+          "requirementLines: RequirementLine[]",
+          "revisions: unknown[]",
+          "substituteGroups: unknown[]",
+          "version: string"
+        ]
       },
       {
         "name": "BomExportRejectedError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (detail: string) => BomExportRejectedError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomExtAttrError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (subject: string, detail: string) => BomExtAttrError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomExtStorageOptions",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["readonly gin?: boolean | undefined", "readonly hotFields: readonly BomHotField[]"]
       },
       {
         "name": "BomHeader",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomHeader",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "alternativeNo: number",
+          "assemblyScrap: string",
+          "assemblyScrapConvention: \"additive\" | \"yield\"",
+          "baseQty: string",
+          "baseUom: string",
+          "bomType: \"ebom\" | \"mbom\" | \"sales\"",
+          "costLotQty: null | string",
+          "ext: null | string",
+          "historyBatchNo: null | string",
+          "jointCostShare: null | string",
+          "orgId: string",
+          "parentRevisionId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomHeader>",
+          "reset: () => void",
+          "routingId: null | string",
+          "save: () => Promise<BomHeader>",
+          "state: \"draft\" | \"released\""
+        ]
       },
       {
         "name": "BomHistoryBatch",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomHistoryBatch",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "batchNo: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomHistoryBatch>",
+          "reset: () => void",
+          "save: () => Promise<BomHistoryBatch>",
+          "state: \"closed\" | \"open\""
+        ]
       },
       {
         "name": "BomHotField",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "readonly code: string",
+          "readonly dataType: JsonScalarDataType",
+          "readonly scope: \"bom_header\" | \"bom_line_occurrence\" | \"item\""
+        ]
       },
       {
         "name": "BomImportContractError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (subject: string, detail: string) => BomImportContractError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomImportResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["committed: boolean", "diagnostics: ImportDiagnostic[]", "headerIds: string[]"]
       },
       {
         "name": "BomInstanceError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (detail: string) => BomInstanceError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomInstanceNode",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomInstanceNode",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "installedAt: Date",
+          "itemRevisionId: string",
+          "lotCode: null | string",
+          "parentInstanceId: null | string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomInstanceNode>",
+          "removedAt: Date | null",
+          "reset: () => void",
+          "save: () => Promise<BomInstanceNode>",
+          "serialNumber: null | string",
+          "sourceOccurrenceId: null | string"
+        ]
       },
       {
         "name": "BomInstanceNodeView",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "id: string",
+          "installedAt: Date",
+          "itemId: string",
+          "itemNo: string",
+          "itemRevisionId: string",
+          "lotCode: null | string",
+          "parentInstanceId: null | string",
+          "removedAt: Date | null",
+          "revisionNo: string",
+          "serialNumber: null | string",
+          "sourceOccurrenceId: null | string"
+        ]
       },
       {
         "name": "BomInstanceQueryOptions",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["asOfDate?: Date | undefined", "maxDepth?: number | undefined", "maxNodes?: number | undefined"]
       },
       {
         "name": "BomInstanceTraceMatch",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["node: BomInstanceNodeView", "path: BomInstanceNodeView[]", "root: BomInstanceNodeView"]
       },
       {
         "name": "BomInstanceTraceResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["matches: BomInstanceTraceMatch[]", "truncated: boolean"]
       },
       {
         "name": "BomInstanceTraceTarget",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "itemRevisionId?: string | undefined",
+          "lotCode?: string | undefined",
+          "serialNumber?: string | undefined"
+        ]
       },
       {
         "name": "BomInstanceTreeNode",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "depth: number",
+          "id: string",
+          "installedAt: Date",
+          "itemId: string",
+          "itemNo: string",
+          "itemRevisionId: string",
+          "lotCode: null | string",
+          "parentInstanceId: null | string",
+          "path: string[]",
+          "removedAt: Date | null",
+          "revisionNo: string",
+          "serialNumber: null | string",
+          "sourceOccurrenceId: null | string"
+        ]
       },
       {
         "name": "BomInstanceTreeResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["nodes: BomInstanceTreeNode[]", "rootId: string", "truncated: boolean"]
       },
       {
         "name": "BomItem",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomItem",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "creditPrice: null | string",
+          "description: null | string",
+          "ext: null | string",
+          "itemNo: string",
+          "priceCurrency: null | string",
+          "priceUom: null | string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomItem>",
+          "reset: () => void",
+          "save: () => Promise<BomItem>",
+          "serialized: boolean",
+          "stockUom: string",
+          "unitPrice: null | string",
+          "uomConversion: null | string",
+          "uomDecimals: number"
+        ]
       },
       {
         "name": "BomItemRevision",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomItemRevision",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "defaultPhantom: boolean",
+          "effectiveFrom: Date | null",
+          "historyBatchNo: null | string",
+          "itemId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomItemRevision>",
+          "reset: () => void",
+          "revisionNo: string",
+          "save: () => Promise<BomItemRevision>",
+          "state: \"draft\" | \"released\""
+        ]
       },
       {
         "name": "BomJointCostSourceError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (outputRevisionId: string, candidates: readonly string[], selected: string | undefined) => BomJointCostSourceError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly code: \"BOM_JOINT_COST_SOURCE\"",
+          "readonly payload: { outputRevisionId: string; candidates: readonly string[]; selected: null | string; }",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomLine",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomLine",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "ecnInId: null | string",
+          "headerId: string",
+          "lineNo: number",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomLine>",
+          "reset: () => void",
+          "save: () => Promise<BomLine>"
+        ]
       },
       {
         "name": "BomLineDesignator",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomLineDesignator",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "designator: string",
+          "occurrenceId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomLineDesignator>",
+          "reset: () => void",
+          "save: () => Promise<BomLineDesignator>"
+        ]
       },
       {
         "name": "BomLineEditorState",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "error: unknown",
+          "phase: \"error\" | \"idle\" | \"loading\" | \"success\"",
+          "saving: boolean",
+          "value: BomLineEditorValue | null"
+        ]
       },
       {
         "name": "BomLineEditorValue",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "componentScrap: string",
+          "editable: boolean",
+          "effectiveFrom: Date",
+          "effectiveTo: Date | null",
+          "occurrenceId: string",
+          "operationSeq: null | number",
+          "qty: null | string",
+          "readOnlyReason: null | string"
+        ]
       },
       {
         "name": "BomLineOccurrence",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomLineOccurrence",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "childItemId: string",
+          "childRevisionId: null | string",
+          "componentScrap: string",
+          "componentScrapConvention: \"additive\" | \"yield\"",
+          "componentScrapFixed: string",
+          "designatorManaged: boolean",
+          "ecnInId: null | string",
+          "ecnOutId: null | string",
+          "effectiveFrom: Date",
+          "effectiveTo: Date | null",
+          "equivQty: null | string",
+          "ext: null | string",
+          "flowDirection: \"by_product\" | \"consume\" | \"produce\" | \"scrap_out\"",
+          "formulaGrammarVersion: null | string",
+          "isFixedQty: boolean",
+          "jointCostShare: null | string",
+          "lineId: string",
+          "lotCodes: null | string",
+          "lotsizeFrom: null | string",
+          "lotsizeTo: null | string",
+          "operationSeq: null | number",
+          "phantomOverride: boolean | null",
+          "qty: null | string",
+          "qtyFormula: null | string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomLineOccurrence>",
+          "reset: () => void",
+          "save: () => Promise<BomLineOccurrence>",
+          "selectionConditionId: null | string",
+          "substituteGroupId: null | string",
+          "substitutePriority: null | number",
+          "substituteRole: \"primary\" | \"substitute\" | null",
+          "supplyToVendor: boolean",
+          "tierGroupNo: null | string",
+          "unitFrom: null | number",
+          "unitTo: null | number",
+          "uom: string",
+          "uomConversion: null | string",
+          "usageProbability: null | string"
+        ]
       },
       {
         "name": "BomLineOperationSplit",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomLineOperationSplit",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "occurrenceId: string",
+          "operationSeq: number",
+          "ratio: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomLineOperationSplit>",
+          "reset: () => void",
+          "save: () => Promise<BomLineOperationSplit>"
+        ]
       },
       {
         "name": "BomMap",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomMap",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "baselineSteps: null | string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "relation: \"added\" | \"merge\" | \"one_to_one\" | \"removed\" | \"resequenced\" | \"split\"",
+          "remove: () => Promise<BomMap>",
+          "reset: () => void",
+          "save: () => Promise<BomMap>",
+          "scopeId: string",
+          "sourceLineId: null | string",
+          "sourceLinePath: null | string",
+          "targetLineId: null | string",
+          "targetOccurrenceId: null | string"
+        ]
       },
       {
         "name": "BomMapError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (subject: string, message: string) => BomMapError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomMapScope",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomMapScope",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "ebomRootHeaderId: string",
+          "mbomRootHeaderId: string",
+          "orgId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomMapScope>",
+          "reset: () => void",
+          "save: () => Promise<BomMapScope>"
+        ]
       },
       {
         "name": "BomOccurrencePatch",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "= { qty?: null | string | undefined; effectiveFrom?: Date | undefined; effectiveTo?: Date | null | undefined; componentScrap?: string | undefined; operationSeq?: null | number | undefined; }"
+        ]
       },
       {
         "name": "BomPublishValidationError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (subject: string, detail: string) => BomPublishValidationError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomQuantityError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (detail: string, path?: string[]) => BomQuantityError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly path: string[]",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomRepository",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "<T extends EntityType = EntityType>",
+          "new <T extends EntityType = EntityType>(rxdb: RxDB, EntityType: T) => BomRepository<T>",
+          "static protected _STATIC_METHODS: string[]",
+          "static readonly staticMethods: string[]",
+          "count: (options: CountOptions<T, RuleGroup<InstanceType<T>>>) => Observable<number>",
+          "create: (entity: InstanceType<T>) => Promise<InstanceType<T>>",
+          "createEntityRef: (data: EntityUpdateData<T>) => EntityInstanceType<T>",
+          "destroy: () => void",
+          "find: (options: FindOptions<T, RuleGroup<InstanceType<T>>, string>) => Observable<InstanceType<T>[]>",
+          "findAll: (options: FindAllOptions<T, RuleGroup<InstanceType<T>>, string>) => Observable<InstanceType<T>[]>",
+          "findByCursor: (options: FindByCursorOptions<T, RuleGroup<InstanceType<T>>, string>) => Observable<InstanceType<T>[]>",
+          "findOne: (options: FindOneOptions<T, RuleGroup<InstanceType<T>>, string>) => Observable<InstanceType<T> | null>",
+          "findOneOrFail: (options: FindOneOrFailOptions<T, RuleGroup<InstanceType<T>>, string>) => Observable<InstanceType<T>>",
+          "get: (id: EntityStaticType<T, \"idType\">) => Observable<InstanceType<T>>",
+          "getEntityRef: (id: EntityStaticType<T, \"idType\">) => EntityInstanceType<T> | undefined",
+          "hasEntityRef: (id: EntityStaticType<T, \"idType\">) => boolean",
+          "protected _setLocal: (entity: InstanceType<T>) => void",
+          "protected _setLocals: (entities: InstanceType<T>[]) => void",
+          "protected rawQuery: (sql: string, params?: undefined | unknown[]) => Promise<RawQueryResult>",
+          "protected readonly local$: Observable<IRepository<T>>",
+          "protected readonly primary$: Observable<IRepository<T>>",
+          "protected readonly queryManager: QueryManager<T>",
+          "protected readonly remote$: Observable<IRepository<T>>",
+          "protected readonly rxdb: RxDB",
+          "readonly EntityType: T",
+          "readonly sync: SyncOptions",
+          "refreshAllQueries: () => void",
+          "refreshView: (input: BomViewInput) => void",
+          "remove: (entity: InstanceType<T>) => Promise<InstanceType<T>>",
+          "reorder: (id: EntityStaticType<T, \"idType\">, target: ReorderTarget<EntityStaticType<T, \"idType\">>) => Promise<InstanceType<T>>",
+          "update: (entity: InstanceType<T>, patch: Partial<InstanceType<T>>) => Promise<InstanceType<T>>",
+          "updateEntity: (entity: InstanceType<T>, update: InstanceType<T>) => void",
+          "watchView: (input: BomViewInput) => Observable<BomViewSnapshot>",
+          "writeMutations: <M extends EntityType>(executor: TransactionExecutor, mutations: RxDBMutationsMap<M>, next: () => Promise<InstanceType<M>[]>) => Promise<InstanceType<M>[]>"
+        ]
       },
       {
         "name": "BomResolutionError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (field: string | undefined, message: string) => BomResolutionError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly field: string | undefined",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomRouting",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomRouting",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "alternativeNo: number",
+          "bomType: \"ebom\" | \"mbom\" | \"sales\"",
+          "disabledAt: Date | null",
+          "orgId: string",
+          "parentRevisionId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomRouting>",
+          "reset: () => void",
+          "save: () => Promise<BomRouting>",
+          "validFrom: Date"
+        ]
       },
       {
         "name": "BomRoutingOperation",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomRoutingOperation",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "description: null | string",
+          "fixedTime: string",
+          "operationScrap: string",
+          "operationSeq: number",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomRoutingOperation>",
+          "reset: () => void",
+          "routingId: string",
+          "runTime: string",
+          "save: () => Promise<BomRoutingOperation>",
+          "scrapConvention: \"additive\" | \"yield\"",
+          "setupTime: string",
+          "timeUom: string",
+          "workCenterId: string"
+        ]
       },
       {
         "name": "BomSqlDialect",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "encode: (value: unknown) => unknown",
+          "placeholder: (index: number) => string",
+          "table: (table: string) => string"
+        ]
       },
       {
         "name": "bomSqlDialectFor",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapterName: string | undefined) => BomSqlDialect"]
       },
       {
         "name": "BomSubstituteGroup",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomSubstituteGroup",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "allowMix: boolean",
+          "code: string",
+          "ecnInId: null | string",
+          "headerId: string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomSubstituteGroup>",
+          "reset: () => void",
+          "save: () => Promise<BomSubstituteGroup>",
+          "strategy: \"manual\" | \"priority\" | \"proportional\""
+        ]
       },
       {
         "name": "BomSyncUnsupportedError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (entity: string) => BomSyncUnsupportedError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly entity: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomTruncationError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (reason: TruncationReason) => BomTruncationError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly reason: TruncationReason",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "BomType",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= \"ebom\" | \"mbom\" | \"sales\""]
       },
       {
         "name": "BomViewCandidate",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "candidates: readonly { key: string; label: string; }[]",
+          "key: string",
+          "kind: \"alternative\" | \"lot\" | \"manual\" | \"unit\""
+        ]
       },
       {
         "name": "BomViewCommands",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "calculate: () => Promise<ExplosionResult>",
+          "loadOccurrence: (id: string) => Promise<void>",
+          "refresh: () => void",
+          "saveOccurrence: (patch: Partial<Pick<BomLineOccurrence, \"componentScrap\" | \"effectiveFrom\" | \"effectiveTo\" | \"operationSeq\" | \"qty\">>) => Promise<void>",
+          "setInput: (input: BomViewInput) => void",
+          "toggle: (path: readonly string[]) => void"
+        ]
       },
       {
         "name": "BomViewHandle",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "calculate: () => Promise<ExplosionResult>",
+          "destroy: () => void",
+          "loadOccurrence: (id: string) => Promise<void>",
+          "readonly state$: Observable<BomViewState>",
+          "refresh: () => void",
+          "saveOccurrence: (patch: Partial<Pick<BomLineOccurrence, \"componentScrap\" | \"effectiveFrom\" | \"effectiveTo\" | \"operationSeq\" | \"qty\">>) => Promise<void>",
+          "setInput: (input: BomViewInput) => void",
+          "toggle: (path: readonly string[]) => void"
+        ]
       },
       {
         "name": "BomViewInput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "budgets?: ExpansionBudgets | undefined",
+          "context: ResolutionContext",
+          "params?: Record<string, string> | undefined",
+          "plannedQty: PlannedQuantity",
+          "target: ResolveTarget"
+        ]
       },
       {
         "name": "BomViewNode",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "depth: number",
+          "description: null | string",
+          "effectiveFrom: Date | null",
+          "effectiveTo: Date | null",
+          "expanded: boolean",
+          "hasChildren: boolean",
+          "itemId: string",
+          "itemNo: string",
+          "key: string",
+          "lineNo: null | number",
+          "occurrenceId: null | string",
+          "path: string[]",
+          "qty: null | string",
+          "quantity: null | PlannedQuantity",
+          "revisionId: null | string"
+        ]
       },
       {
         "name": "BomViewSnapshot",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "expansion: ExpansionResult",
+          "explosion: ExplosionResult | null",
+          "items: readonly { id: string; itemNo: string; description: null | string; }[]",
+          "quantityError: unknown",
+          "refreshing: boolean"
+        ]
       },
       {
         "name": "BomViewState",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "editor: BomLineEditorState",
+          "error: unknown",
+          "nodes: readonly BomViewNode[]",
+          "phase: \"empty\" | \"error\" | \"idle\" | \"loading\" | \"success\"",
+          "quantityError: unknown",
+          "refreshing: boolean",
+          "truncated: { reason: TruncationReason; } | null",
+          "unresolved: readonly BomViewCandidate[]"
+        ]
       },
       {
         "name": "BomWorkCenter",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (initData?: unknown) => BomWorkCenter",
+          "static count: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: CountOptions<new () => T, RuleGroup<T>>) => Observable<number>",
+          "static find: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findAll: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindAllOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findByCursor: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindByCursorOptions<new () => T, RuleGroup<T>, string>) => Observable<T[]>",
+          "static findOne: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOptions<new () => T, RuleGroup<T>, string>) => Observable<null | T>",
+          "static findOneOrFail: <T extends EntityBase<RxDBEntityId>>(this: new () => T, options: FindOneOrFailOptions<new () => T, RuleGroup<T>, string>) => Observable<T>",
+          "static get: <T extends EntityBase<RxDBEntityId>>(this: new () => T, id: T[\"id\"]) => Observable<T>",
+          "code: string",
+          "orgId: string",
+          "overheadCurrency: null | string",
+          "overheadRate: null | string",
+          "readonly createdAt: Date",
+          "readonly createdBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "readonly id: `${string}-${string}-${string}-${string}-${string}`",
+          "readonly updatedAt: Date",
+          "readonly updatedBy?: `${string}-${string}-${string}-${string}-${string}` | null | undefined",
+          "remove: () => Promise<BomWorkCenter>",
+          "reset: () => void",
+          "save: () => Promise<BomWorkCenter>"
+        ]
       },
       {
         "name": "BomWriteProtocolError",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (subject: string, detail: string) => BomWriteProtocolError",
+          "static isError: (error: unknown) => error is Error",
+          "cause?: unknown",
+          "message: string",
+          "name: string",
+          "readonly detail: string",
+          "readonly subject: string",
+          "stack?: string | undefined"
+        ]
       },
       {
         "name": "buildExtFilterSql",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(dialect: ExtFilterDialect, tableName: string, filters: ExtFilter[], metadata?: Readonly<EntityMetadataType> | undefined) => { sql: string; }"
+        ]
       },
       {
         "name": "buildUnitLotOverlapGuardPg",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(metadata: Readonly<EntityMetadataType>) => string[]"]
       },
       {
         "name": "buildUnitLotOverlapGuardSqlite",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(metadata: Readonly<EntityMetadataType>) => string[]"]
       },
       {
         "name": "ceilToDecimalPlaces",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(decimal: Decimal, places: number) => Decimal"]
       },
       {
         "name": "checkConfigCompleteness",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(selection: Record<string, string[]>, requiredChars: string[]) => string[]"]
       },
       {
         "name": "checkConfigConflicts",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(constraints: ConfigConstraintInput[], selection: Record<string, string[]>) => string[]"]
       },
       {
         "name": "CONDITION_GRAMMAR_VERSION",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"1\""]
       },
       {
         "name": "ConditionAst",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "= (ConditionAtomBase & { op: \"eq\" | \"ne\"; value: string; }) | (ConditionAtomBase & { op: \"in\"; value: string[]; }) | { kind: \"and\" | \"or\"; operands: ConditionAst[]; } | { kind: \"not\"; operand: ConditionAst; }"
+        ]
       },
       {
         "name": "confirmMapping",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, mappingId: string, targetOccurrenceId: null | string, context: ResolutionContext) => Promise<void>"
+        ]
       },
       {
         "name": "convertUom",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(value: string, from: string, to: string, rates?: UomConversionRates) => string"]
       },
       {
         "name": "CostCreditLine",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "amount: string",
+          "childItemId: string",
+          "creditPrice: string",
+          "occurrenceId: string",
+          "outQty: string",
+          "outUom: string"
+        ]
       },
       {
         "name": "CostMaterialLine",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "amount: string",
+          "childItemId: string",
+          "demand: string",
+          "demandUom: string",
+          "occurrenceId: string",
+          "unitCost: string"
+        ]
       },
       {
         "name": "CostNodeDetail",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "baseUom: string",
+          "batchCost: string",
+          "batchQty: string",
+          "children: CostNodeDetail[]",
+          "costLotQty: string",
+          "credits: CostCreditLine[]",
+          "headerId: string",
+          "itemId: string",
+          "jointCost?: JointCostSummary | undefined",
+          "material: CostMaterialLine[]",
+          "overhead: string",
+          "overheadReason: \"工作中心未声明制费\" | \"按工时计\" | \"无路线\"",
+          "processing: CostProcessingLine[]",
+          "unitCost: string"
+        ]
       },
       {
         "name": "CostProcessingLine",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "amount: string",
+          "fixed: string",
+          "hours: string",
+          "operationSeq: number",
+          "rate: string",
+          "rateHours: string",
+          "rateUom: string",
+          "run: string",
+          "setup: string",
+          "timeUom: string"
+        ]
       },
       {
         "name": "CostRollupBudgets",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["depth?: number | undefined", "nodes?: number | undefined"]
       },
       {
         "name": "CostRollupContext",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "alternativeNo?: number | undefined",
+          "asOfDate: Date",
+          "bomType: \"ebom\" | \"mbom\" | \"sales\"",
+          "configSelection?: Record<string, string[]> | undefined",
+          "currency: string",
+          "formulaParams?: Record<string, string> | undefined",
+          "jointCostSources?: Readonly<Record<string, string>> | undefined",
+          "lot?: string | undefined",
+          "orgId: string",
+          "rateDate: Date",
+          "substituteAvailabilities?: Record<string, { value: string; uom: string; }> | undefined",
+          "substituteSelections?: Record<string, { memberKey?: string | undefined; allocation?: Record<string, string> | undefined; }> | undefined",
+          "unit?: number | undefined"
+        ]
       },
       {
         "name": "CostRollupOptions",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["budgets?: CostRollupBudgets | undefined", "signal?: AbortSignal | undefined"]
       },
       {
         "name": "CostRollupResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "context: CostRollupContext",
+          "jointManifest?: { sources: readonly JointCostSourceUse[]; } | undefined",
+          "root: CostNodeDetail"
+        ]
       },
       {
         "name": "createBomExtStorage",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(options: BomExtStorageOptions) => readonly EntityStorageOverride[]"]
       },
       {
         "name": "createBomExtStorageMigration",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(name: string, dialect: StorageDialect, declarations: readonly EntityStorageOverride[]) => MigrationType"
+        ]
       },
       {
         "name": "createBomView",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(db: RxDB, input: BomViewInput) => BomViewHandle"]
       },
       {
         "name": "createBomViewSession",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(create: (db: RxDB, input: BomViewInput) => BomViewHandle, publish: (state: BomViewState) => void) => { sync: (db: RxDB, input: BomViewInput) => void; release: () => void; commands: BomViewCommands; inputIdentity: (input: BomViewInput) => string; }"
+        ]
       },
       {
         "name": "cycleConstraintDdlForRemotePg",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["() => string"]
       },
       {
         "name": "Decimal",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["readonly coeff: bigint", "readonly exp: number"]
       },
       {
         "name": "DECIMAL_CANONICAL_RE",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["RegExp"]
       },
       {
         "name": "DECIMAL_FIELDS",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["readonly string[]"]
       },
       {
         "name": "DECIMAL_MAX_SIGNIFICANT_DIGITS",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["34"]
       },
       {
         "name": "decimalAdd",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: Decimal, b: Decimal) => Decimal"]
       },
       {
         "name": "decimalCmp",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: Decimal, b: Decimal) => -1 | 0 | 1"]
       },
       {
         "name": "decimalDiv",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: Decimal, b: Decimal) => Decimal"]
       },
       {
         "name": "decimalFromCanonical",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(canonical: string) => Decimal"]
       },
       {
         "name": "decimalIsNegative",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(decimal: Decimal) => boolean"]
       },
       {
         "name": "decimalIsZero",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(decimal: Decimal) => boolean"]
       },
       {
         "name": "decimalMul",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: Decimal, b: Decimal) => Decimal"]
       },
       {
         "name": "decimalSub",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: Decimal, b: Decimal) => Decimal"]
       },
       {
         "name": "decimalToCanonical",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(decimal: Decimal) => string"]
       },
       {
         "name": "DEFAULT_COST_ROLLUP_BUDGETS",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["Readonly<Required<CostRollupBudgets>>"]
       },
       {
         "name": "describeCandidates",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(candidates: { unitFrom: null | number; unitTo: null | number; }[]) => string"]
       },
       {
         "name": "ecnDiff",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, ecnId: string) => Promise<EcnDiffResult>"]
       },
       {
         "name": "EcnDiffEntry",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "after: EcnDiffOccurrence | null",
+          "before: EcnDiffOccurrence | null",
+          "kind: \"added\" | \"child_changed\" | \"qty_changed\" | \"removed\"",
+          "lineId: string",
+          "lineNo: number"
+        ]
       },
       {
         "name": "EcnDiffResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "ecnId: string",
+          "ecnNo: string",
+          "effectiveDate: Date",
+          "headers: { headerId: string; entries: EcnDiffEntry[]; }[]"
+        ]
       },
       {
         "name": "ecnImpact",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, ecnId: string) => Promise<EcnImpactResult>"]
       },
       {
         "name": "EcnImpactResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "affectedItemIds: string[]",
+          "ecnId: string",
+          "ecnNo: string",
+          "effectiveDate: Date",
+          "state: string",
+          "topItems: { itemId: string; paths: string[][]; }[]"
+        ]
       },
       {
         "name": "EffectiveDomain",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "effectiveFrom: Date",
+          "effectiveTo: Date | null",
+          "lotCodes: null | string[]",
+          "unitFrom: null | number",
+          "unitTo: null | number"
+        ]
       },
       {
         "name": "effectiveDomainsOverlap",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: EffectiveDomain, b: EffectiveDomain) => { overlap: boolean; detail: string; }"]
       },
       {
         "name": "evaluateCondition",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(ast: ConditionAst, selection: Record<string, string[]>) => boolean"]
       },
       {
         "name": "evaluateFormula",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(formula: string, params: Record<string, string>) => string"]
       },
       {
         "name": "ExistingBomKeySets",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "consumeOccurrences?: Set<string> | undefined",
+          "headers: Set<string>",
+          "items: Set<string>",
+          "lines: Set<string>",
+          "occurrences: Set<string>",
+          "revisions: Set<string>"
+        ]
       },
       {
         "name": "expandBom",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, context: ResolutionContext, target: ResolveTarget, options?: ExpansionOptions | undefined) => Promise<ExpansionResult>"
+        ]
       },
       {
         "name": "ExpansionBudgets",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["depth?: number | undefined", "expansions?: number | undefined", "paths?: number | undefined"]
       },
       {
         "name": "ExpansionNode",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "depth: number",
+          "effectiveFrom: Date | null",
+          "effectiveTo: Date | null",
+          "itemId: string",
+          "lineNo: null | number",
+          "occurrenceId: null | string",
+          "path: string[]",
+          "qty: null | string",
+          "revisionId: null | string"
+        ]
       },
       {
         "name": "ExpansionOptions",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["budgets?: ExpansionBudgets | undefined", "signal?: AbortSignal | undefined"]
       },
       {
         "name": "ExpansionResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "context: ResolutionContext",
+          "nodes: ExpansionNode[]",
+          "truncated: { reason: TruncationReason; } | null",
+          "unresolved?: undefined | UnresolvedAlternative[]"
+        ]
       },
       {
         "name": "explodeBom",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, context: ResolutionContext, target: ResolveTarget, options: ExplosionOptions) => Promise<ExplosionResult>"
+        ]
       },
       {
         "name": "EXPLOSION_ALGORITHM_VERSION",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"3\""]
       },
       {
         "name": "ExplosionManifest",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "algorithmVersion: string",
+          "context: ResolutionContext",
+          "conversions: { from: string; to: string; rate: null | string; }[]",
+          "formulaGrammarVersion: string",
+          "formulaParams?: Record<string, string> | undefined",
+          "headerIds: string[]",
+          "occurrenceIds: string[]",
+          "parentItemId: string",
+          "parentRevisionId: string",
+          "unresolved: UnresolvedAlternative[]"
+        ]
       },
       {
         "name": "ExplosionOptions",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "budgets?: ExpansionBudgets | undefined",
+          "params?: Record<string, string> | undefined",
+          "plannedQty: PlannedQuantity",
+          "signal?: AbortSignal | undefined"
+        ]
       },
       {
         "name": "ExplosionResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "manifest: ExplosionManifest",
+          "outputs: OutputLine[]",
+          "penetrations: PenetrationRecord[]",
+          "requirementLines: RequirementLine[]",
+          "truncated: { reason: TruncationReason; } | null",
+          "unresolved: UnresolvedSubstituteGroup[]"
+        ]
       },
       {
         "name": "ExplosionSteps",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "assemblyScrapped: ExplosionStepValue",
+          "componentScrapped: ExplosionStepValue",
+          "converted: ExplosionStepValue",
+          "gross: ExplosionStepValue",
+          "operationScrapped: ExplosionStepValue | null",
+          "phantom: { value: boolean; source: \"fallback\" | \"override\" | \"revision\"; revisionId: null | string; }",
+          "planned: ExplosionStepValue"
+        ]
       },
       {
         "name": "ExplosionStepValue",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["uom: string", "value: string"]
       },
       {
         "name": "EXPORT_CONTRACT_VERSION",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"1\""]
       },
       {
         "name": "EXPORT_TABLE_COLUMNS",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["Record<ExportTable, readonly string[]>"]
       },
       {
         "name": "exportBom",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, context: ResolutionContext, target: ResolveTarget, options?: ExplosionOptions | undefined) => Promise<BomExportPayload>"
+        ]
       },
       {
         "name": "ExportRowBatch",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["table: ExportTable", "values: unknown[][]"]
       },
       {
         "name": "ExportSerializeMeta",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "dependencies?: BomExportDependencies | undefined",
+          "exportedAt: string",
+          "manifest: Record<string, unknown>",
+          "orgId: string",
+          "version?: \"1\" | \"2\" | undefined"
+        ]
       },
       {
         "name": "ExportTable",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "= \"designator\" | \"header\" | \"item\" | \"line\" | \"occurrence\" | \"operation_split\" | \"revision\" | \"substitute_group\""
+        ]
       },
       {
         "name": "ExtAttrDefShape",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "appliesTo: string",
+          "code: string",
+          "dataType: string",
+          "enumValues: null | string[]",
+          "required: boolean"
+        ]
       },
       {
         "name": "ExtAttrQueryFilter",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= { code: string; op: ExtFilterOp; value?: unknown; }"]
       },
       {
         "name": "ExtAttrScope",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= \"bom_header\" | \"bom_line_occurrence\" | \"item\""]
       },
       {
         "name": "ExtFilter",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["code: string", "dataType: string", "op: ExtFilterOp", "value?: unknown"]
       },
       {
         "name": "ExtFilterDialect",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= \"pglite\" | \"sqlite\""]
       },
       {
         "name": "ExtFilterOp",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= \"eq\" | \"exists\" | \"gt\" | \"gte\" | \"in\" | \"lt\" | \"lte\" | \"ne\""]
       },
       {
         "name": "ExtWriteMode",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= \"create\" | \"update-complete\" | \"update-partial\""]
       },
       {
         "name": "filterByAttr",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, appliesTo: \"bom_header\" | \"bom_line_occurrence\" | \"item\", filters: ExtAttrQueryFilter[]) => Promise<Record<string, unknown>[]>"
+        ]
       },
       {
         "name": "FORMULA_GRAMMAR_VERSION",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"1\""]
       },
       {
         "name": "handleBomTreeKey",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(key: string, nodes: readonly BomViewNode[], index: number, actions: { focus(index: number): void; toggle(path: readonly string[]): void; edit(node: BomViewNode): void; }) => boolean"
+        ]
       },
       {
         "name": "HistoryBatchInput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "batchNo: string",
+          "createdAt?: Date | undefined",
+          "ecns?: HistoryEcnInput[] | undefined",
+          "headerOverlays?: { headerId: string; headerPatch?: { costLotQty?: null | string | undefined; routingId?: null | string | undefined; } | undefined; cutoffs?: { occurrenceId: string; ecnId: string; }[] | undefined; lines?: { lineNo: number; ecnInId?: null | string | undefined; occurrences: HistoryOccurrenceInput[]; id?: string | undefined; createdAt?: Date | undefined; updatedAt?: Date | undefined; }[] | undefined; occurrenceAdds?: { lineId: string; occurrences: HistoryOccurrenceInput[]; }[] | undefined; }[] | undefined",
+          "headers: HistoryHeaderInput[]",
+          "id?: string | undefined",
+          "revisions: HistoryRevisionInput[]",
+          "updatedAt?: Date | undefined"
+        ]
       },
       {
         "name": "HistoryHeaderInput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "alternativeNo?: number | undefined",
+          "assemblyScrap?: string | undefined",
+          "assemblyScrapConvention?: \"additive\" | \"yield\" | undefined",
+          "baseQty?: string | undefined",
+          "baseUom?: string | undefined",
+          "bomType: BomType",
+          "costLotQty?: null | string | undefined",
+          "createdAt?: Date | undefined",
+          "ext?: null | string | undefined",
+          "id?: string | undefined",
+          "jointCostShare?: null | string | undefined",
+          "lines: { lineNo: number; occurrences: HistoryOccurrenceInput[]; id?: string | undefined; createdAt?: Date | undefined; updatedAt?: Date | undefined; ecnInId?: null | string | undefined; }[]",
+          "orgId: string",
+          "revisionIndex: number",
+          "routing?: { id?: string | undefined; workCenterCode: string; workCenterId?: string | undefined; operations: { seq: number; scrap?: string | undefined; convention?: \"additive\" | \"yield\" | undefined; id?: string | undefined; }[]; allocations: { occurrenceIndex: number; operationSeq?: null | number | undefined; splits: { operationSeq: number; ratio: string; id?: string | undefined; }[]; }[]; } | undefined",
+          "substituteGroups?: { code: string; strategy: \"manual\" | \"priority\" | \"proportional\"; allowMix?: boolean | undefined; id?: string | undefined; ecnInId?: null | string | undefined; members: { occurrenceIndex: number; role: \"primary\" | \"substitute\"; probability?: null | string | undefined; priority?: null | number | undefined; equivQty?: null | string | undefined; }[]; }[] | undefined",
+          "updatedAt?: Date | undefined"
+        ]
       },
       {
         "name": "HistoryOccurrenceInput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "childItemId: string",
+          "childRevisionId?: null | string | undefined",
+          "componentScrap?: string | undefined",
+          "componentScrapConvention?: \"additive\" | \"yield\" | undefined",
+          "componentScrapFixed?: string | undefined",
+          "createdAt?: Date | undefined",
+          "designatorManaged?: boolean | undefined",
+          "designators?: HistoryDesignatorInput[] | undefined",
+          "ecnInId?: null | string | undefined",
+          "ecnOutId?: null | string | undefined",
+          "effectiveFrom: Date",
+          "effectiveTo?: Date | null | undefined",
+          "equivQty?: null | string | undefined",
+          "ext?: null | string | undefined",
+          "flowDirection?: \"by_product\" | \"consume\" | \"produce\" | \"scrap_out\" | undefined",
+          "formulaGrammarVersion?: null | string | undefined",
+          "id?: string | undefined",
+          "isFixedQty?: boolean | undefined",
+          "jointCostShare?: null | string | undefined",
+          "lotCodes?: null | string | undefined",
+          "lotsizeFrom?: null | string | undefined",
+          "lotsizeTo?: null | string | undefined",
+          "operationSeq?: null | number | undefined",
+          "phantomOverride?: boolean | null | undefined",
+          "qty?: null | string | undefined",
+          "qtyFormula?: null | string | undefined",
+          "selectionConditionId?: null | string | undefined",
+          "substitutePriority?: null | number | undefined",
+          "substituteRole?: \"primary\" | \"substitute\" | null | undefined",
+          "supplyToVendor?: boolean | undefined",
+          "tierGroupNo?: null | string | undefined",
+          "unitFrom?: null | number | undefined",
+          "unitTo?: null | number | undefined",
+          "uom?: string | undefined",
+          "uomConversion?: null | string | undefined",
+          "updatedAt?: Date | undefined",
+          "usageProbability?: null | string | undefined"
+        ]
       },
       {
         "name": "HistoryRevisionInput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "createdAt?: Date | undefined",
+          "defaultPhantom?: boolean | undefined",
+          "effectiveFrom: Date",
+          "id?: string | undefined",
+          "itemId: string",
+          "revisionNo: string",
+          "updatedAt?: Date | undefined"
+        ]
       },
       {
         "name": "IMPORT_KINDS",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "readonly [\"item\", \"revision\", \"header\", \"line\", \"substitute_group\", \"occurrence\", \"designator\", \"operation_split\"]"
+        ]
       },
       {
         "name": "importBomDraft",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, payload: unknown) => Promise<BomImportResult>"]
       },
       {
         "name": "ImportDiagnostic",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "kind: \"designator\" | \"header\" | \"item\" | \"line\" | \"occurrence\" | \"operation_split\" | \"revision\" | \"substitute_group\"",
+          "message: string",
+          "naturalKey: string"
+        ]
       },
       {
         "name": "ImportKind",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "= \"designator\" | \"header\" | \"item\" | \"line\" | \"occurrence\" | \"operation_split\" | \"revision\" | \"substitute_group\""
+        ]
       },
       {
         "name": "ImportRecord",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "data: Record<string, unknown>",
+          "kind: \"designator\" | \"header\" | \"item\" | \"line\" | \"occurrence\" | \"operation_split\" | \"revision\" | \"substitute_group\"",
+          "naturalKey: string"
+        ]
       },
       {
         "name": "ImportValidationResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["diagnostics: ImportDiagnostic[]", "ok: boolean"]
       },
       {
         "name": "initialBomViewState",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["() => BomViewState"]
       },
       {
         "name": "isDecimalString",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(value: unknown) => value is string"]
       },
       {
         "name": "JointCostOutput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "batchCost: string",
+          "itemId: string",
+          "kind: \"coproduct\" | \"primary\"",
+          "lineId: null | string",
+          "lineNo: null | number",
+          "occurrenceId: null | string",
+          "qty: string",
+          "revisionId: string",
+          "share: string",
+          "unitCost: string",
+          "uom: string"
+        ]
       },
       {
         "name": "JointCostSourceUse",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "outputLineId: null | string",
+          "outputOccurrenceId: null | string",
+          "outputRevisionId: string",
+          "producerHeaderId: string",
+          "qty: string",
+          "share: string",
+          "uom: string"
+        ]
       },
       {
         "name": "JointCostSummary",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["netCost: string", "outputs: readonly JointCostOutput[]"]
       },
       {
         "name": "loadHistory",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, batch: HistoryBatchInput) => Promise<void>"]
       },
       {
         "name": "lotMatches",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(lotCodes: null | string[], lot: string | undefined) => boolean"]
       },
       {
         "name": "lotSetsOverlap",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: null | string[], b: null | string[]) => boolean"]
       },
       {
         "name": "mappingCoverage",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, scopeId: string, context: ResolutionContext) => Promise<MappingCoverageResult>"
+        ]
       },
       {
         "name": "MappingCoverageResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "covered: { lineId: string; pathKey: string; mappingId: string; }[]",
+          "invalid: { mappingId: string; reason: string; }[]",
+          "scopeId: string",
+          "uncovered: { lineId: string; paths: string[][]; }[]"
+        ]
       },
       {
         "name": "MappingGap",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "appeared: MappingStep[]",
+          "differences: { baseline: MappingStep; current: MappingStep | null; kind: \"changed\" | \"missing\"; }[]",
+          "invalid: { reason: string; } | null",
+          "mappingId: string",
+          "relation: string",
+          "targetLineId: null | string",
+          "undecidable: { reason: string; } | null"
+        ]
       },
       {
         "name": "mappingGaps",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, scopeId: string, context: ResolutionContext) => Promise<MappingGapsResult>"
+        ]
       },
       {
         "name": "MappingGapsResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["gaps: MappingGap[]", "scopeId: string"]
       },
       {
         "name": "MappingSaveInput",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "relation: \"added\" | \"merge\" | \"one_to_one\" | \"removed\" | \"resequenced\" | \"split\"",
+          "scopeId: string",
+          "sourceLineId?: null | string | undefined",
+          "sourceLinePath?: null | string[] | undefined",
+          "targetLineId?: null | string | undefined"
+        ]
       },
       {
         "name": "MappingStep",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["lineId: string", "occurrenceId: string", "revisionId: null | string"]
       },
       {
         "name": "MapScopeInfo",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["ebomRootHeaderId: string", "mbomRootHeaderId: string", "orgId: string", "scopeId: string"]
       },
       {
         "name": "naturalKeyFor",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(kind: \"designator\" | \"header\" | \"item\" | \"line\" | \"occurrence\" | \"operation_split\" | \"revision\" | \"substitute_group\", data: Record<string, unknown>) => string"
+        ]
       },
       {
         "name": "normalizeBomError",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(cause: unknown) => BomError | undefined"]
       },
       {
         "name": "normalizeDecimalString",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(input: unknown, field: string) => string"]
       },
       {
         "name": "normalizeExtValue",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(ext: unknown) => string"]
       },
       {
         "name": "OutputLine",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "direction: \"by_product\" | \"produce\" | \"scrap_out\"",
+          "itemId: string",
+          "path: string[]",
+          "qty: string",
+          "uom: string"
+        ]
       },
       {
         "name": "parseBomEditorFields",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(fields: BomEditorFields) => Partial<Pick<BomLineOccurrence, \"componentScrap\" | \"effectiveFrom\" | \"effectiveTo\" | \"operationSeq\" | \"qty\">>"
+        ]
       },
       {
         "name": "parseCondition",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(expression: string) => { ast: ConditionAst; }"]
       },
       {
         "name": "parseImportPayload",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(payload: unknown) => ImportRecord[]"]
       },
       {
         "name": "parseLotCodes",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(raw: null | string) => null | string[]"]
       },
       {
         "name": "parseNaturalKey",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(key: string) => { kind: \"designator\" | \"header\" | \"item\" | \"line\" | \"occurrence\" | \"operation_split\" | \"revision\" | \"substitute_group\"; parts: string[]; }"
+        ]
       },
       {
         "name": "PenetrationRecord",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "childItemId: string",
+          "childPlanned: ExplosionStepValue",
+          "converted: ExplosionStepValue",
+          "occurrenceId: string",
+          "path: string[]",
+          "revisionId: string",
+          "source: \"override\" | \"revision\""
+        ]
       },
       {
         "name": "pgliteBomDialect",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["BomSqlDialect"]
       },
       {
         "name": "PlannedQuantity",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["uom: string", "value: string"]
       },
       {
         "name": "positionText",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(source: string, offset: number | undefined) => string"]
       },
       {
         "name": "RequirementLine",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "itemId: string",
+          "path: string[]",
+          "qty: string",
+          "revisionId: null | string",
+          "steps: ExplosionSteps",
+          "uom: string"
+        ]
       },
       {
         "name": "ResolutionContext",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "alternativeNo?: number | undefined",
+          "asOfDate: Date",
+          "bomType: BomType",
+          "configSelection?: Record<string, string[]> | undefined",
+          "lot?: string | undefined",
+          "orgId: string",
+          "substituteAvailabilities?: Record<string, { value: string; uom: string; }> | undefined",
+          "substituteSelections?: Record<string, { memberKey?: string | undefined; allocation?: Record<string, string> | undefined; }> | undefined",
+          "unit?: number | undefined"
+        ]
       },
       {
         "name": "ResolutionManifest",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "childRevisions: { occurrenceId: string; childItemId: string; revisionId: string; }[]",
+          "context: ResolutionContext",
+          "headerIds: string[]",
+          "occurrenceIds: string[]",
+          "parentItemId: string",
+          "parentRevisionId: string",
+          "unresolved: UnresolvedAlternative[]"
+        ]
       },
       {
         "name": "ResolutionResult",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["manifest: ResolutionManifest", "occurrences: ResolvedLineOccurrence[]"]
       },
       {
         "name": "resolveBom",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, context: ResolutionContext, target: ResolveTarget) => Promise<ResolutionResult>"
+        ]
       },
       {
         "name": "ResolvedLineOccurrence",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "childItemId: string",
+          "childRevisionId: null | string",
+          "effectiveFrom: Date",
+          "effectiveTo: Date | null",
+          "formulaGrammarVersion?: null | string | undefined",
+          "lineId: string",
+          "lineNo: number",
+          "occurrenceId: string",
+          "qty: null | string",
+          "qtyFormula?: string | undefined",
+          "resolvedChildRevisionId: null | string"
+        ]
       },
       {
         "name": "ResolveTarget",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["parentItemId?: string | undefined", "parentRevisionId?: string | undefined"]
       },
       {
         "name": "rollupCost",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, context: CostRollupContext, target: ResolveTarget, batchQty?: { value: string; uom: string; } | undefined, options?: CostRollupOptions | undefined) => Promise<CostRollupResult>"
+        ]
       },
       {
         "name": "roundToDecimalPlaces",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(decimal: Decimal, places: number) => Decimal"]
       },
       {
         "name": "roundToSignificant",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(decimal: Decimal, digits?: number) => Decimal"]
       },
       {
         "name": "rxDBPluginBom",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["Plugin"]
       },
       {
         "name": "RxDBPluginBom",
-        "kind": "both"
+        "kind": "both",
+        "signature": [
+          "new (rxdb: RxDB) => RxDBPluginBom",
+          "cycleConstraintDdlForRemotePg: () => string",
+          "ecnDiff: (ecnId: string) => Promise<EcnDiffResult>",
+          "ecnImpact: (ecnId: string) => Promise<EcnImpactResult>",
+          "expandBom: (context: ResolutionContext, target: ResolveTarget, options?: ExpansionOptions | undefined) => Promise<ExpansionResult>",
+          "expandInstance: (rootId: string, options?: BomInstanceQueryOptions | undefined) => Promise<BomInstanceTreeResult>",
+          "explodeBom: (context: ResolutionContext, target: ResolveTarget, options: ExplosionOptions) => Promise<ExplosionResult>",
+          "exportBom: (context: ResolutionContext, target: ResolveTarget, options?: ExplosionOptions | undefined) => Promise<BomExportPayload>",
+          "filterByAttr: (appliesTo: \"bom_header\" | \"bom_line_occurrence\" | \"item\", filters: ExtAttrQueryFilter[]) => Promise<Record<string, unknown>[]>",
+          "importBomDraft: (payload: unknown) => Promise<BomImportResult>",
+          "install: (scope: LifecycleScope) => Promise<void>",
+          "loadHistory: (batch: HistoryBatchInput) => Promise<void>",
+          "name: Uncapitalize<string>",
+          "protected readonly rxdb: RxDB",
+          "readonly inject: readonly [\"adapter:local\"]",
+          "readonly lifecycle: \"scoped\"",
+          "readonly system: RxDBSystemContribution",
+          "resolve: (context: ResolutionContext, target: ResolveTarget) => Promise<ResolutionResult>",
+          "rollupCost: (context: CostRollupContext, target: ResolveTarget, options?: { batchQty?: { value: string; uom: string; } | undefined; budgets?: CostRollupBudgets | undefined; signal?: AbortSignal | undefined; } | undefined) => Promise<CostRollupResult>",
+          "watchView: (input: BomViewInput) => Observable<BomViewSnapshot>",
+          "whereUsed: (context: ResolutionContext, target: WhereUsedTarget, options?: ExpansionOptions | undefined) => Promise<ExpansionResult>",
+          "whereUsedInstance: (target: BomInstanceTraceTarget, options?: BomInstanceQueryOptions | undefined) => Promise<BomInstanceTraceResult>"
+        ]
       },
       {
         "name": "saveMapping",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, input: MappingSaveInput) => Promise<{ mapId: string; }>"]
       },
       {
         "name": "selectCandidatesByUnit",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(candidates: { unitFrom: null | number; unitTo: null | number; }[], unit: number | undefined) => number[]"
+        ]
       },
       {
         "name": "serializeExportRows",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(rows: ExportRowBatch[], meta: ExportSerializeMeta) => BomExportPayload"]
       },
       {
         "name": "sqliteBomDialect",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["BomSqlDialect"]
       },
       {
         "name": "TruncationReason",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= \"cancelled\" | \"depth\" | \"expansions\" | \"paths\""]
       },
       {
         "name": "unitFromGtUnitToCheck",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(metadata: Readonly<EntityMetadataType>) => string"]
       },
       {
         "name": "unitIntervalMatches",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(unitFrom: null | number, unitTo: null | number, unit: number | undefined) => boolean"]
       },
       {
         "name": "unitIntervalOverlaps",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(a: [null | number, null | number], b: [null | number, null | number]) => boolean"]
       },
       {
         "name": "UnresolvedAlternative",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "candidates: { headerId: string; alternativeNo: number; occurrenceId?: string | undefined; childItemId?: string | undefined; unitFrom?: null | number | undefined; unitTo?: null | number | undefined; lotCodes?: null | string[] | undefined; }[]",
+          "lineId?: string | undefined",
+          "parentItemId: string",
+          "parentRevisionId: string",
+          "reason?: \"lot\" | \"unit\" | undefined"
+        ]
       },
       {
         "name": "UomConversionRates",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "direction?: \"forward\" | \"reverse\" | undefined",
+          "itemRate?: null | string | undefined",
+          "lineRate?: null | string | undefined"
+        ]
       },
       {
         "name": "validateConditionReferences",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(expression: string, knownChars: Set<string>, knownValues: Map<string, Set<string>> | Set<string>) => void"
+        ]
       },
       {
         "name": "validateExportReady",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(expansion: { truncated: { reason: string; } | null; }, unresolved: { lineId: string; candidates: unknown[]; }[]) => void"
+        ]
       },
       {
         "name": "validateExtWrite",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(defs: ExtAttrDefShape[], appliesTo: string, ext: Record<string, unknown>, mode: ExtWriteMode) => void"
+        ]
       },
       {
         "name": "validateImportRecords",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(records: ImportRecord[], existing: ExistingBomKeySets) => ImportValidationResult"]
       },
       {
         "name": "whereUsed",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, context: ResolutionContext, target: WhereUsedTarget, options?: ExpansionOptions | undefined) => Promise<ExpansionResult>"
+        ]
       },
       {
         "name": "WhereUsedTarget",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["childItemId: string"]
       }
     ],
     "./testing": [
       {
         "name": "BOM_VIEW_FIXTURE_DATES",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ readonly baseline: \"2026-01-01T00:00:00.000Z\"; readonly evaluation: \"2099-01-01T00:00:00.000Z\"; readonly future: \"2099-01-02T00:00:00.000Z\"; }"
+        ]
       },
       {
         "name": "BomViewFixture",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "actions: BomViewFixtureActions",
+          "ids: BomViewFixtureIds",
+          "input: BomViewInput",
+          "inputFor: (root?: \"alternative\" | \"config\" | \"draft\" | \"formula\" | \"lot\" | \"main\" | \"manual\" | \"performance\" | \"unit\" | undefined, overrides?: InputOverrides | undefined) => BomViewInput"
+        ]
       },
       {
         "name": "BomViewFixtureActions",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "createCycleOccurrence: () => Promise<`${string}-${string}-${string}-${string}-${string}`>",
+          "createDraftOccurrence: (options?: { child?: \"alternative\" | \"assembly\" | \"blue\" | \"config\" | \"draft\" | \"extra\" | \"formula\" | \"future\" | \"lot\" | \"main\" | \"manual\" | \"performance\" | \"phantom\" | \"red\" | \"replacement\" | \"resistor\" | \"unit\" | \"wire\" | undefined; qty?: string | undefined; } | undefined) => Promise<`${string}-${string}-${string}-${string}-${string}`>",
+          "publishAssemblyRevision: (options?: { phantom?: boolean | undefined; qty?: string | undefined; } | undefined) => Promise<`${string}-${string}-${string}-${string}-${string}`>",
+          "publishDraft: () => Promise<void>",
+          "publishPendingEcn: () => Promise<void>",
+          "publishQuantityEcn: (qty?: string | undefined, source?: \"repeat1\" | \"shared1\" | undefined) => Promise<void>",
+          "setConversion: (rate: string) => Promise<void>",
+          "setDescription: (item: \"alternative\" | \"assembly\" | \"blue\" | \"config\" | \"draft\" | \"extra\" | \"formula\" | \"future\" | \"lot\" | \"main\" | \"manual\" | \"performance\" | \"phantom\" | \"red\" | \"replacement\" | \"resistor\" | \"unit\" | \"wire\", description: string) => Promise<void>"
+        ]
       },
       {
         "name": "BomViewFixtureIds",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "draftRouting: `${string}-${string}-${string}-${string}-${string}`",
+          "headers: Record<\"alternative\" | \"assembly\" | \"config\" | \"draft\" | \"formula\" | \"lot\" | \"main\" | \"manual\" | \"performance\" | \"phantom\" | \"unit\", `${string}-${string}-${string}-${string}-${string}`>",
+          "items: Record<\"alternative\" | \"assembly\" | \"blue\" | \"config\" | \"draft\" | \"extra\" | \"formula\" | \"future\" | \"lot\" | \"main\" | \"manual\" | \"performance\" | \"phantom\" | \"red\" | \"replacement\" | \"resistor\" | \"unit\" | \"wire\", `${string}-${string}-${string}-${string}-${string}`>",
+          "manualGroup: `${string}-${string}-${string}-${string}-${string}`",
+          "occurrences: Record<\"alternative1\" | \"alternative2\" | \"assemblyWire\" | \"blue\" | \"draft\" | \"draftCreated\" | \"draftCycle\" | \"formula\" | \"future\" | \"lot1\" | \"lot2\" | \"manualPrimary\" | \"manualSubstitute\" | \"pending\" | \"phantom\" | \"phantomResistor\" | \"quantityReplacement\" | \"red\" | \"repeat1\" | \"repeat2\" | \"repeat3\" | \"shared1\" | \"shared2\" | \"unitNew\" | \"unitOld\", `${string}-${string}-${string}-${string}-${string}`>",
+          "pendingEcn: `${string}-${string}-${string}-${string}-${string}`",
+          "quantityEcn: `${string}-${string}-${string}-${string}-${string}`",
+          "revisions: Record<\"alternative\" | \"assembly\" | \"blue\" | \"config\" | \"draft\" | \"extra\" | \"formula\" | \"future\" | \"lot\" | \"main\" | \"manual\" | \"performance\" | \"phantom\" | \"red\" | \"replacement\" | \"resistor\" | \"unit\" | \"wire\", `${string}-${string}-${string}-${string}-${string}`>",
+          "routing: `${string}-${string}-${string}-${string}-${string}`"
+        ]
       },
       {
         "name": "BomViewFixtureRoot",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "= \"alternative\" | \"config\" | \"draft\" | \"formula\" | \"lot\" | \"main\" | \"manual\" | \"performance\" | \"unit\""
+        ]
       },
       {
         "name": "COPRODUCT_DATASET",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ readonly batchNo: \"bom-coproduct-demo\"; readonly timestamp: \"2026-01-01T00:00:00.000Z\"; readonly orgId: \"org-x\"; readonly primaryKey: \"JOINT-MAIN\"; readonly coproductKey: \"JOINT-CO\"; readonly rawKey: \"JOINT-RAW\"; readonly consumerKey: \"JOINT-CONSUMER\"; readonly ids: { readonly primaryItemId: `${string}-${string}-${string}-${string}-${string}`; readonly primaryRevisionId: `${string}-${string}-${string}-${string}-${string}`; readonly producerHeaderId: `${string}-${string}-${string}-${string}-${string}`; readonly coproductItemId: `${string}-${string}-${string}-${string}-${string}`; readonly coproductRevisionId: `${string}-${string}-${string}-${string}-${string}`; readonly consumerItemId: `${string}-${string}-${string}-${string}-${string}`; readonly consumerRevisionId: `${string}-${string}-${string}-${string}-${string}`; readonly consumerHeaderId: `${string}-${string}-${string}-${string}-${string}`; }; }"
+        ]
       },
       {
         "name": "COPRODUCT_GOLDEN",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ readonly netCost: \"220\"; readonly primaryBatchCost: \"132\"; readonly primaryUnitCost: \"1.32\"; readonly coproductQty: \"50\"; readonly coproductBatchCost: \"88\"; readonly coproductUnitCost: \"1.76\"; readonly consumerBatchCost: \"17.6\"; }"
+        ]
       },
       {
         "name": "deterministicId",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(seed: string) => `${string}-${string}-${string}-${string}-${string}`"]
       },
       {
         "name": "goldenItemId",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(itemKey: string) => `${string}-${string}-${string}-${string}-${string}`"]
       },
       {
         "name": "goldenOccurrenceId",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(pathKey: string) => string"]
       },
       {
         "name": "GoldenPenetration",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "childPlanned: GoldenStepValue",
+          "converted: GoldenStepValue",
+          "itemKey: string",
+          "pathKey: string[]",
+          "source: \"override\" | \"revision\""
+        ]
       },
       {
         "name": "GoldenRequirement",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "itemKey: string",
+          "pathKey: string[]",
+          "qty: string",
+          "steps: { planned: GoldenStepValue; assemblyScrapped: GoldenStepValue; gross: GoldenStepValue; componentScrapped: GoldenStepValue; converted: GoldenStepValue; }",
+          "uom: string"
+        ]
       },
       {
         "name": "GoldenStepValue",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["uom: string", "value: string"]
       },
       {
         "name": "loadBomViewFixture",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(db: RxDB) => Promise<BomViewFixture>"]
       },
       {
         "name": "loadCoproductDataset",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "(adapter: BomLocalAdapter, options?: { itemExt?: Readonly<Record<string, unknown>> | undefined; }) => Promise<{ readonly primaryItemId: `${string}-${string}-${string}-${string}-${string}`; readonly primaryRevisionId: `${string}-${string}-${string}-${string}-${string}`; readonly producerHeaderId: `${string}-${string}-${string}-${string}-${string}`; readonly coproductItemId: `${string}-${string}-${string}-${string}-${string}`; readonly coproductRevisionId: `${string}-${string}-${string}-${string}-${string}`; readonly consumerItemId: `${string}-${string}-${string}-${string}-${string}`; readonly consumerRevisionId: `${string}-${string}-${string}-${string}-${string}`; readonly consumerHeaderId: `${string}-${string}-${string}-${string}-${string}`; }>"
+        ]
       },
       {
         "name": "loadScooterDataset",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter) => Promise<ScooterItemIds>"]
       },
       {
         "name": "loadScooterDatasetC",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, itemIds: ScooterItemIds) => Promise<void>"]
       },
       {
         "name": "loadScooterDatasetD",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, itemIds: ScooterItemIds) => Promise<void>"]
       },
       {
         "name": "loadScooterDatasetE",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, itemIds: ScooterItemIds) => Promise<void>"]
       },
       {
         "name": "loadScooterDatasetF",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(adapter: BomLocalAdapter, itemIds: ScooterItemIds) => Promise<void>"]
       },
       {
         "name": "reachDiamonds",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["(layers?: number) => Graph"]
       },
       {
         "name": "SCOOTER_DATASET",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["{ items: ScooterItemSpec[]; headers: ScooterHeaderSpec[]; }"]
       },
       {
         "name": "SCOOTER_DATASET_D",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ items: ScooterItemSpec[]; headers: (ScooterHeaderSpec & { bomType: \"ebom\" | \"mbom\"; })[]; pricePatches: { itemKey: string; unitPrice: string; priceUom?: string | undefined; }[]; creditPatches: { itemKey: string; creditPrice: string; }[]; routingPatches: { headerKey: string; workCenterCode: string; operations: { seq: number; runTime: string; setupTime?: string | undefined; fixedTime?: string | undefined; }[]; rate: string; rateUom: string; overheadRate: string; }[]; }"
+        ]
       },
       {
         "name": "SCOOTER_DATASET_E",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ items: ScooterItemSpec[]; pricePatches: { itemKey: string; unitPrice: string; priceUom: string; }[]; assembly: { ecnNo: string; effectiveFrom: string; lines: { lineNo: number; childKey: string; }[]; }; attrDefs: { code: string; dataType: \"boolean\" | \"date\" | \"number\" | \"string\"; required: boolean; enumValues: null | string[]; appliesTo: \"bom_header\" | \"bom_line_occurrence\" | \"item\"; }[]; extPatches: { itemKey: string; ext: Record<string, unknown>; }[]; configChars: { code: string; required: boolean; values: string[]; }[]; configConditions: { seed: string; expression: string; }[]; configConstraints: { code: string; kind: \"exclude\" | \"require\"; leftSeed: string; rightSeed: string; }[]; headers: { itemKey: string; occurrences: { childKey: string; qty?: string | undefined; effectiveFrom: string; unitFrom?: null | number | undefined; unitTo?: null | number | undefined; selectionConditionSeed?: string | undefined; }[]; }[]; }"
+        ]
       },
       {
         "name": "SCOOTER_DATASET_F",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ readonly installedAt: \"2026-10-16T00:00:00.000Z\"; readonly sourceOccurrenceSeed: \"occurrence:BATT:F:0\"; readonly nodes: readonly [{ readonly seed: \"instance:SC-100:SN-001\"; readonly itemKey: \"SC-100\"; readonly serialNumber: \"SN-001\"; readonly lotCode: null; readonly parentSeed: null; readonly sourceSeed: null; }, { readonly seed: \"instance:SC-100:SN-002\"; readonly itemKey: \"SC-100\"; readonly serialNumber: \"SN-002\"; readonly lotCode: null; readonly parentSeed: null; readonly sourceSeed: null; }, { readonly seed: \"instance:BATT:PACK-001\"; readonly itemKey: \"BATT\"; readonly serialNumber: \"PACK-001\"; readonly lotCode: \"PACK-LOT-A\"; readonly parentSeed: \"instance:SC-100:SN-001\"; readonly sourceSeed: \"occurrence:SC-100:A:3\"; }, { readonly seed: \"instance:BATT:PACK-002\"; readonly itemKey: \"BATT\"; readonly serialNumber: \"PACK-002\"; readonly lotCode: \"PACK-LOT-A\"; readonly parentSeed: \"instance:SC-100:SN-002\"; readonly sourceSeed: \"occurrence:SC-100:A:3\"; }, { readonly seed: \"instance:CELL:SN-002:F\"; readonly itemKey: \"CELL\"; readonly serialNumber: null; readonly lotCode: \"CELL-LOT-F\"; readonly parentSeed: \"instance:BATT:PACK-002\"; readonly sourceSeed: \"occurrence:BATT:F:0\"; }]; }"
+        ]
       },
       {
         "name": "SCOOTER_GOLDEN",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ context: { bomType: \"ebom\"; orgId: \"org-x\"; asOfDate: string; }; plannedQty: GoldenStepValue; rootKey: string; requirements: GoldenRequirement[]; penetrations: GoldenPenetration[]; }"
+        ]
       },
       {
         "name": "SCOOTER_SEED_BATCH_NO",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"scooter-seed-a\""]
       },
       {
         "name": "SCOOTER_SEED_ROW_COUNTS",
-        "kind": "value"
+        "kind": "value",
+        "signature": [
+          "{ readonly item: 40; readonly bomLineOccurrence: 43; readonly ecn: 4; readonly historyBatch: 4; readonly instanceNode: 5; }"
+        ]
       },
       {
         "name": "SCOOTER_SEED_TIMESTAMP",
-        "kind": "value"
+        "kind": "value",
+        "signature": ["\"2026-01-01T00:00:00.000Z\""]
       },
       {
         "name": "ScooterDesignatorSpec",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["designator: string", "id?: string | undefined"]
       },
       {
         "name": "ScooterHeaderSpec",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "assemblyScrap?: string | undefined",
+          "assemblyScrapConvention?: \"additive\" | \"yield\" | undefined",
+          "baseQty?: string | undefined",
+          "baseUom?: string | undefined",
+          "defaultPhantom?: boolean | undefined",
+          "effectiveFrom?: string | undefined",
+          "itemKey: string",
+          "occurrences: ScooterOccurrenceSpec[]",
+          "revisionNo?: string | undefined",
+          "routing?: { workCenterCode: string; operations: { seq: number; scrap?: string | undefined; convention?: \"additive\" | \"yield\" | undefined; }[]; allocations: { occurrenceIndex: number; operationSeq?: null | number | undefined; splits: { operationSeq: number; ratio: string; }[]; }[]; } | undefined",
+          "substituteGroups?: { code: string; strategy: \"manual\" | \"priority\" | \"proportional\"; allowMix?: boolean | undefined; members: { occurrenceIndex: number; role: \"primary\" | \"substitute\"; probability?: null | string | undefined; priority?: null | number | undefined; equivQty?: null | string | undefined; }[]; }[] | undefined"
+        ]
       },
       {
         "name": "ScooterItemIds",
-        "kind": "type"
+        "kind": "type",
+        "signature": ["= { [x: string]: string; }"]
       },
       {
         "name": "ScooterItemSpec",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "key: string",
+          "stockUom?: string | undefined",
+          "uomConversion?: null | string | undefined",
+          "uomDecimals?: number | undefined"
+        ]
       },
       {
         "name": "ScooterOccurrenceSpec",
-        "kind": "type"
+        "kind": "type",
+        "signature": [
+          "childKey: string",
+          "componentScrap?: string | undefined",
+          "componentScrapConvention?: \"additive\" | \"yield\" | undefined",
+          "componentScrapFixed?: string | undefined",
+          "designatorManaged?: boolean | undefined",
+          "designators?: ScooterDesignatorSpec[] | undefined",
+          "effectiveFrom?: string | undefined",
+          "effectiveTo?: null | string | undefined",
+          "flowDirection?: \"by_product\" | \"consume\" | \"scrap_out\" | undefined",
+          "isFixedQty?: boolean | undefined",
+          "operationSeq?: number | undefined",
+          "phantomOverride?: boolean | null | undefined",
+          "qty?: null | string | undefined",
+          "qtyFormula?: null | string | undefined",
+          "uom?: string | undefined",
+          "uomConversion?: null | string | undefined"
+        ]
       }
     ]
   }

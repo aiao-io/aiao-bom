@@ -94,6 +94,11 @@
       "plugin": "@nx/playwright/plugin"
     }
   ],
+  "pluginsConfig": {
+    "@nx/js": {
+      "projectsAffectedByDependencyUpdates": "auto"
+    }
+  },
   "release": {
     "projects": ["packages/*"],
     "releaseTag": {

@@ -332,12 +332,12 @@ test('roadmap 全景表成组列出故事时逐个核对状态，其他章节的
   assert.match(offenders[0], /US-001.*Backlog.*Done/);
 });
 
-test('死链与超出文件行数的 #L 锚点被抓出，合法锚点与 http 链接放行', async () => {
+test('死链与超出文件行数的 #L 锚点被抓出，合法锚点、http 链接与协议相对的 // 链接放行', async () => {
   await scaffold(dir);
   await writeFile(
     path.join(dir, 'requirements/stories/core/US-001-x.md'),
     story('US-001', 'Done') +
-      '[ok](../../../packages/x/src/a.ts#L2-L3) [far](../../../packages/x/src/a.ts#L9) [gone](../../../packages/x/src/nope.ts) [web](https://example.com/#L999)\n'
+      '[ok](../../../packages/x/src/a.ts#L2-L3) [far](../../../packages/x/src/a.ts#L9) [gone](../../../packages/x/src/nope.ts) [web](https://example.com/#L999) [proto](//example.com/x.md)\n'
   );
   const offenders = await checkLinks(dir);
   assert.equal(offenders.length, 2);

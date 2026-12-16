@@ -2,6 +2,7 @@ import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseDocument } from 'yaml';
+
 import {
   acIdsOf,
   checkLinks,
@@ -12,6 +13,7 @@ import {
   STATUS_EMOJI,
   SUMMARY_ROWS
 } from '../../../scripts/audit/requirements-consistency.mjs';
+import { findRxdbReferences } from './rxdb-links.mjs';
 
 const views = ['status-overview.md', 'roadmap.md', 'capability-matrix.md', 'verification-report.md'];
 const requiredFiles = [
@@ -23,10 +25,30 @@ const requiredFiles = [
   'epics/epic.template.md',
   'plans/README.md',
   'reviews/README.md',
-  'reviews/review.template.md',
   'code-scanning/README.md',
   'code-scanning/code-scanning.template.md',
   ...views
+];
+/**
+ * 仓库根 `requirements/` 是 BOM 四包的需求（US-507～US-525 与新的 PKG-US-XXX），与应用目录分开。
+ * 评审记录与模板全仓只在根目录一份（`requirements/reviews/`），应用目录不另放副本。
+ */
+const rootRequiredFiles = [
+  'README.md',
+  'CONVENTIONS.md',
+  'stories/story.template.md',
+  'epics/epic.template.md',
+  'plans/README.md',
+  'reviews/README.md',
+  'reviews/review.template.md'
+];
+/** 模板的 frontmatter id 必须保持占位符：模板既不能被就地写成真实故事，也不参与故事统计。 */
+const templatePlaceholders = [
+  ['app', 'stories/story.template.md', 'BOM-US-XXX'],
+  ['app', 'epics/epic.template.md', 'BOM-EPIC-XXX'],
+  ['root', 'stories/story.template.md', 'PKG-US-XXX'],
+  ['root', 'epics/epic.template.md', 'PKG-EPIC-XXX'],
+  ['root', 'reviews/review.template.md', 'RV-<uuid>']
 ];
 const ranges = { platform: [1, 99], analysis: [101, 199], production: [201, 299], data: [301, 399] };
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -227,17 +249,94 @@ async function mirroredPlatformIds(workspaceRoot, errors) {
 }
 
 async function checkCapabilities(stories, workspaceRoot, errors) {
-  const platformFiles = await markdownFiles(path.join(workspaceRoot, 'requirements/stories'));
+  const platformFiles = (await markdownFiles(path.join(workspaceRoot, 'requirements/stories'))).filter(
+    file => !file.endsWith('.template.md')
+  );
   const platformIds = new Set([
     ...(await Promise.all(platformFiles.map(async file => parseFrontmatter(await readFile(file, 'utf8'))?.id))),
     ...(await mirroredPlatformIds(workspaceRoot, errors))
   ]);
   for (const { file, fm } of stories) {
     const capabilities = Array.isArray(fm.capabilities) ? fm.capabilities : [];
-    const invalid = capabilities.filter(
-      id => typeof id !== 'string' || !/^rxdb:US-\d{3}$/.test(id) || !platformIds.has(id.slice(5))
-    );
+    // rxdb:US-XXX：随迁的 BOM 平台故事或 rxdb 镜像索引；PKG-US-XXX：本仓库根 requirements/ 的包故事。
+    const known = id =>
+      (/^rxdb:US-\d{3}$/.test(id) && platformIds.has(id.slice(5))) ||
+      (/^PKG-US-\d{3}$/.test(id) && platformIds.has(id));
+    const invalid = capabilities.filter(id => typeof id !== 'string' || !known(id));
     if (invalid.length) errors.push(`${file}: capabilities 无效或故事不存在: ${invalid.join(', ')}`);
+  }
+}
+
+/** 指向 aiao-io/rxdb 文件的绝对链接只能钉在这些登记过的提交上（相对仓库根）。 */
+export const RXDB_PINNED_COMMITS = 'requirements/external/rxdb-pinned-commits.json';
+/** 放行的页面写法，报错提示里列出。 */
+const RXDB_ALLOWED_PAGES =
+  '仓库根、pull/<N>（及 files / commits / checks）、issues/<N>、commit/<40 位 SHA>、actions/runs/<N>（及 job / attempts）';
+
+/** 一处 rxdb 引用的问题；没有问题时为 undefined。 */
+function rxdbReferenceProblem({ verdict, snippet }, { shas, template }) {
+  if (verdict.kind === 'dot') {
+    return `aiao-io/rxdb 链接里有 . 或 .. 路径段，会伪装成别的页面 → ${snippet}；去掉 . / .. 段，直接写目标路径`;
+  }
+  if (verdict.kind === 'unknown') {
+    const spacing =
+      verdict.nonAscii ? '；URL 后面紧跟的文字被读进了路径（GitHub 也会把它并进链接），在 URL 后加空格' : '';
+    return `无法识别的 aiao-io/rxdb 链接写法 → ${snippet}；文件引用写成 blob|tree|raw|blame/<登记的 40 位 SHA>/…，页面只放行${RXDB_ALLOWED_PAGES}${spacing}`;
+  }
+  if (verdict.kind !== 'file' || (template && verdict.placeholder)) return undefined;
+  if (!/^[0-9a-f]{40}$/.test(verdict.ref)) {
+    return `指向 aiao-io/rxdb 的文件引用没有钉 40 位提交 SHA → ${snippet}；改成 ${RXDB_PINNED_COMMITS} 里登记的提交`;
+  }
+  if (!shas.has(verdict.ref)) {
+    return `指向 aiao-io/rxdb 的文件引用钉的提交没有登记 → ${snippet}；把提交登记进 ${RXDB_PINNED_COMMITS}，或改用已登记的提交`;
+  }
+  return undefined;
+}
+
+/**
+ * 两处需求目录（含模板、frontmatter、代码块）里出现的每一处 `github.com/aiao-io/rxdb` 或
+ * `raw.githubusercontent.com/aiao-io/rxdb` 都检查，不论写法、也不论 GitHub 是否把它渲染成链接（扫描规则见
+ * rxdb-links.mjs）。文件引用必须钉登记过的 40 位 SHA（只有模板里 ref 可以写成 `<…>` / `XXX` 占位符）；放行页面按
+ * 白名单写死段数；点段与其它写法报错。报错带文件、行号、原文片段与修正提示。只校验钉的是哪个提交，不校验路径在
+ * 那个提交里是否存在（离线做不到；路径由写链接时核对）。
+ */
+async function checkRxdbLinks(appRoot, workspaceRoot, errors) {
+  let registered;
+  try {
+    registered = JSON.parse(await readFile(path.join(workspaceRoot, RXDB_PINNED_COMMITS), 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') errors.push(`${RXDB_PINNED_COMMITS}: 登记表不存在`);
+    else if (error instanceof SyntaxError) errors.push(`${RXDB_PINNED_COMMITS}: 不是合法 JSON（${error.message}）`);
+    else throw error;
+    return;
+  }
+  if (!Array.isArray(registered) || !registered.every(entry => /^[0-9a-f]{40}$/.test(entry?.sha))) {
+    errors.push(`${RXDB_PINNED_COMMITS}: 必须是 [{sha: 40 位提交, purpose}] 列表`);
+    return;
+  }
+  const shas = new Set(registered.map(entry => entry.sha));
+  const files = [
+    ...(await markdownFiles(path.join(appRoot, 'requirements'))),
+    ...(await markdownFiles(path.join(workspaceRoot, 'requirements')))
+  ];
+  for (const file of files) {
+    const rel = path.relative(workspaceRoot, file).split(path.sep).join('/');
+    const template = file.endsWith('.template.md');
+    for (const reference of findRxdbReferences(await readFile(file, 'utf8'))) {
+      const problem = rxdbReferenceProblem(reference, { shas, template });
+      if (problem) errors.push(`${rel}:${reference.line}: ${problem}`);
+    }
+  }
+}
+
+async function checkTemplates(appRoot, workspaceRoot, errors) {
+  for (const [where, file, placeholder] of templatePlaceholders) {
+    const absolute = path.join(where === 'app' ? appRoot : workspaceRoot, 'requirements', file);
+    const id = String(parseFrontmatter(await readFile(absolute, 'utf8'))?.id ?? '').replace(/^(['"])(.*)\1$/, '$2');
+    if (id !== placeholder)
+      errors.push(
+        `${path.relative(workspaceRoot, absolute).split(path.sep).join('/')}: 模板 id 必须是占位符 ${placeholder}`
+      );
   }
 }
 
@@ -296,7 +395,18 @@ export async function checkRequirements({
       }
     })
   );
+  await Promise.all(
+    rootRequiredFiles.map(async file => {
+      try {
+        await access(path.join(workspaceRoot, 'requirements', file));
+      } catch {
+        errors.push(`仓库根 requirements/${file}: 必需文件不存在`);
+      }
+    })
+  );
   if (errors.length) return { errors, counts };
+  await checkTemplates(appRoot, workspaceRoot, errors);
+  await checkRxdbLinks(appRoot, workspaceRoot, errors);
   const [stories, epics] = await Promise.all([
     documents(path.join(directory, 'stories'), errors, true),
     documents(path.join(directory, 'epics'), errors)

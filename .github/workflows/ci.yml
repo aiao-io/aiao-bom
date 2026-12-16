@@ -33,6 +33,24 @@ jobs:
       - uses: ./.github/actions/setup-workspace
         with:
           save-metadata-cache: 'true'
+      # 项目图建不起来就在这里失败，而不是让后面每个 nx 步骤各报一次。
+      - name: Validate Nx project graph
+        run: pnpm exec nx show projects
+      # 以下是从 aiao-io/rxdb 继承的通用门禁，脚本与单测在 scripts/（单测由 test job 的 scripts:test 跑）。
+      # 提交约定检查在单独的 pr-title.yml：它要在改标题（edited）时重跑，这里不能加 edited，理由见那边的注释。
+      # tag 可以被强推：.github 下全部 workflow 与复合 action 的第三方 action 必须钉 40 位 commit SHA。
+      - name: Third-party action pin gate
+        run: pnpm nx run scripts:action-pins --output-style=static
+      # pnpm patch 不随包发出：补丁不得覆盖四个发布包的运行时依赖，否则测试因补丁而绿、npm 用户拿到原包。
+      - name: Workspace patch gate
+        run: pnpm nx run scripts:workspace-patches --output-style=static
+      # 四个发布包的公共 API 与 requirements/api-baseline/ 一致：移除导出 / 改变种类是破坏性变化（提交标题要带 !），
+      # 新增导出要同 PR 更新基线（node scripts/audit/api-surface.mjs --update）。
+      - name: Public API surface gate
+        run: pnpm nx run scripts:api-surface --output-style=static
+      # 分支保护要求 gate 与 pr-title：新增 job 必须同时加进 gate.needs，pr-title.yml 的配置也一并核对。
+      - name: Required checks configuration
+        run: pnpm nx run scripts:ci-gate --output-style=static
       - name: Format
         run: pnpm nx format:check --all
       # 应用故事结构、派生视图、capabilities（本地平台故事 + rxdb 平台故事镜像索引）、
@@ -189,3 +207,31 @@ jobs:
           # playwright.cloudflare.config.mts 写 {projectRoot}/test-output/playwright-cloudflare/{output,report}
           path: apps/aiao-bom-e2e/test-output/playwright-cloudflare/**
           if-no-files-found: error
+
+  # 分支保护要把这个 gate 和 pr-title.yml 的 pr-title 两个检查都设为必需。needs 必须覆盖本 workflow 的全部 job
+  # （scripts:ci-gate 校验），always() 保证上游失败时它照样运行并失败；skipped 也算通过，只有带 job 级 if 的 job
+  # 才会被跳过（目前没有）。
+  gate:
+    name: gate
+    needs: [main, test, postgres, rxdb-story-index, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Assert all jobs green
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          node -e '
+            const needs = JSON.parse(process.env.NEEDS);
+            const failed = [];
+            for (const [job, { result }] of Object.entries(needs)) {
+              const ok = result === "success" || result === "skipped";
+              console.log(`  ${job.padEnd(20)} ${result}${ok ? "" : "  ⟵"}`);
+              if (!ok) failed.push(job);
+            }
+            if (failed.length) {
+              console.error(`❌ 未通过：${failed.join(", ")}`);
+              process.exit(1);
+            }
+          '

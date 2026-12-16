@@ -1,0 +1,12 @@
+{
+  "name": "@fixture/broken-source",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./gone": {
+      "import": "./dist/gone.js"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# CodeQL 配置（.github/workflows/codeql.yml 引用）。
+# examples/rxdb-dev-demos/ 是从 aiao-io/rxdb 迁来的演示存档，不在 workspace、构建与发布范围内，
+# 扫它只会产生没人处理的告警。
+paths-ignore:
+  - examples/rxdb-dev-demos
