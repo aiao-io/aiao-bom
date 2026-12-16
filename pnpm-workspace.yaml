@@ -21,6 +21,11 @@ gitShallowHosts:
 # overrides 只统一传递依赖的版本，不钉直接依赖：Dependabot 只改 package.json，被这里钉住的直接依赖升级会被钉回去
 # （见 .github/dependabot.yml）。typescript 例外：它带补丁，Dependabot 里 ignore，手工升级。
 overrides:
+  # rxdb 0.0.29 的可选 Vitest peer 写死了 4.1.11，仅对这批包采用修复后的 4.1 补丁。
+  '@aiao/rxdb@0.0.29>vitest': ~4.1.12
+  '@aiao/rxdb-adapter-sqlite-core@0.0.29>vitest': ~4.1.12
+  '@aiao/rxdb-devtools@0.0.29>vitest': ~4.1.12
+  '@aiao/rxdb-plugin-working-tree@0.0.29>vitest': ~4.1.12
   '@babel/core@7': ^7.29.7
   '@visactor/vtable>lodash': ^4.18.1
   brace-expansion@5: ^5.0.12
@@ -28,6 +33,11 @@ overrides:
   fast-uri@3: ^3.1.8
   follow-redirects: ^1.16.2
   geojson-flatten>minimist: ^1.2.8
+  # @vue/test-utils 的格式化工具仍依赖 glob 13 和 minimatch 10，这两条旧版本线没有安全修复。
+  'js-beautify@2.0.3>glob': 14.0.9
+  'editorconfig@3.0.2>minimatch': 11.0.13
+  # Nx 24.1.1 及其插件精确依赖 11.0.8，升级到修复缓存问题的补丁版本。
+  minimatch@11.0.8: 11.0.13
   # @visactor/vtable → @visactor/vrender-kits → roughjs / points-on-path 依赖 points-on-curve，roughjs 还直接导入
   # `points-on-curve/lib/curve-to-bezier.js` 子路径。rxdb 单仓为与 Plait 共用一版钉在 1.0.1；本仓库没有 Plait，
   # 保留这条只为不改动已经过测试与 e2e 验证的解析结果。

@@ -66,8 +66,8 @@
     "@aiao/rxdb-adapter-wa-sqlite": "0.0.29",
     "@aiao/rxdb-plugin-history": "0.0.29",
     "pg": "8.23.1",
-    "vite": "8.4.2",
-    "vitest": "4.1.11"
+    "vite": "8.4.4",
+    "vitest": "4.1.12"
   },
   "peerDependencies": {
     "@aiao/rxdb": "^0.0.29"
