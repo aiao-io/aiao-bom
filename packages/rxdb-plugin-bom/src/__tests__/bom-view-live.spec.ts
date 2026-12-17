@@ -1,6 +1,6 @@
 /** @fileoverview US-522 活视图真实存储验证：ECN、时点、新修订与数量额外依赖。 */
 
-import type { QueryManager } from '@aiao/rxdb';
+import type { QueryManager } from '@aiao/rx';
 import { describe, expect, it, vi } from 'vitest';
 import { BomEcn, BomHeader, BomItem, BomItemRevision, BomLine, BomLineOccurrence } from '../entities.js';
 import type { ExplosionResult } from '../quantity/explosion.js';
@@ -107,7 +107,7 @@ const input = (fixture: LiveFixture, asOfDate = EVALUATION_DATE) => ({
 const observe = (fixture: LiveFixture, asOfDate = EVALUATION_DATE) => {
   const values: LiveSnapshot[] = [];
   const errors: unknown[] = [];
-  const subscription = fixture.adapter.rxdb.bom.watchView(input(fixture, asOfDate)).subscribe({
+  const subscription = fixture.adapter.rx.bom.watchView(input(fixture, asOfDate)).subscribe({
     next: (value: LiveSnapshot) => values.push(value),
     error: (cause: unknown) => errors.push(cause)
   });
@@ -170,7 +170,7 @@ for (const backend of ['wa-sqlite', 'pglite'] as const) {
   describe(`BOM 活视图真实刷新 [${backend}]`, () => {
     it('活视图通过查询任务注册跨实体依赖，不启动变更日志轮询', async () => {
       await withFixture(backend, {}, async fixture => {
-        const repository = fixture.adapter.rxdb.entityManager.getRepository(BomHeader);
+        const repository = fixture.adapter.rx.entityManager.getRepository(BomHeader);
         const manager = Reflect.get(repository, 'queryManager') as QueryManager<typeof BomHeader>;
         const createTask = vi.spyOn(manager, 'createTask');
         const recorded = observe(fixture);

@@ -8,7 +8,7 @@ body:
       value: |
         Thanks for the report. Reproduction steps and environment details help us investigate quickly.
         Search [existing issues](https://github.com/aiao-io/aiao-bom/issues) before submitting to avoid duplicates.
-        Problems in `@aiao/rxdb` itself or its adapters belong in [aiao-io/rxdb](https://github.com/aiao-io/rxdb/issues).
+        Problems in `@aiao/rx` itself or its adapters belong in [aiao-io/rxdb](https://github.com/aiao-io/rxdb/issues).
 
   - type: dropdown
     id: package
@@ -51,7 +51,7 @@ body:
       description: Include package versions, runtime, framework and storage adapter.
       value: |
         - @aiao/rxdb-plugin-bom* version:
-        - @aiao/rxdb version:
+        - @aiao/rx version:
         - Framework (Angular/React/Vue and version):
         - Storage adapter (wa-sqlite / PGlite / PostgreSQL):
         - Runtime (browser / Node and version):

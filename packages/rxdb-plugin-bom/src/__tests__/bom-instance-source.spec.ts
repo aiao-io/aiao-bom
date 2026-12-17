@@ -2,7 +2,7 @@
  * @fileoverview US-523 AC#7：来源删除与 ECN 撤回、取消的双后端原子保护。
  */
 
-import { getEntityMetadata, type EntityType } from '@aiao/rxdb';
+import { getEntityMetadata, type EntityType } from '@aiao/rx';
 import { describe, expect, it } from 'vitest';
 import {
   BOM_ENTITIES,

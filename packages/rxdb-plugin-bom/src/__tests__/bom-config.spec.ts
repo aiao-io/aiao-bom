@@ -7,7 +7,7 @@
  * 由 resolveBom 接入选择条件后另行覆盖；本文件只测纯函数面。
  */
 
-import type { TransactionExecutor, TransactionFun } from '@aiao/rxdb';
+import type { TransactionExecutor, TransactionFun } from '@aiao/rx';
 import { describe, expect, it } from 'vitest';
 import {
   BomConfigChar,
@@ -675,7 +675,7 @@ describe('评审 P2-27 配置求值按读事务缓存组织级配置：配置表
       });
     return {
       name: adapter.name,
-      rxdb: adapter.rxdb,
+      rx: adapter.rx,
       rawQuery: (sql, params) => adapter.rawQuery(sql, params),
       transaction: <T extends TransactionFun>(fun: T, transactionLog?: boolean) =>
         adapter.transaction((executor => fun(counted(executor))) as T, transactionLog)

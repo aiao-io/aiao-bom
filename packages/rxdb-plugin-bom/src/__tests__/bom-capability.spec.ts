@@ -1,4 +1,4 @@
-import { RxDBAdapterPGlite } from '@aiao/rxdb-adapter-pglite';
+import { AiaoRxAdapterPGlite } from '@aiao/rx-adapter-pglite';
 import { LifecycleScope } from '@aiao/utils';
 import { reachSqlFor } from '../reach/reach-sql.js';
 import { bomSqlDialectFor } from '../resolve/bom-sql.js';
@@ -10,7 +10,7 @@ import { bomSqlDialectFor } from '../resolve/bom-sql.js';
  * AC#12：BOM 实体声明同步配置即拒绝（`BomSyncUnsupportedError`，点名实体）。
  */
 
-import { getEntityMetadata, RxDB, SyncType } from '@aiao/rxdb';
+import { AiaoRx, getEntityMetadata, SyncType } from '@aiao/rx';
 import { describe, expect, it, vi } from 'vitest';
 import { buildPgBomTriggerDdl, buildSqliteBomTriggerDdl } from '../backend/bom-trigger-ddl.js';
 import { BomItem, BomLineOccurrence } from '../entities.js';
@@ -61,16 +61,16 @@ describe('resolveBomBackend（AC#6）', () => {
   });
 
   it('适配器配置与活体实例不一致时在执行 DDL 前拒绝', async () => {
-    const db = new RxDB({
+    const db = new AiaoRx({
       dbName: 'bom-mismatch',
       entities: [],
       sync: { type: SyncType.None, local: { adapter: 'wa-sqlite' } }
     });
-    const adapter = new RxDBAdapterPGlite(db, { store: 'memory' });
+    const adapter = new AiaoRxAdapterPGlite(db, { store: 'memory' });
     const bootstrap = vi.spyOn(adapter, 'bootstrapTransaction');
     const local = vi
       .spyOn(db, 'localAdapterSync', 'get')
-      .mockReturnValue(adapter as unknown as RxDB['localAdapterSync']);
+      .mockReturnValue(adapter as unknown as AiaoRx['localAdapterSync']);
     const scope = new LifecycleScope('bom-mismatch');
     try {
       await expect(new RxDBPluginBom(db).install(scope)).rejects.toThrow(/配置适配器.*与实例不一致/);

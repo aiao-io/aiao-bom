@@ -14,7 +14,7 @@
  * 另给 AC#4 的 `unit_from ≤ unit_to` 单行 CHECK 表达式文本（US-030 阶段 A 的落点）。
  */
 
-import { EntityMetadata } from '@aiao/rxdb';
+import { EntityMetadata } from '@aiao/rx';
 
 // 触发器消息前缀：三维有效域重叠（归一入口在 types.normalizeBomError）。
 import { BomLineOccurrence } from '../entities.js';

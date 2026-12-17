@@ -1,4 +1,4 @@
-import type { UUID } from '@aiao/rxdb';
+import type { UUID } from '@aiao/rx';
 import { firstValueFrom } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { BomHeader, BomInstanceNode, BomItem, BomItemRevision, BomLine, BomLineDesignator } from '../src/entities.js';
@@ -15,7 +15,7 @@ for (const backend of ['wa-sqlite', 'pglite'] as const) {
   describe(`BOM 非拓扑更新零写入 [${backend}]`, () => {
     it('公式/工序/phantom/换算/位号/发布/安装事实均不重写可达性', async () => {
       await withReachFixture(backend, async fixture => {
-        const db = fixture.adapter.rxdb;
+        const db = fixture.adapter.rx;
         const occurrence = await fixture.add('A', 'B');
         await fixture.add('B', 'C');
         const before = await readReachRows(fixture.adapter);

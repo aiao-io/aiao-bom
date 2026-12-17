@@ -1,10 +1,10 @@
 import {
   getEntityMetadata,
+  type AiaoRx,
   type EntityType,
-  type RxDB,
   type TransactionExecutor,
   type TransactionFun
-} from '@aiao/rxdb';
+} from '@aiao/rx';
 import {
   BomEcn,
   BomError,
@@ -47,7 +47,7 @@ const { initDevTools, disconnectDevTools } = vi.hoisted(() => ({
   initDevTools: vi.fn(),
   disconnectDevTools: vi.fn()
 }));
-vi.mock('@aiao/rxdb-devtools', () => ({
+vi.mock('@aiao/rx-devtools', () => ({
   getDevToolsConnector: vi.fn(() => ({ init: initDevTools, disconnect: disconnectDevTools }))
 }));
 
@@ -1035,8 +1035,8 @@ describe('BomDemoService', () => {
 });
 
 describe('connectDevTools', () => {
-  it('把 RxDB 实例挂到 DevTools 连接器并传入实体元数据读取函数', async () => {
-    const instance = { rxdb: true } as unknown as RxDB;
+  it('把 AiaoRx 实例挂到 DevTools 连接器并传入实体元数据读取函数', async () => {
+    const instance = { rxdb: true } as unknown as AiaoRx;
 
     connectDevTools(instance);
 
@@ -1051,7 +1051,7 @@ describe('connectDevTools', () => {
     });
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     try {
-      connectDevTools({ rxdb: true } as unknown as RxDB);
+      connectDevTools({ rxdb: true } as unknown as AiaoRx);
 
       await vi.waitFor(() => expect(consoleError).toHaveBeenCalledWith(expect.any(String), failure));
     } finally {
@@ -1060,13 +1060,13 @@ describe('connectDevTools', () => {
   });
 
   it('重新准备案例换用新数据库时，连接器释放旧实例并能继续检查新数据', async () => {
-    const before = { rxdb: 'before-reset' } as unknown as RxDB;
-    const after = { rxdb: 'after-reset' } as unknown as RxDB;
-    let active: RxDB | undefined;
+    const before = { rxdb: 'before-reset' } as unknown as AiaoRx;
+    const after = { rxdb: 'after-reset' } as unknown as AiaoRx;
+    let active: AiaoRx | undefined;
     initDevTools.mockReset();
     disconnectDevTools.mockReset();
-    initDevTools.mockImplementation((instance: RxDB) => {
-      if (active && active !== instance) throw new Error('DevToolsConnector supports a single RxDB instance');
+    initDevTools.mockImplementation((instance: AiaoRx) => {
+      if (active && active !== instance) throw new Error('DevToolsConnector supports a single AiaoRx instance');
       active = instance;
     });
     disconnectDevTools.mockImplementation(() => {

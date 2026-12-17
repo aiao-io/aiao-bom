@@ -5,13 +5,13 @@ import { aiaoPeerDrift, testArtifacts, workspaceProtocolEdges } from './release-
 test('@aiao/* peer 必须是 ^<devDependencies 里的精确版本>，Dependabot 只升 devDependencies 时报出漂移', () => {
   const synced = {
     name: '@aiao/rxdb-plugin-bom-react',
-    peerDependencies: { '@aiao/rxdb': '^0.0.30', '@aiao/rxdb-plugin-bom': 'workspace:^', react: '^19.3.0' },
-    devDependencies: { '@aiao/rxdb': '0.0.30', '@aiao/rxdb-plugin-bom': 'workspace:*' }
+    peerDependencies: { '@aiao/rx': '^0.0.30', '@aiao/rxdb-plugin-bom': 'workspace:^', react: '^19.3.0' },
+    devDependencies: { '@aiao/rx': '0.0.30', '@aiao/rxdb-plugin-bom': 'workspace:*' }
   };
   assert.deepEqual(aiaoPeerDrift(synced), []);
-  const drifted = { ...synced, peerDependencies: { ...synced.peerDependencies, '@aiao/rxdb': '^0.0.29' } };
+  const drifted = { ...synced, peerDependencies: { ...synced.peerDependencies, '@aiao/rx': '^0.0.29' } };
   assert.deepEqual(aiaoPeerDrift(drifted), [
-    '@aiao/rxdb-plugin-bom-react: peerDependencies["@aiao/rxdb"] 是 ^0.0.29，应为 ^0.0.30（与 devDependencies 一致）'
+    '@aiao/rxdb-plugin-bom-react: peerDependencies["@aiao/rx"] 是 ^0.0.29，应为 ^0.0.30（与 devDependencies 一致）'
   ]);
   const undeclared = { name: 'x', peerDependencies: { '@aiao/utils': '^0.0.30' }, devDependencies: {} };
   assert.deepEqual(aiaoPeerDrift(undeclared), [

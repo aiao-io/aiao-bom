@@ -24,7 +24,7 @@ body:
       description: Include the package, framework, adapter, runtime, and versions.
       value: |
         - @aiao/rxdb-plugin-bom* version:
-        - @aiao/rxdb version:
+        - @aiao/rx version:
         - Framework (Angular/React/Vue and version):
         - Storage adapter:
         - Runtime (browser / Node):

@@ -1,4 +1,4 @@
-import type { TransactionExecutor } from '@aiao/rxdb';
+import type { TransactionExecutor } from '@aiao/rx';
 
 /** 一张表在目录中的列名与索引名；表不存在时两者皆空。 */
 export interface TableCatalog {

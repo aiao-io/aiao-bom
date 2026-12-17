@@ -4,10 +4,10 @@ Vue 的 BOM 活视图、路径树与发生项编辑器。数据库必须已安�
 
 ```vue
 <script lang="ts" setup>
-import type { RxDB } from '@aiao/rxdb';
+import type { AiaoRx } from '@aiao/rx';
 import { BomLineEditor, BomTree, useBomView, type BomViewInput } from '@aiao/rxdb-plugin-bom-vue';
 
-const props = defineProps<{ db: RxDB; input: BomViewInput }>();
+const props = defineProps<{ db: AiaoRx; input: BomViewInput }>();
 const { state, commands } = useBomView(
   () => props.db,
   () => props.input

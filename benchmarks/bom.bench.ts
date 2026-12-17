@@ -7,7 +7,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { cpus } from 'node:os';
 import { dirname, resolve } from 'node:path';
 
-import type { RxDB } from '@aiao/rxdb';
+import type { AiaoRx } from '@aiao/rx';
 import {
   BomHeader,
   BomInstanceNode,
@@ -81,7 +81,7 @@ const measure = async <T>(
   return measurement(name, budgetMs, samples);
 };
 
-const createDatabase = async (): Promise<RxDB> =>
+const createDatabase = async (): Promise<AiaoRx> =>
   (
     await createBomBenchmarkDatabase({
       prefix: 'bom-benchmark',
@@ -89,7 +89,7 @@ const createDatabase = async (): Promise<RxDB> =>
     })
   ).db;
 
-const seedReadFixture = async (rxdb: RxDB) => {
+const seedReadFixture = async (rxdb: AiaoRx) => {
   const parent = new BomItem();
   parent.itemNo = 'BENCH-PARENT';
   await parent.save();
@@ -148,14 +148,14 @@ const importPayload = (prefix: string, lines: number): Record<string, unknown>[]
   return records;
 };
 
-const assertImported = (result: Awaited<ReturnType<RxDB['bom']['importBomDraft']>>): void => {
+const assertImported = (result: Awaited<ReturnType<AiaoRx['bom']['importBomDraft']>>): void => {
   if (!result.committed || result.diagnostics.length > 0 || result.headerIds.length !== 1) {
     throw new Error(`BOM 导入基准失败：${JSON.stringify(result)}`);
   }
 };
 
 const measureInstances = async (
-  rxdb: RxDB,
+  rxdb: AiaoRx,
   fixture: Awaited<ReturnType<typeof seedReadFixture>>
 ): Promise<Measurement[]> => {
   const childRevisionId = crypto.randomUUID();
@@ -235,7 +235,7 @@ const assertViewSnapshot = (snapshot: BomViewSnapshot): void => {
   }
 };
 
-const measureViewWrites = async (rxdb: RxDB, fixture: Awaited<ReturnType<typeof loadBomViewFixture>>) => {
+const measureViewWrites = async (rxdb: AiaoRx, fixture: Awaited<ReturnType<typeof loadBomViewFixture>>) => {
   const input = fixture.inputFor('performance');
   const changes = new ReplaySubject<BomViewSnapshot>(1);
   const subscription = rxdb.bom.watchView(input).subscribe({

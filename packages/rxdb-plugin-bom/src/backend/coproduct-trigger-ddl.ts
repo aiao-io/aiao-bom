@@ -1,4 +1,4 @@
-import { EntityMetadata, type EntityType } from '@aiao/rxdb';
+import { EntityMetadata, type EntityType } from '@aiao/rx';
 import {
   BomEcn,
   BomHeader,

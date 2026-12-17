@@ -1,4 +1,4 @@
-import { Entity, EntityBase, PropertyType, SYSTEM_ENTITY_PERMISSIONS } from '@aiao/rxdb';
+import { Entity, EntityBase, PropertyType, SYSTEM_ENTITY_PERMISSIONS } from '@aiao/rx';
 import { BomHeader, BomItemRevision, BomLine, BomLineOccurrence } from '../entities.js';
 
 /** 物料并集图的源实体：判环与可达维护读取的四张表，缺任一张并集边集即为空。 */

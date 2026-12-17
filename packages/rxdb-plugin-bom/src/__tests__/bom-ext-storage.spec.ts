@@ -1,15 +1,15 @@
 import {
   advancedIndexesOf,
+  AiaoRxConstraintDriftError,
   compileAdvancedIndex,
   compileGeneratedColumn,
   generatedColumnsOf,
   getEntityMetadata,
   getEntityStorageMetadata,
-  RxDBConstraintDriftError,
   type EntityStorageOverride,
   type MigrationType,
   type TransactionExecutor
-} from '@aiao/rxdb';
+} from '@aiao/rx';
 import { describe, expect, it } from 'vitest';
 import { BOM_ENTITIES, BomItem } from '../entities.js';
 import { createBomExtStorage, createBomExtStorageMigration, type BomExtStorageOptions } from '../ext-storage.js';
@@ -187,7 +187,7 @@ for (const backend of ['wa-sqlite', 'pglite'] as const) {
       }
       await expect(
         createBomTestAdapter(backend, BOM_ENTITIES, { dbName, persistent: true, entityStorage: declarations })
-      ).rejects.toBeInstanceOf(RxDBConstraintDriftError);
+      ).rejects.toBeInstanceOf(AiaoRxConstraintDriftError);
       const migration = measureMigration(
         createBomExtStorageMigration('023-audited-storage', dialect, declarations),
         backend
@@ -260,7 +260,7 @@ for (const backend of ['wa-sqlite', 'pglite'] as const) {
         const watermarks = await introduced.transaction(
           executor =>
             executor.query(
-              `SELECT "name" FROM ${backend === 'pglite' ? '"rxdb"."rxdb_migration"' : '"rxdb$rxdb_migration"'} WHERE "name" = '023-introduce-storage'`
+              `SELECT "name" FROM ${backend === 'pglite' ? '"rx"."rx_migration"' : '"rx$rx_migration"'} WHERE "name" = '023-introduce-storage'`
             ),
           false
         );
@@ -351,8 +351,8 @@ for (const backend of ['wa-sqlite', 'pglite'] as const) {
           },
           (cause: unknown) => cause
         );
-        expect(failure).toBeInstanceOf(RxDBConstraintDriftError);
-        const drift = failure as RxDBConstraintDriftError;
+        expect(failure).toBeInstanceOf(AiaoRxConstraintDriftError);
+        const drift = failure as AiaoRxConstraintDriftError;
         expect({ missing: drift.missing, extra: drift.extra, changed: drift.changed }).toEqual({
           missing: [],
           extra: [],
@@ -403,7 +403,7 @@ for (const backend of ['wa-sqlite', 'pglite'] as const) {
         expect(String(failure)).toContain('rohs_status');
         const reopened = await createBomTestAdapter(backend, BOM_ENTITIES, { dbName, persistent: true });
         try {
-          const tableName = backend === 'pglite' ? '"rxdb"."rxdb_migration"' : '"rxdb$rxdb_migration"';
+          const tableName = backend === 'pglite' ? '"rx"."rx_migration"' : '"rx$rx_migration"';
           const watermarks = await reopened.transaction(
             executor => executor.query(`SELECT "name" FROM ${tableName} WHERE "name" = '023-audited-storage'`),
             false

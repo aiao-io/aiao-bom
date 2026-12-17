@@ -1,12 +1,12 @@
 import {
+  AiaoRx,
   getEntityMetadata,
-  RxDB,
   type EntityType,
   type TransactionExecutor,
   type TransactionFun,
   type UUID
-} from '@aiao/rxdb';
-import type { RxDBAdapterWaSqlite } from '@aiao/rxdb-adapter-wa-sqlite';
+} from '@aiao/rx';
+import type { AiaoRxAdapterWaSqlite } from '@aiao/rx-adapter-wa-sqlite';
 import {
   BomEcn,
   BomError,
@@ -64,7 +64,7 @@ import { materialChanges, type BomChangeReview } from './presentation/change-rev
 import { loadRequirementBasis } from './presentation/requirement-basis';
 
 /**
- * 把已连接的 RxDB 实例挂到 RxDB DevTools 连接器，供 DevTools 扩展检查。
+ * 把已连接的 AiaoRx 实例挂到 AiaoRx DevTools 连接器，供 DevTools 扩展检查。
  *
  * @remarks
  * 动态 `import()` 换的是初始 chunk 的体积：`project.json` 的 production budget 卡在
@@ -74,8 +74,8 @@ import { loadRequirementBasis } from './presentation/requirement-basis';
  *
  * 模块级导出是给单测留的直接打点口；生产路径只有 {@link BomDemoService} 的连接流程一处调用。
  */
-export const connectDevTools = (instance: RxDB): void => {
-  void import('@aiao/rxdb-devtools')
+export const connectDevTools = (instance: AiaoRx): void => {
+  void import('@aiao/rx-devtools')
     .then(({ getDevToolsConnector }) => {
       const connector = getDevToolsConnector();
       connector.disconnect();
@@ -110,7 +110,7 @@ const assertSeedRow = (rowsAffected: number, subject: string, seed: string): voi
 
 /** 经同一执行器建实体：演示写入要么整笔提交，要么随预期的拒绝整笔回滚。 */
 const executorCreate =
-  (executor: TransactionExecutor, rxdb: RxDB) =>
+  (executor: TransactionExecutor, rxdb: AiaoRx) =>
   <T extends EntityType>(Entity: T, fields: Partial<InstanceType<T>>): Promise<InstanceType<T>> =>
     executor.getRepository(Entity).create(Object.assign(rxdb.entityManager.instantiate(Entity), fields));
 
@@ -190,8 +190,8 @@ export class BomDemoService {
   readonly #operations = new Set<Promise<unknown>>();
   private readonly config = inject(BOM_WORKSPACE_CONFIG);
   private readonly databaseKey = `bom:active-database:${this.config.databaseName}`;
-  private rxdb?: RxDB;
-  private adapter?: RxDBAdapterWaSqlite;
+  private rxdb?: AiaoRx;
+  private adapter?: AiaoRxAdapterWaSqlite;
   /** 直连演示用的 draft 头（挂在 PCBA 的演示修订下，环演示边经它插入）。 */
   private demoHeaderId?: UUID;
   /** 进行中的连接（页面自动连接与手动重置共用一把互斥，防双实例）。 */
@@ -854,7 +854,7 @@ export class BomDemoService {
         const afterDate = afterDay.toISOString().slice(0, 10);
         const scoped: Parameters<typeof explodeBom>[0] = {
           name: adapter.name,
-          rxdb: adapter.rxdb,
+          rx: adapter.rx,
           rawQuery: (sql, params) => executor.query(sql, params),
           transaction: <T extends TransactionFun>(work: T) => executor.run(work) as Promise<Awaited<ReturnType<T>>>
         };
@@ -999,7 +999,7 @@ export class BomDemoService {
     });
   }
 
-  async #activateDatabase(name: string, database: RxDB, adapter: RxDBAdapterWaSqlite): Promise<void> {
+  async #activateDatabase(name: string, database: AiaoRx, adapter: AiaoRxAdapterWaSqlite): Promise<void> {
     const previous = { name: this.databaseName(), rxdb: this.rxdb, adapter: this.adapter };
     this.dataEpoch.update(value => value + 1);
     this.ready.set(false);
@@ -1069,7 +1069,7 @@ export class BomDemoService {
   }
 
   /** 演示 draft 头下的 managed 行 qty=100 + 39 个位号；已建过就不再写。 */
-  async #ensureDesignatorDraft(executor: TransactionExecutor, rxdb: RxDB, headerId: string): Promise<void> {
+  async #ensureDesignatorDraft(executor: TransactionExecutor, rxdb: AiaoRx, headerId: string): Promise<void> {
     const existing = await executor.getRepository(BomLine).find({
       where: {
         combinator: 'and',
@@ -1095,7 +1095,7 @@ export class BomDemoService {
     }
   }
 
-  async #writeSubstituteDemo(executor: TransactionExecutor, rxdb: RxDB): Promise<void> {
+  async #writeSubstituteDemo(executor: TransactionExecutor, rxdb: AiaoRx): Promise<void> {
     const create = executorCreate(executor, rxdb);
     // 演示头挂 COVER-ASSY 的新建 draft 修订（种子已发布头占着唯一键；成员行不构成自环）
     const revision = await create(BomItemRevision, { revisionNo: 'E', itemId: goldenItemId('COVER-ASSY') });
@@ -1125,7 +1125,12 @@ export class BomDemoService {
   }
 
   /** 现场 ECN 的全部写入走同一执行器；种子固定行必须恰好命中一行。 */
-  async #writeLiveEcn(executor: TransactionExecutor, rxdb: RxDB, ecnNo: string, effectiveFrom: Date): Promise<string> {
+  async #writeLiveEcn(
+    executor: TransactionExecutor,
+    rxdb: AiaoRx,
+    ecnNo: string,
+    effectiveFrom: Date
+  ): Promise<string> {
     const create = executorCreate(executor, rxdb);
     const ecn = await create(BomEcn, { ecnNo, effectiveDate: effectiveFrom });
     const closeSeed = async (seed: string): Promise<void> => {

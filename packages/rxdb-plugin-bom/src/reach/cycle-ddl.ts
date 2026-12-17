@@ -1,4 +1,4 @@
-import { getEntityMetadata } from '@aiao/rxdb';
+import { getEntityMetadata } from '@aiao/rx';
 import { BOM_CYCLE_DEPTH_LIMIT } from '../backend/constants.js';
 import { pgCreateTrigger, pgTriggerFunction, sqliteTrigger } from '../backend/ddl-kit.js';
 import { BomLineOccurrence } from '../entities.js';

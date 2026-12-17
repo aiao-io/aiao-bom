@@ -21,11 +21,11 @@ gitShallowHosts:
 # overrides 只统一传递依赖的版本，不钉直接依赖：Dependabot 只改 package.json，被这里钉住的直接依赖升级会被钉回去
 # （见 .github/dependabot.yml）。typescript 例外：它带补丁，Dependabot 里 ignore，手工升级。
 overrides:
-  # rxdb 0.0.29 的可选 Vitest peer 写死了 4.1.11，仅对这批包采用修复后的 4.1 补丁。
-  '@aiao/rxdb@0.0.29>vitest': ~4.1.12
-  '@aiao/rxdb-adapter-sqlite-core@0.0.29>vitest': ~4.1.12
-  '@aiao/rxdb-devtools@0.0.29>vitest': ~4.1.12
-  '@aiao/rxdb-plugin-working-tree@0.0.29>vitest': ~4.1.12
+  # @aiao/rx 0.0.30 的可选 Vitest peer 写死了 4.1.11，仅对这批包采用修复后的 4.1 补丁。
+  '@aiao/rx@0.0.30>vitest': ~4.1.12
+  '@aiao/rx-adapter-sqlite-core@0.0.30>vitest': ~4.1.12
+  '@aiao/rx-devtools@0.0.30>vitest': ~4.1.12
+  '@aiao/rx-plugin-working-tree@0.0.30>vitest': ~4.1.12
   '@babel/core@7': ^7.29.7
   '@visactor/vtable>lodash': ^4.18.1
   brace-expansion@5: ^5.0.12
@@ -56,5 +56,5 @@ overrides:
 patchedDependencies:
   typescript@6.0.3: patches/typescript@6.0.3.patch
 strictPeerDependencies: false
-# 已发布的 @aiao/rxdb-adapter-wa-sqlite 以 URL 依赖 wa-sqlite（rxdb 单仓里它是工作区包，不触发这条限制）。
+# 已发布的 @aiao/rx-adapter-wa-sqlite 以 URL 依赖 wa-sqlite（rxdb 单仓里它是工作区包，不触发这条限制）。
 blockExoticSubdeps: false

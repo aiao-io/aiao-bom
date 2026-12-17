@@ -1,8 +1,8 @@
 {
   "name": "@aiao/rxdb-plugin-bom-angular",
   "version": "0.0.29",
-  "description": "Angular bindings and components for the Aiao RxDB BOM plugin.",
-  "homepage": "https://rxdb.aiao.io/docs/plugins",
+  "description": "Angular bindings and components for the AiaoRX BOM plugin.",
+  "homepage": "https://rx.aiao.io/docs/plugins",
   "bugs": {
     "url": "https://github.com/aiao-io/aiao-bom/issues"
   },
@@ -22,13 +22,13 @@
   },
   "type": "module",
   "peerDependencies": {
-    "@aiao/rxdb": "^0.0.29",
+    "@aiao/rx": "^0.0.30",
     "@aiao/rxdb-plugin-bom": "workspace:^",
     "@angular/core": "^22.3.3",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@aiao/rxdb": "0.0.29",
+    "@aiao/rx": "0.0.30",
     "@aiao/rxdb-plugin-bom": "workspace:*",
     "@angular/common": "22.3.3",
     "@angular/compiler": "22.3.3",

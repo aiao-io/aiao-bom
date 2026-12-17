@@ -1,8 +1,8 @@
 {
   "name": "@aiao/rxdb-plugin-bom",
   "version": "0.0.29",
-  "description": "BOM (bill of materials) domain entities, write-protocol triggers and decimal quantity contract for Aiao RxDB.",
-  "homepage": "https://rxdb.aiao.io/docs/plugins",
+  "description": "BOM (bill of materials) domain entities, write-protocol triggers and decimal quantity contract for AiaoRX.",
+  "homepage": "https://rx.aiao.io/docs/plugins",
   "bugs": {
     "url": "https://github.com/aiao-io/aiao-bom/issues"
   },
@@ -57,19 +57,19 @@
     ]
   },
   "dependencies": {
-    "@aiao/utils": "^0.0.29",
+    "@aiao/utils": "^0.0.30",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@aiao/rxdb": "0.0.29",
-    "@aiao/rxdb-adapter-pglite": "0.0.29",
-    "@aiao/rxdb-adapter-wa-sqlite": "0.0.29",
-    "@aiao/rxdb-plugin-history": "0.0.29",
+    "@aiao/rx": "0.0.30",
+    "@aiao/rx-adapter-pglite": "0.0.30",
+    "@aiao/rx-adapter-wa-sqlite": "0.0.30",
+    "@aiao/rx-plugin-history": "0.0.30",
     "pg": "8.23.1",
     "vite": "8.4.4",
     "vitest": "4.1.12"
   },
   "peerDependencies": {
-    "@aiao/rxdb": "^0.0.29"
+    "@aiao/rx": "^0.0.30"
   }
 }

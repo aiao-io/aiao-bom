@@ -31,10 +31,10 @@ export default defineConfig(() => ({
     rolldownOptions: {
       checks: { pluginTimings: false },
       external: [
-        '@aiao/rxdb',
-        '@aiao/rxdb-adapter-sqlite-core',
-        '@aiao/rxdb-adapter-wa-sqlite',
-        '@aiao/rxdb-adapter-pglite',
+        '@aiao/rx',
+        '@aiao/rx-adapter-sqlite-core',
+        '@aiao/rx-adapter-wa-sqlite',
+        '@aiao/rx-adapter-pglite',
         'rxjs'
       ],
       input: {
@@ -64,10 +64,10 @@ export default defineConfig(() => ({
   optimizeDeps: {
     include: ['fastest-levenshtein', 'ms', 'uuid', '@electric-sql/pglite', '@electric-sql/pglite/contrib/btree_gist'],
     exclude: [
-      '@aiao/rxdb',
+      '@aiao/rx',
       '@aiao/utils',
-      '@aiao/rxdb-adapter-wa-sqlite',
-      '@aiao/rxdb-adapter-pglite',
+      '@aiao/rx-adapter-wa-sqlite',
+      '@aiao/rx-adapter-pglite',
       'comlink',
       'rxjs',
       'wa-sqlite',

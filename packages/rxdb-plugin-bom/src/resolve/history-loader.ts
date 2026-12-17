@@ -9,7 +9,7 @@
  * （扩展属性、选择条件所属组织、批次集合、序列边界、公式语法），读取在本事务内。
  */
 
-import { getEntityMetadata, type EntityType } from '@aiao/rxdb';
+import { getEntityMetadata, type EntityType } from '@aiao/rx';
 import {
   BomEcn,
   BomHeader,
@@ -277,7 +277,7 @@ const occurrenceEntity = (construct: Construct, lineId: string, input: HistoryOc
 export const loadHistory = async (adapter: BomLocalAdapter, batch: HistoryBatchInput): Promise<void> => {
   await adapter.transaction(async executor => {
     // 多实例下 new Entity() 无法判目标库：经 entityManager.instantiate 构造（缺省时退化 new）
-    const factory: BomEntityFactory | undefined = adapter.rxdb?.entityManager;
+    const factory: BomEntityFactory | undefined = adapter.rx?.entityManager;
     const construct: Construct = (EntityType, initData) =>
       factory ?
         factory.instantiate(EntityType, initData)
@@ -286,7 +286,7 @@ export const loadHistory = async (adapter: BomLocalAdapter, batch: HistoryBatchI
     const validation: BomWriteValidationContext = {
       query: executor.query.bind(executor),
       dialect: bomSqlDialectFor(adapter.name),
-      rxdb: adapter.rxdb,
+      rxdb: adapter.rx,
       attrDefs: new Map()
     };
     const createValidated = async <T extends EntityType>(EntityType: T, entity: InstanceType<T>): Promise<void> => {

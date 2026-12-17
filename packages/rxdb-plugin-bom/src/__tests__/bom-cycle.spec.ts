@@ -5,7 +5,7 @@
  * 跨类型 / 跨组织放行、草稿头反向边拒绝、union_only 标记。
  */
 
-import { getEntityMetadata } from '@aiao/rxdb';
+import { getEntityMetadata } from '@aiao/rx';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildPgBomTriggerDdl, buildSqliteBomTriggerDdl } from '../backend/bom-trigger-ddl.js';
 import { BOM_ENTITIES, BomHeader, BomItem, BomLine, BomLineOccurrence } from '../entities.js';

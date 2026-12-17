@@ -1,4 +1,4 @@
-import { getEntityMetadata } from '@aiao/rxdb';
+import { getEntityMetadata } from '@aiao/rx';
 import { buildPgStructuralDdl } from '../backend/structural-trigger-ddl.js';
 import { BomHeader, BomItemRevision, BomLine, BomLineOccurrence } from '../entities.js';
 import { buildReachCycleDdl } from './cycle-ddl.js';

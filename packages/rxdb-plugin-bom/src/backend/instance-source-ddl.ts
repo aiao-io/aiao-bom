@@ -2,7 +2,7 @@
  * @fileoverview 实例来源保护：直接删发生项与 ECN 撤回、取消都必须保留引用历史。
  */
 
-import type { EntityMetadata } from '@aiao/rxdb';
+import type { EntityMetadata } from '@aiao/rx';
 import { BomEcn, BomInstanceNode, BomLineOccurrence } from '../entities.js';
 import { BOM_INSTANCE_PREFIX } from '../types.js';
 import {

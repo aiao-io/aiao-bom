@@ -1,9 +1,9 @@
-import { RxDB, SyncType, type AdapterRepositoryConstructor } from '@aiao/rxdb';
-import { PGliteRepository, RxDBAdapterPGlite } from '@aiao/rxdb-adapter-pglite';
+import { AiaoRx, SyncType, type AdapterRepositoryConstructor } from '@aiao/rx';
+import { AiaoRxAdapterPGlite, PGliteRepository } from '@aiao/rx-adapter-pglite';
 import { BOM_ENTITIES, RxDBPluginBom, rxDBPluginBom } from '@aiao/rxdb-plugin-bom';
 
 export const createBomBenchmarkDatabase = async (options: { prefix: string; userId?: string; legacy?: boolean }) => {
-  const db = new RxDB({
+  const db = new AiaoRx({
     dbName: `${options.prefix}-${crypto.randomUUID()}`,
     ...(options.userId === undefined ? {} : { context: { userId: options.userId } }),
     entities: [...BOM_ENTITIES],
@@ -11,9 +11,9 @@ export const createBomBenchmarkDatabase = async (options: { prefix: string; user
   });
   const legacySystem = options.legacy ? new RxDBPluginBom(db).system : undefined;
   if (!options.legacy) db.use(rxDBPluginBom);
-  const adapter = new RxDBAdapterPGlite(db, {
+  const adapter = new AiaoRxAdapterPGlite(db, {
     store: 'memory',
-    repositories: { BomRepository: PGliteRepository as unknown as AdapterRepositoryConstructor<RxDBAdapterPGlite> }
+    repositories: { BomRepository: PGliteRepository as unknown as AdapterRepositoryConstructor<AiaoRxAdapterPGlite> }
   });
   db.adapter('pglite', () => adapter);
   await db.connect('pglite');

@@ -6,7 +6,7 @@
  * （本步只有阶段 A 的层），不受新层影响的路径各阶段值逐位相同。
  */
 
-import type { UUID } from '@aiao/rxdb';
+import type { UUID } from '@aiao/rx';
 import { deterministicId } from './scooter-dataset.js';
 
 /** 一步中间量（手写）。 */
