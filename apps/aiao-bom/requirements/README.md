@@ -2,7 +2,7 @@
 
 Aiao BOM 是制造工程师的本地 BOM 工作台。当前范围为单人浏览器工作区、结构表与 3D 联动、结构与成本分析、生产改版核对、数据导入导出和实例追溯。SC-100 与联产数据用于可复现验收；真实企业数据、Cloudflare 静态发布与正式发行分别验收。
 
-story YAML `status` 是唯一状态真相源，应用统计独立于仓库根 [requirements/](../../../requirements/README.md)。仓库根维护四个发布包（`@aiao/rxdb-plugin-bom` 及三框架绑定）的领域能力需求；应用通过 `capabilities: [rxdb:US-525]` 或 `capabilities: [PKG-US-XXX]` 引用，应用内的关闭前置通过 `dependsOn` 引用。
+story YAML `status` 是唯一状态真相源，应用统计独立于仓库根 [requirements/](../../../requirements/README.md)。仓库根维护四个发布包（`@aiao/rxdb-plugin-bom` 及三框架绑定）的领域能力需求；应用通过 `capabilities: [rx:US-525]` 或 `capabilities: [PKG-US-XXX]` 引用，应用内的关闭前置通过 `dependsOn` 引用。
 
 | 文件                                             | 用途                                                   |
 | ------------------------------------------------ | ------------------------------------------------------ |

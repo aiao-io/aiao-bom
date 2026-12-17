@@ -20,7 +20,7 @@
 | `bindings/` | Angular / React / Vue 绑定的组件、组合式 API 与三框架对称 | PKG-US-101~199 |
 | `release/`  | 发布、兼容性、迁移与发布产物（体积、exports、peer 范围）  | PKG-US-201~299 |
 
-故事 frontmatter 的 `capabilities` 写依赖的 rxdb 平台能力（`rxdb:US-XXX`，对照 [rxdb 平台故事镜像索引](external/rxdb-platform-stories.json)），`dependsOn` 写本目录内的前置故事；平台状态不作为包故事硬依赖的关闭状态。
+故事 frontmatter 的 `capabilities` 写依赖的 AiaoRX 平台能力（`rx:US-XXX`，对照 aiao-io/aiao 的[平台故事镜像索引](external/rx-platform-stories.json)），`dependsOn` 写本目录内的前置故事；平台状态不作为包故事硬依赖的关闭状态。
 
 ## 包需求的额外规则
 

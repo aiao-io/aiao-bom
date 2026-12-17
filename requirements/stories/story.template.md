@@ -8,7 +8,7 @@ created: 2026-12-15
 updated: 2026-12-15
 tags: []
 dependsOn: [] # 本目录内的前置故事（PKG-US-XXX 或随迁的 US-5XX）
-capabilities: [] # 依赖的 rxdb 平台能力，形如 rxdb:US-030（对照 external/rxdb-platform-stories.json）
+capabilities: [] # 依赖的 AiaoRX 平台能力，形如 rx:US-030（对照 external/rx-platform-stories.json）
 # 仅登记已明确移出当前承诺范围的候选数字 AC：
 # candidate_acs: [5]
 # 仅当本 story 承接来自其他 story 的延期 AC 时使用：

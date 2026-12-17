@@ -24,7 +24,7 @@
 | `production/` | 生产改版核对、交接摘要与真实业务试用 | BOM-US-201~299 |
 | `data/`       | 导入导出、草稿恢复和实例事实         | BOM-US-301~399 |
 
-`dependsOn` 必须是本应用 story ID 列表；`capabilities` 引用包与平台能力：`rxdb:US-XXX`（仓库根随迁的 BOM 平台故事 US-507～US-525，或 [rxdb 平台故事镜像索引](../../../requirements/external/rxdb-platform-stories.json) 里的故事）或 `PKG-US-XXX`（仓库根新增的包故事）。两个字段均必填，允许空列表。包或平台状态不作为应用硬依赖的关闭状态。
+`dependsOn` 必须是本应用 story ID 列表；`capabilities` 引用包与平台能力：`rx:US-XXX`（仓库根随迁的 BOM 平台故事 US-507～US-525，或 aiao-io/aiao 的[平台故事镜像索引](../../../requirements/external/rx-platform-stories.json) 里的故事）或 `PKG-US-XXX`（仓库根新增的包故事）。两个字段均必填，允许空列表。包或平台状态不作为应用硬依赖的关闭状态。
 
 ## 命名规范
 

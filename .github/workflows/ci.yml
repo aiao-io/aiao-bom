@@ -53,7 +53,7 @@ jobs:
         run: pnpm nx run scripts:ci-gate --output-style=static
       - name: Format
         run: pnpm nx format:check --all
-      # 应用故事结构、派生视图、capabilities（本地平台故事 + rxdb 平台故事镜像索引）、
+      # 应用故事结构、派生视图、capabilities（本地平台故事 + aiao-io/aiao 平台故事镜像索引）、
       # 应用与仓库根 requirements/ 的链接。
       - name: Aiao BOM requirements gate
         run: pnpm nx run-many -p aiao-bom -t requirements-check requirements-test --parallel=1 --output-style=static
@@ -129,24 +129,25 @@ jobs:
       - name: Test against PostgreSQL
         run: pnpm nx run rxdb-plugin-bom:test-pg --output-style=static
 
-  rxdb-story-index:
-    name: rxdb platform story index
+  rx-story-index:
+    name: rx platform story index
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # requirements/external/rxdb-platform-stories.json 冻结在这个 rxdb 提交；改 SHA 必须同时重新生成索引。
-      RXDB_SHA: 3e75ddd35af44a056dc4794555642fde17c15e35
+      # requirements/external/rx-platform-stories.json 冻结在 aiao-io/aiao 的这个提交（v0.0.30）；
+      # 改 SHA 必须同时重新生成索引。
+      PLATFORM_SHA: 555ccb5a68171c8db7c1cc2ae2eb78eb41c8a996
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-      # aiao-io/rxdb 是公开仓库。只取固定提交的 requirements/stories，其余文件不下载。
+      # aiao-io/aiao 是公开仓库。只取固定提交的 requirements/stories，其余文件不下载。
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: aiao-io/rxdb
-          ref: ${{ env.RXDB_SHA }}
-          path: .rxdb-src
+          repository: aiao-io/aiao
+          ref: ${{ env.PLATFORM_SHA }}
+          path: .aiao-src
           fetch-depth: 1
           filter: blob:none
           sparse-checkout: requirements/stories
@@ -154,7 +155,7 @@ jobs:
       # 生成脚本只依赖 node 内置模块，不需要安装依赖。
       - name: Regenerate the index and check for drift
         run: |
-          node scripts/audit/rxdb-platform-stories.mjs --rxdb .rxdb-src --ref "$RXDB_SHA"
+          node scripts/audit/rx-platform-stories.mjs --platform .aiao-src --ref "$PLATFORM_SHA"
           git diff --exit-code --stat -- requirements/external
 
   e2e:
@@ -213,7 +214,7 @@ jobs:
   # 才会被跳过（目前没有）。
   gate:
     name: gate
-    needs: [main, test, postgres, rxdb-story-index, e2e]
+    needs: [main, test, postgres, rx-story-index, e2e]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

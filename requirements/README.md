@@ -9,19 +9,19 @@
 | 本目录 `requirements/`                                                 | 发布包的领域能力与公共 API：实体与约束、解析 / 展开 / 卷算、三框架绑定、发布与兼容 | `US-507`～`US-525`（随迁）、`PKG-US-XXX` |
 | [apps/aiao-bom/requirements/](../apps/aiao-bom/requirements/README.md) | BOM 工作台应用的产品需求：页面、工作区、导入导出、部署与真实数据验收               | `BOM-US-XXX`                             |
 
-应用故事用 frontmatter `capabilities` 引用本目录的故事（`rxdb:US-507` 或 `PKG-US-XXX`）；包故事 Done 不代表应用已接线或验收，应用侧仍要自己的证据。评审记录与 CodeQL 告警按仓库统一管理：评审在本目录 [reviews/](reviews/README.md)，CodeQL 工作集在 [apps/aiao-bom/requirements/code-scanning/](../apps/aiao-bom/requirements/code-scanning/README.md)。
+应用故事用 frontmatter `capabilities` 引用本目录的故事（`rx:US-507` 或 `PKG-US-XXX`）；包故事 Done 不代表应用已接线或验收，应用侧仍要自己的证据。评审记录与 CodeQL 告警按仓库统一管理：评审在本目录 [reviews/](reviews/README.md)，CodeQL 工作集在 [apps/aiao-bom/requirements/code-scanning/](../apps/aiao-bom/requirements/code-scanning/README.md)。
 
 ## 目录
 
-| 路径                                                                       | 回答的问题                                                                                                 |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [CONVENTIONS.md](CONVENTIONS.md)                                           | 包需求的增量约定：编号、领域分段、提交关联、API 基线与三框架对称                                           |
-| [epics/](epics/)                                                           | 史诗：随迁的 [epic-009](epics/epic-009-bom-domain-model.md) 与新的 `PKG-EPIC-XXX`（含 `epic.template.md`） |
-| [stories/](stories/)                                                       | 用户故事，**状态真相源**是各故事的 YAML `status`（含 `story.template.md`）                                 |
-| [api-baseline/](api-baseline/)                                             | 四包公共 API 的基线快照，公共 API 变化时同一 PR 更新                                                       |
-| [external/rxdb-platform-stories.json](external/rxdb-platform-stories.json) | 留在 aiao-io/rxdb 的平台故事镜像索引，`capabilities: [rxdb:US-XXX]` 对照它校验                             |
-| [plans/](plans/README.md)                                                  | 包的实施计划与验收记录（不是 story，不参与状态统计）；speckit 规格在仓库根 `specs/`                        |
-| [reviews/](reviews/README.md)                                              | 全仓评审记录（所有 Nx 项目，含应用）与评审模板                                                             |
+| 路径                                                                   | 回答的问题                                                                                                           |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [CONVENTIONS.md](CONVENTIONS.md)                                       | 包需求的增量约定：编号、领域分段、提交关联、API 基线与三框架对称                                                     |
+| [epics/](epics/)                                                       | 史诗：随迁的 [epic-009](epics/epic-009-bom-domain-model.md) 与新的 `PKG-EPIC-XXX`（含 `epic.template.md`）           |
+| [stories/](stories/)                                                   | 用户故事，**状态真相源**是各故事的 YAML `status`（含 `story.template.md`）                                           |
+| [api-baseline/](api-baseline/)                                         | 四包公共 API 的基线快照，公共 API 变化时同一 PR 更新                                                                 |
+| [external/rx-platform-stories.json](external/rx-platform-stories.json) | aiao-io/aiao（AiaoRX 平台，0.0.30 起由 aiao-io/rxdb 迁入）的平台故事镜像索引，`capabilities: [rx:US-XXX]` 对照它校验 |
+| [plans/](plans/README.md)                                              | 包的实施计划与验收记录（不是 story，不参与状态统计）；speckit 规格在仓库根 `specs/`                                  |
+| [reviews/](reviews/README.md)                                          | 全仓评审记录（所有 Nx 项目，含应用）与评审模板                                                                       |
 
 本目录没有 `status-overview.md` 等派生视图：随迁的 US-507～US-525 已全部关闭在 epic-009 下，新故事少时直接读各故事的 YAML。故事数量增长到需要汇总时，按 rxdb 的[需求约定](https://github.com/aiao-io/rxdb/blob/bc30421ef23bed54ea596377141a8b91e7f42eb6/requirements/CONVENTIONS.md#派生视图由脚本生成)补派生视图并接进门禁。
 

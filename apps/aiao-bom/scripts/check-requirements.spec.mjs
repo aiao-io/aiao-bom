@@ -16,7 +16,7 @@ created: 2026-11-06
 updated: 2026-11-06
 tags: [bom]
 dependsOn: []
-capabilities: [rxdb:US-525]
+capabilities: [rx:US-525]
 ${extra}---
 # 生产核对
 
@@ -50,7 +50,7 @@ async function fixture(t) {
   const files = {
     'requirements/stories/domain/US-525-x.md': '---\nid: US-525\nstatus: Done\n---\n',
     // 门禁要求镜像索引必须存在；fixture 显式给一份不含 US-525 的索引，本地故事仍是 US-525 的来源。
-    'requirements/external/rxdb-platform-stories.json': JSON.stringify([
+    'requirements/external/rx-platform-stories.json': JSON.stringify([
       { id: 'US-001', title: '定义数据模型', path: 'requirements/stories/core/US-001-x.md', url: 'https://x' }
     ]),
     // 指向 aiao-io/rxdb 的绝对链接只能钉在这里登记的提交上。
@@ -190,46 +190,46 @@ test('硬依赖环必须拒绝', async t => {
 
 test('capabilities 校验平台命名空间与真实故事', async t => {
   const f = await fixture(t);
-  for (const value of ['[US-525]', '[rxdb:US-9999]']) {
-    await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', value));
+  for (const value of ['[US-525]', '[rx:US-9999]', '[rxdb:US-525]']) {
+    await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', value));
     assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities/);
   }
 });
 
-test('capabilities 也认 rxdb 平台故事镜像索引里的故事', async t => {
+test('capabilities 也认平台故事镜像索引里的故事', async t => {
   const f = await fixture(t);
   const index = [
     { id: 'US-030', title: '声明式存储约束', path: 'requirements/stories/core/US-030-x.md', url: 'https://x' }
   ];
-  await f.put('requirements/external/rxdb-platform-stories.json', JSON.stringify(index));
-  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[rxdb:US-525, rxdb:US-030]'));
+  await f.put('requirements/external/rx-platform-stories.json', JSON.stringify(index));
+  await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', '[rx:US-525, rx:US-030]'));
   assert.deepEqual((await checkRequirements(f)).errors, []);
-  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[rxdb:US-031]'));
-  assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: rxdb:US-031/);
+  await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', '[rx:US-031]'));
+  assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: rx:US-031/);
 });
 
 test('rxdb 平台故事镜像索引缺失时明确报错，不当成空集', async t => {
   const f = await fixture(t);
-  await rm(path.join(f.workspaceRoot, 'requirements/external/rxdb-platform-stories.json'));
+  await rm(path.join(f.workspaceRoot, 'requirements/external/rx-platform-stories.json'));
   assert.match(
     (await checkRequirements(f)).errors.join('\n'),
-    /requirements\/external\/rxdb-platform-stories\.json: 镜像索引不存在/
+    /requirements\/external\/rx-platform-stories\.json: 镜像索引不存在/
   );
 });
 
 test('rxdb 平台故事镜像索引不是合法 JSON 时报一条带文件名的错误', async t => {
   const f = await fixture(t);
-  await f.put('requirements/external/rxdb-platform-stories.json', '[{"id":"US-030",');
+  await f.put('requirements/external/rx-platform-stories.json', '[{"id":"US-030",');
   assert.match(
     (await checkRequirements(f)).errors.join('\n'),
-    /requirements\/external\/rxdb-platform-stories\.json: 不是合法 JSON/
+    /requirements\/external\/rx-platform-stories\.json: 不是合法 JSON/
   );
 });
 
 test('rxdb 平台故事镜像索引格式错误时阻断', async t => {
   const f = await fixture(t);
-  await f.put('requirements/external/rxdb-platform-stories.json', '{"id":"US-030"}');
-  assert.match((await checkRequirements(f)).errors.join('\n'), /rxdb-platform-stories\.json/);
+  await f.put('requirements/external/rx-platform-stories.json', '{"id":"US-030"}');
+  assert.match((await checkRequirements(f)).errors.join('\n'), /rx-platform-stories\.json/);
 });
 
 test('所属 epic 必须存在，Done epic 不得包含未关闭故事', async t => {
@@ -324,11 +324,11 @@ test('模板的 frontmatter id 必须保持占位符，不能在模板里写成�
 test('capabilities 认仓库根的包故事 PKG-US-XXX，但模板本身不算故事', async t => {
   const f = await fixture(t);
   await f.put('requirements/stories/domain/PKG-US-001-x.md', '---\nid: PKG-US-001\nstatus: Backlog\n---\n');
-  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[rxdb:US-525, PKG-US-001]'));
+  await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', '[rx:US-525, PKG-US-001]'));
   assert.deepEqual((await checkRequirements(f)).errors, []);
-  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[PKG-US-XXX]'));
+  await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', '[PKG-US-XXX]'));
   assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: PKG-US-XXX/);
-  await f.put(appStory, story('BOM-US-001').replace('[rxdb:US-525]', '[PKG-US-002]'));
+  await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', '[PKG-US-002]'));
   assert.match((await checkRequirements(f)).errors.join('\n'), /capabilities 无效或故事不存在: PKG-US-002/);
 });
 
