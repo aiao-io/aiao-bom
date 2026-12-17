@@ -1,4 +1,4 @@
-import type { TransactionExecutor, TransactionFun } from '@aiao/rxdb';
+import type { TransactionExecutor, TransactionFun } from '@aiao/rx';
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { BomLocalAdapter } from '../src/resolve/bom-adapter.js';

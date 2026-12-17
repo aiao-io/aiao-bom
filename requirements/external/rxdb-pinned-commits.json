@@ -1,7 +1,7 @@
 [
   {
     "sha": "3e75ddd35af44a056dc4794555642fde17c15e35",
-    "purpose": "rxdb 发布 0.0.29 的提交，BOM 从这里拆出：随迁故事与 specs 的跨仓库链接、平台故事镜像索引"
+    "purpose": "rxdb 发布 0.0.29 的提交，BOM 从这里拆出：随迁故事与 specs 的跨仓库链接（平台故事镜像索引 0.0.30 起改从 aiao-io/aiao 生成，见 rx-platform-stories.json）"
   },
   {
     "sha": "bc30421ef23bed54ea596377141a8b91e7f42eb6",

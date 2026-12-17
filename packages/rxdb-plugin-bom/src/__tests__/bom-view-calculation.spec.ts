@@ -1,4 +1,4 @@
-import { RxDB, SyncType } from '@aiao/rxdb';
+import { AiaoRx, SyncType } from '@aiao/rx';
 import { BehaviorSubject } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { rxDBPluginBom } from '../plugin.js';
@@ -52,7 +52,7 @@ const snapshot: BomViewSnapshot = {
   items: [{ id: 'root', itemNo: 'ROOT', description: null }],
   refreshing: false
 };
-const db = new RxDB({ dbName: 'view-calculation', entities: [], sync: { type: SyncType.None } });
+const db = new AiaoRx({ dbName: 'view-calculation', entities: [], sync: { type: SyncType.None } });
 db.use(rxDBPluginBom);
 
 beforeEach(() => {

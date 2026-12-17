@@ -12,7 +12,7 @@ import {
   quoteSqlIdentifier,
   type EntityMetadata,
   type EntityType
-} from '@aiao/rxdb';
+} from '@aiao/rx';
 
 /** SQLite 物理表名：`namespace$tableName`（与 sqlite-core 的表名约定一致）。 */
 export const sqliteTableRef = (metadata: EntityMetadata): string =>

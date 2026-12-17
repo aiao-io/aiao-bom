@@ -6,7 +6,7 @@
  * 重开同一持久库后标记全部消失、触发器数量不变（重复连接幂等），守卫按新体生效。
  */
 
-import { getEntityMetadata, uuid } from '@aiao/rxdb';
+import { getEntityMetadata, uuid } from '@aiao/rx';
 import { describe, expect, it } from 'vitest';
 import { buildPgBomTriggerDdl, buildSqliteBomTriggerDdl } from '../backend/bom-trigger-ddl.js';
 import { BOM_ENTITIES, BomHeader, BomItem, BomItemRevision, BomLine } from '../entities.js';

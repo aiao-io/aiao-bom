@@ -121,10 +121,12 @@ Repository settings still to do (maintainer):
 
 Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
 
-- `@aiao/*` packages that stayed in aiao-io/rxdb are consumed from npm at `0.0.29`: `@aiao/rxdb`,
-  `@aiao/rxdb-adapter-pglite`, `@aiao/rxdb-adapter-sqlite-core`, `@aiao/rxdb-adapter-wa-sqlite`,
-  `@aiao/rxdb-devtools`, `@aiao/rxdb-plugin-history`, `@aiao/rxdb-plugin-working-tree`, `@aiao/utils`. The four
-  BOM packages are workspace packages of this repository and are released from here (see below).
+- The platform packages are consumed from npm at `0.0.30`: `@aiao/rx`, `@aiao/rx-adapter-pglite`,
+  `@aiao/rx-adapter-sqlite-core`, `@aiao/rx-adapter-wa-sqlite`, `@aiao/rx-devtools`, `@aiao/rx-plugin-history`,
+  `@aiao/rx-plugin-working-tree`, `@aiao/utils`. The platform moved from aiao-io/rxdb to
+  [aiao-io/aiao](https://github.com/aiao-io/aiao) and renamed `@aiao/rxdb*` to `@aiao/rx*` in 0.0.30 (`0.0.29` was
+  the last release under the old names). The four BOM packages keep their published `@aiao/rxdb-plugin-bom*`
+  names; they are workspace packages of this repository and are released from here (see below).
 - Every workspace importer (root, `apps/*`, `packages/*`) declares the non-optional peers of its own direct
   dependencies (and the packages' own peers) in `dependencies` / `devDependencies`. `autoInstallPeers` is `false`
   in `pnpm-workspace.yaml`; switching it off left the lockfile's resolution unchanged. `pnpm-workspace.yaml` only
@@ -133,11 +135,12 @@ Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
 - TypeScript resolves the BOM packages through `paths` in `tsconfig.base.json`; there is no custom export
   condition.
 - Requirements: links that pointed into the old monorepo now use permanent GitHub URLs at
-  aiao-io/rxdb@`3e75ddd35`. `capabilities: [rxdb:US-XXX]` are checked against the local platform stories
-  (`requirements/stories`, US-507..US-525) plus the frozen index
-  `requirements/external/rxdb-platform-stories.json` (201 stories). The gate fails if the index is missing,
-  is not valid JSON or has the wrong shape. CI regenerates the index from aiao-io/rxdb at that commit and fails on
-  any difference (`node scripts/audit/rxdb-platform-stories.mjs --rxdb <rxdb checkout> --ref <sha>`).
+  aiao-io/rxdb@`3e75ddd35`. `capabilities: [rx:US-XXX]` (the platform's `rx:` prefix since 0.0.30) are checked
+  against the local platform stories (`requirements/stories`, US-507..US-525) plus the frozen index
+  `requirements/external/rx-platform-stories.json` (192 stories from aiao-io/aiao at `v0.0.30`, `555ccb5a6`). The
+  gate fails if the index is missing, is not valid JSON or has the wrong shape. CI regenerates the index from
+  aiao-io/aiao at that commit and fails on any difference
+  (`node scripts/audit/rx-platform-stories.mjs --platform <aiao-io/aiao checkout> --ref <sha>`).
 - Release: `nx release` versions the four packages as one fixed group from conventional commits. The current
   version comes from the latest `v{version}` git tag; the baseline tag `v0.0.29` marks the split (0.0.29 was
   published from aiao-io/rxdb), and `CHANGELOG.md` starts there. Commands:
@@ -167,7 +170,7 @@ Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
   snapshot drift check (`aiao-bom:refresh-data` from the checked-in fixtures, then `git diff --exit-code`),
   benchmark smoke runs (`benchmarks:benchmark-bom*-smoke`: one iteration, results verified, timings not judged),
   `wrangler deploy --dry-run`, release dry run, unit tests (Vitest browser mode on Chromium, plus `scripts:test`
-  for the root scripts), `rxdb-plugin-bom:test-pg` on the runner's PostgreSQL, the rxdb story index check,
+  for the root scripts), `rxdb-plugin-bom:test-pg` on the runner's PostgreSQL, the platform (aiao-io/aiao) story index check,
   Playwright e2e (Chromium, plus Firefox / WebKit for `compatibility.spec.ts`) and the 6 deployment smoke tests in
   `apps/aiao-bom-e2e/cloudflare/` against a local `wrangler dev`. Each Playwright report is uploaded by its own
   step whenever its e2e step ran, and a missing report fails the job.

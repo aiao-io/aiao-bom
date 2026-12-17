@@ -7,7 +7,7 @@
  * contains），存储层集成（两后端实际安装与拒绝行为）由主会话接入后另测。
  */
 
-import { getEntityMetadata } from '@aiao/rxdb';
+import { getEntityMetadata } from '@aiao/rx';
 import { describe, expect, it } from 'vitest';
 import {
   BOM_EFFECTIVITY_OVERLAP_PREFIX,

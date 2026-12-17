@@ -10,7 +10,7 @@
  * 已发布修订与已发布头成员的写入协议由插件触发器兜底（见 `backend/`）。
  */
 
-import { Entity, EntityBase, PropertyType, RelationKind } from '@aiao/rxdb';
+import { Entity, EntityBase, PropertyType, RelationKind } from '@aiao/rx';
 
 /**
  * 物料主数据（`bom$item`）。

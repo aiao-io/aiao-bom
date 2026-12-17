@@ -56,7 +56,7 @@
       {
         "name": "useBomView",
         "kind": "value",
-        "signature": ["(db: MaybeRefOrGetter<RxDB>, input: MaybeRefOrGetter<BomViewInput>) => BomViewBinding"]
+        "signature": ["(db: MaybeRefOrGetter<AiaoRx>, input: MaybeRefOrGetter<BomViewInput>) => BomViewBinding"]
       }
     ]
   }

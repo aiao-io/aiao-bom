@@ -13,7 +13,7 @@
  * （位号计数等）随 US-507 阶段 C 接进发布转移。
  */
 
-import { EntityMetadata, quoteSqlIdentifier, type EntityType } from '@aiao/rxdb';
+import { EntityMetadata, quoteSqlIdentifier, type EntityType } from '@aiao/rx';
 import { DECIMAL_COLUMNS } from '../decimal-columns.js';
 import { DECIMAL_CANONICAL_PATTERN } from '../decimal.utils.js';
 import {

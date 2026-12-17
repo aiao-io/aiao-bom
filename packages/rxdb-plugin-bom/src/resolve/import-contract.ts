@@ -13,7 +13,7 @@
  * 与输入行序无关（AC#5/#6/#10/#12）。
  */
 
-import type { EntityType } from '@aiao/rxdb';
+import type { EntityType } from '@aiao/rx';
 import { DECIMAL_COLUMNS } from '../decimal-columns.js';
 import {
   BomHeader,

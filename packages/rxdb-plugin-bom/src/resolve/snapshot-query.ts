@@ -1,4 +1,4 @@
-import type { TransactionExecutor } from '@aiao/rxdb';
+import type { TransactionExecutor } from '@aiao/rx';
 
 /**
  * 在一次只读事务中复用相同 SQL 与参数的查询结果，每个事务必须独立创建。

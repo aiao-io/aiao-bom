@@ -213,11 +213,11 @@ function checkInheritedAc(file, entry, byId, errors) {
   if (!valid) errors.push(`${file}: inherited_acs 必须指向存在的源 AC，分段标签须人工核对`);
 }
 
-/** 留在 aiao-io/rxdb 的平台故事镜像索引，相对仓库根。 */
-export const RXDB_STORY_INDEX = 'requirements/external/rxdb-platform-stories.json';
+/** aiao-io/aiao（AiaoRX 平台）的平台故事镜像索引，相对仓库根。 */
+export const RX_STORY_INDEX = 'requirements/external/rx-platform-stories.json';
 
 /**
- * 读取 rxdb 平台故事镜像索引里的故事 ID。索引是门禁的必需输入：缺失或格式不对都记一条错误，
+ * 读取平台故事镜像索引里的故事 ID。索引是门禁的必需输入：缺失或格式不对都记一条错误，
  * 本次不再用它补充平台故事（门禁因这条错误失败，不会静默放行）。
  * @param {string} workspaceRoot 仓库根目录。
  * @param {string[]} errors 错误收集器。
@@ -225,11 +225,11 @@ export const RXDB_STORY_INDEX = 'requirements/external/rxdb-platform-stories.jso
 async function mirroredPlatformIds(workspaceRoot, errors) {
   let text;
   try {
-    text = await readFile(path.join(workspaceRoot, RXDB_STORY_INDEX), 'utf8');
+    text = await readFile(path.join(workspaceRoot, RX_STORY_INDEX), 'utf8');
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
     errors.push(
-      `${RXDB_STORY_INDEX}: 镜像索引不存在，用 node scripts/audit/rxdb-platform-stories.mjs --rxdb <rxdb 检出> --ref <提交> 生成`
+      `${RX_STORY_INDEX}: 镜像索引不存在，用 node scripts/audit/rx-platform-stories.mjs --platform <aiao-io/aiao 检出> --ref <提交> 生成`
     );
     return [];
   }
@@ -237,12 +237,12 @@ async function mirroredPlatformIds(workspaceRoot, errors) {
   try {
     index = JSON.parse(text);
   } catch (error) {
-    errors.push(`${RXDB_STORY_INDEX}: 不是合法 JSON（${error.message}）`);
+    errors.push(`${RX_STORY_INDEX}: 不是合法 JSON（${error.message}）`);
     return [];
   }
   const valid = Array.isArray(index) && index.every(entry => /^US-\d{3}$/.test(entry?.id));
   if (!valid) {
-    errors.push(`${RXDB_STORY_INDEX}: 必须是 [{id: "US-XXX", title, path, url}] 列表`);
+    errors.push(`${RX_STORY_INDEX}: 必须是 [{id: "US-XXX", title, path, url}] 列表`);
     return [];
   }
   return index.map(entry => entry.id);
@@ -258,10 +258,9 @@ async function checkCapabilities(stories, workspaceRoot, errors) {
   ]);
   for (const { file, fm } of stories) {
     const capabilities = Array.isArray(fm.capabilities) ? fm.capabilities : [];
-    // rxdb:US-XXX：随迁的 BOM 平台故事或 rxdb 镜像索引；PKG-US-XXX：本仓库根 requirements/ 的包故事。
+    // rx:US-XXX：随迁的 BOM 平台故事或 aiao-io/aiao 平台故事镜像索引；PKG-US-XXX：本仓库根 requirements/ 的包故事。
     const known = id =>
-      (/^rxdb:US-\d{3}$/.test(id) && platformIds.has(id.slice(5))) ||
-      (/^PKG-US-\d{3}$/.test(id) && platformIds.has(id));
+      (/^rx:US-\d{3}$/.test(id) && platformIds.has(id.slice(3))) || (/^PKG-US-\d{3}$/.test(id) && platformIds.has(id));
     const invalid = capabilities.filter(id => typeof id !== 'string' || !known(id));
     if (invalid.length) errors.push(`${file}: capabilities 无效或故事不存在: ${invalid.join(', ')}`);
   }

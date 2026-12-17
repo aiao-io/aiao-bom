@@ -34,10 +34,10 @@ BOM（物料清单）领域插件，提供修订、生效域、数量展开、�
 宿主在连接前注册对应适配器，并把适配器侧的 `BomRepository` 映射到 SQLite 的 `SqliteRepository` 或 PGlite 的 `PGliteRepository`（适配器 `options.repositories`）。漏注册时插件在 `connect()` 的安装期即报 `BomBackendCapabilityError` 并给出应注册的写法，不拖到首次读写。下列配置与宿主装配配合使用；完整装配见 [Angular 消费页](https://github.com/aiao-io/rxdb/blob/3e75ddd35af44a056dc4794555642fde17c15e35/apps/dev-rxdb-angular/src/app/pages/bom-view.ts)。
 
 ```typescript
-import { RxDB, SyncType } from '@aiao/rxdb';
+import { AiaoRx, SyncType } from '@aiao/rx';
 import { BOM_ENTITIES, rxDBPluginBom } from '@aiao/rxdb-plugin-bom';
 
-const rxdb = new RxDB({
+const rxdb = new AiaoRx({
   dbName: 'bom-app',
   entities: [...BOM_ENTITIES],
   sync: { local: { adapter: 'wa-sqlite' }, type: SyncType.None }
@@ -163,7 +163,7 @@ try {
 `ext` 继续保存 JSON 文本，业务仍调用 `db.bom.filterByAttr(scope, filters)`。应用按库选择热字段，声明在构造时深快照；同一个 `BomItem` 类可供不同数据库选择不同热键。声明不修改类的全局元数据，也不增加可写属性或日志字段。
 
 ```typescript
-import { RxDB, SyncType } from '@aiao/rxdb';
+import { AiaoRx, SyncType } from '@aiao/rx';
 import { BOM_ENTITIES, createBomExtStorage, createBomExtStorageMigration, rxDBPluginBom } from '@aiao/rxdb-plugin-bom';
 
 const entityStorage = createBomExtStorage({
@@ -175,7 +175,7 @@ const entityStorage = createBomExtStorage({
   gin: true
 });
 const backend = 'wa-sqlite';
-const db = new RxDB({
+const db = new AiaoRx({
   dbName: 'manufacturing',
   entities: [...BOM_ENTITIES],
   sync: { type: SyncType.None, local: { adapter: backend } },

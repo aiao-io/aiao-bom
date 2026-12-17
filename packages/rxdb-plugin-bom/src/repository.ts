@@ -7,14 +7,14 @@ import { bomQueryRecords } from './resolve/bom-adapter.js';
  * 存储层不替调用方规范化。违约（CHECK / 排他 / BOM 触发器消息）归一为类型化错误类再上抛。
  */
 
-import type { EntityType, QueryTask, RxDB, RxDBMutationsMap, TransactionExecutor } from '@aiao/rxdb';
+import type { AiaoRx, AiaoRxMutationsMap, EntityType, QueryTask, TransactionExecutor } from '@aiao/rx';
 import {
   assertEntityOperationAllowed,
   getEntityMetadata,
   getEntityStatus,
   getEntityStorageMetadata,
   Repository
-} from '@aiao/rxdb';
+} from '@aiao/rx';
 import { firstValueFrom, type Observable } from 'rxjs';
 import { BOM_ENTITIES, BomInstanceNode } from './entities.js';
 import { BomMapError } from './resolve/bom-map-error.js';
@@ -41,7 +41,7 @@ import { BomCycleError, BomInstanceError, BomWriteProtocolError, normalizeBomErr
 import type { BomViewInput, BomViewSnapshot } from './view-types.js';
 import { bomViewRunner } from './view.js';
 
-declare module '@aiao/rxdb' {
+declare module '@aiao/rx' {
   interface RepositoryQueryExtensions<T extends EntityType> {
     bomView: { type: 'bomView'; options: BomViewInput; entityType?: T };
   }
@@ -64,7 +64,7 @@ export interface BomWriteValidationContext {
   /** 本地适配器的 SQL 方言。 */
   dialect: BomSqlDialect;
   /** attr_def 写入比对热字段类型要用实例的存储声明；缺省不比对。 */
-  rxdb?: Pick<RxDB, 'config'>;
+  rxdb?: Pick<AiaoRx, 'config'>;
   /**
    * 本事务内按作用域缓存的 attr_def 声明：整批导入与历史装载不写字典，跨行复用同一份；单次写入省略即现读。
    */
@@ -127,7 +127,7 @@ const conditionById = async (
 };
 
 const validateDictionaryStorageType = (
-  rxdb: Pick<RxDB, 'config'>,
+  rxdb: Pick<AiaoRx, 'config'>,
   scope: ExtAttrScope,
   data: Record<string, unknown>
 ): void => {
@@ -291,7 +291,7 @@ const attemptedOccurrence = (record: Record<string, unknown> | undefined): Attem
  * 把底层适配器错误归一为 BOM 错误类；不是 BOM 违约时原样上抛。
  * 环错误附加 `unionOnly` 标记（US-509 AC#9：并集环与真环的区分只服务于产品判断）。
  */
-const rethrowBomError = async (rxdb: RxDB, cause: unknown, attempted?: Record<string, unknown>): Promise<never> => {
+const rethrowBomError = async (rxdb: AiaoRx, cause: unknown, attempted?: Record<string, unknown>): Promise<never> => {
   const normalized = normalizeBomError(cause) ?? cause;
   if (normalized instanceof BomCycleError) {
     throw await attachUnionOnlyMark(rxdb, normalized, attemptedOccurrence(attempted));
@@ -327,7 +327,7 @@ const normalizeWriteFields = (entity: Record<string, unknown>, written: Record<s
 
 /** 执行 BOM 写入校验与领域查询的共享仓储。 */
 export class BomRepository<T extends EntityType = EntityType> extends Repository<T> {
-  constructor(rxdb: RxDB, EntityType: T) {
+  constructor(rxdb: AiaoRx, EntityType: T) {
     super(rxdb, EntityType);
     this.queryManager.registerMergeCreateFn('bomView', task => task.refresh());
     this.queryManager.registerMergeUpdateFn('bomView', task => task.refresh());
@@ -361,7 +361,7 @@ export class BomRepository<T extends EntityType = EntityType> extends Repository
       if (getEntityMetadata(this.EntityType).name !== 'BomLineOccurrence') return await super.remove(entity);
       return await this.#removeOccurrence(entity);
     } catch (error) {
-      return await rethrowBomError(this.rxdb, error);
+      return await rethrowBomError(this.rx, error);
     }
   }
 
@@ -381,7 +381,7 @@ export class BomRepository<T extends EntityType = EntityType> extends Repository
    */
   override async writeMutations<M extends EntityType>(
     executor: TransactionExecutor,
-    mutations: RxDBMutationsMap<M>,
+    mutations: AiaoRxMutationsMap<M>,
     next: () => Promise<InstanceType<M>[]>
   ): Promise<InstanceType<M>[]> {
     const own = this.EntityType as unknown as M;
@@ -400,8 +400,8 @@ export class BomRepository<T extends EntityType = EntityType> extends Repository
     }
     const context = {
       query: executor.query.bind(executor),
-      dialect: bomSqlDialectFor(this.rxdb.localAdapterSync?.name),
-      rxdb: this.rxdb
+      dialect: bomSqlDialectFor(this.rx.localAdapterSync?.name),
+      rxdb: this.rx
     };
     const entityName = getEntityMetadata(this.EntityType).name;
     for (const data of created) await validateBomWrite(context, entityName, { ...data }, 'create');
@@ -445,41 +445,41 @@ export class BomRepository<T extends EntityType = EntityType> extends Repository
     touchesExt: boolean,
     write: (executor: TransactionExecutor) => Promise<InstanceType<T>>
   ): Promise<InstanceType<T>> {
-    const adapter = await firstValueFrom(this.rxdb.localAdapter$);
+    const adapter = await firstValueFrom(this.rx.localAdapter$);
     const dialect = bomSqlDialectFor(adapter.name);
     const entityName = getEntityMetadata(this.EntityType).name;
     let validated = false;
     try {
       return await adapter.transaction(async executor => {
-        const context = { query: executor.query.bind(executor), dialect, rxdb: this.rxdb };
+        const context = { query: executor.query.bind(executor), dialect, rxdb: this.rx };
         await validateBomWrite(context, entityName, data, mode, touchesExt);
         validated = true;
         return write(executor);
       }, false);
     } catch (error) {
       if (!validated) throw error;
-      return await rethrowBomError(this.rxdb, error, data);
+      return await rethrowBomError(this.rx, error, data);
     }
   }
 
   #viewTask(input: BomViewInput): QueryTask<T, BomViewSnapshot> {
     const captured = structuredClone(input);
-    const runner = bomViewRunner(this.rxdb, captured);
+    const runner = bomViewRunner(this.rx, captured);
     let revision = 0;
     return this.queryManager.createTask({
       options: { type: 'bomView', options: captured },
       runner: () => runner,
       getFingerprint: () => [++revision],
-      relationEntityTypes: BOM_ENTITIES.filter(EntityType => this.rxdb.config.entities.includes(EntityType)),
+      relationEntityTypes: BOM_ENTITIES.filter(EntityType => this.rx.config.entities.includes(EntityType)),
       autoCache: false
     });
   }
 
   /** 删除发生项：实例来源引用检查与删除同一事务；位号与分摊行由两后端的外键 CASCADE 级联。 */
   async #removeOccurrence(entity: InstanceType<T>): Promise<InstanceType<T>> {
-    const adapter = await firstValueFrom(this.rxdb.localAdapter$);
+    const adapter = await firstValueFrom(this.rx.localAdapter$);
     const dialect = bomSqlDialectFor(adapter.name);
-    const hasInstances = this.rxdb.config.entities.includes(BomInstanceNode);
+    const hasInstances = this.rx.config.entities.includes(BomInstanceNode);
     return adapter.transaction(async executor => {
       if (hasInstances) await assertOccurrenceUnreferenced(executor, dialect, entity.id);
       return executor.getRepository(this.EntityType).remove(entity);

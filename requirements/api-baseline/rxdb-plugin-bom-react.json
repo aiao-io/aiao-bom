@@ -60,7 +60,7 @@
       {
         "name": "useBomView",
         "kind": "value",
-        "signature": ["(db: RxDB, input: BomViewInput) => BomViewBinding"]
+        "signature": ["(db: AiaoRx, input: BomViewInput) => BomViewBinding"]
       }
     ]
   }

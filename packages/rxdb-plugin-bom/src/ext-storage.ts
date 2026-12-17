@@ -15,7 +15,7 @@ import {
   type MigrationType,
   type StorageDialect,
   type TransactionExecutor
-} from '@aiao/rxdb';
+} from '@aiao/rx';
 import { BOM_ENTITIES, BomHeader, BomItem, BomLineOccurrence } from './entities.js';
 import { BomExtAttrError, type ExtAttrScope } from './resolve/ext-attr.js';
 import { readTableCatalog } from './storage-catalog.js';

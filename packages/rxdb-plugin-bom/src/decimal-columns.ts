@@ -8,7 +8,7 @@
  * - 导入契约的十进制字段（import-contract 的 `DECIMAL_FIELDS`，按导入记录层的实体取列）。
  */
 
-import type { EntityType } from '@aiao/rxdb';
+import type { EntityType } from '@aiao/rx';
 import {
   BomActivityRate,
   BomHeader,

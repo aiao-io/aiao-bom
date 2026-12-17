@@ -1,4 +1,4 @@
-import type { TransactionExecutor } from '@aiao/rxdb';
+import type { TransactionExecutor } from '@aiao/rx';
 import { isBomPostgres } from '../resolve/bom-sql.js';
 
 /** 执行安装语句，失败时附上原语句并保留底层错误。 */

@@ -1,4 +1,4 @@
-import { getEntityColumnName, type EntityMetadata, type EntityType } from '@aiao/rxdb';
+import { getEntityColumnName, type EntityMetadata, type EntityType } from '@aiao/rx';
 import {
   BomHeader,
   BomItemRevision,

@@ -1,4 +1,4 @@
-import { getEntityMetadata } from '@aiao/rxdb';
+import { getEntityMetadata } from '@aiao/rx';
 import { pgCreateTrigger, pgTriggerFunction, sqliteTrigger } from '../backend/ddl-kit.js';
 import { BomLineOccurrence } from '../entities.js';
 import { deleteReachSql, deletionDepthExceededSql, insertReachSql, reachSqlFor, type ReachSql } from './reach-sql.js';

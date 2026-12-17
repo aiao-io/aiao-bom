@@ -1,4 +1,4 @@
-import type { MigrationType, TransactionExecutor } from '@aiao/rxdb';
+import type { MigrationType, TransactionExecutor } from '@aiao/rx';
 import { BomLineOccurrence } from '../entities.js';
 import { readTableCatalog } from '../storage-catalog.js';
 import { BOM_GRAPH_ENTITIES } from './entities.js';

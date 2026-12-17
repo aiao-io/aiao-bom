@@ -15,7 +15,7 @@
  * 根层与子层两条路径出现即被读两次；根层用旧率、子层用新率的需求量与换算记录不属于任一一致时点。
  */
 
-import type { TransactionExecutor, TransactionFun } from '@aiao/rxdb';
+import type { TransactionExecutor, TransactionFun } from '@aiao/rx';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BomHeader, BomItem, BomLine, BomLineOccurrence } from '../entities.js';
 import { explodeBom, type ExplosionResult } from '../quantity/explosion.js';
@@ -79,7 +79,7 @@ const injectAfterFirstRead = (
   return {
     target: {
       name: adapter.name,
-      rxdb: adapter.rxdb,
+      rx: adapter.rx,
       transaction: async <T extends TransactionFun>(
         fun: T,
         transactionLog?: boolean

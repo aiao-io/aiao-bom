@@ -1,4 +1,4 @@
-import { deterministicStringify } from '@aiao/rxdb';
+import { deterministicStringify } from '@aiao/rx';
 import type { BomExportPayload, ExplosionManifest } from '@aiao/rxdb-plugin-bom';
 
 /** 真实导出快照已与页面确认过的解析依据分离。 */

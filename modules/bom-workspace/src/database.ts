@@ -1,9 +1,9 @@
-import { RxDB, SyncType } from '@aiao/rxdb';
-import { RxDBAdapterWaSqlite, SqliteRepository, type WaSqliteOptions } from '@aiao/rxdb-adapter-wa-sqlite';
+import { AiaoRx, SyncType } from '@aiao/rx';
+import { AiaoRxAdapterWaSqlite, SqliteRepository, type WaSqliteOptions } from '@aiao/rx-adapter-wa-sqlite';
 import { BOM_ENTITIES, rxDBPluginBom } from '@aiao/rxdb-plugin-bom';
 
-export const createBomDatabase = (databaseName: string): RxDB => {
-  const rxdb = new RxDB({
+export const createBomDatabase = (databaseName: string): AiaoRx => {
+  const rxdb = new AiaoRx({
     dbName: databaseName,
     entities: [...BOM_ENTITIES],
     sync: { local: { adapter: 'wa-sqlite' }, type: SyncType.None }
@@ -12,7 +12,7 @@ export const createBomDatabase = (databaseName: string): RxDB => {
   rxdb.adapter(
     'wa-sqlite',
     db =>
-      new RxDBAdapterWaSqlite(db, {
+      new AiaoRxAdapterWaSqlite(db, {
         vfs: 'IDBBatchAtomicVFS',
         async: true,
         worker: false,

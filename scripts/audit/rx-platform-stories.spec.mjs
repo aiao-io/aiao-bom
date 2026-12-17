@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildIndex } from './rxdb-platform-stories.mjs';
+import { buildIndex } from './rx-platform-stories.mjs';
 
-const sha = '3e75ddd35af44a056dc4794555642fde17c15e35';
+const sha = '555ccb5a68171c8db7c1cc2ae2eb78eb41c8a996';
 const story = (id, title) => `---\nid: ${id}\ntitle: ${title}\nstatus: Done\n---\n# x\n`;
 
 test('按 ID 排序生成固定提交永久链接', () => {
@@ -18,13 +18,13 @@ test('按 ID 排序生成固定提交永久链接', () => {
       id: 'US-030',
       title: '声明式约束',
       path: 'requirements/stories/core/US-030-x.md',
-      url: `https://github.com/aiao-io/rxdb/blob/${sha}/requirements/stories/core/US-030-x.md`
+      url: `https://github.com/aiao-io/aiao/blob/${sha}/requirements/stories/core/US-030-x.md`
     },
     {
       id: 'US-201',
       title: 'SQLite 适配器',
       path: 'requirements/stories/adapter/US-201-y.md',
-      url: `https://github.com/aiao-io/rxdb/blob/${sha}/requirements/stories/adapter/US-201-y.md`
+      url: `https://github.com/aiao-io/aiao/blob/${sha}/requirements/stories/adapter/US-201-y.md`
     }
   ]);
 });

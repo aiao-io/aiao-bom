@@ -1,4 +1,4 @@
-import type { TransactionFun } from '@aiao/rxdb';
+import type { TransactionFun } from '@aiao/rx';
 import { describe, expect, it } from 'vitest';
 import { BomHeader, BomHistoryBatch, BomItem, BomItemRevision, BomLine, BomLineOccurrence } from '../entities.js';
 import { bomSqlDialectFor } from '../resolve/bom-sql.js';

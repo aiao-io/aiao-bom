@@ -1,4 +1,4 @@
-import type { TransactionExecutor } from '@aiao/rxdb';
+import type { TransactionExecutor } from '@aiao/rx';
 import type { BomSqlDialect } from './resolve/bom-sql.js';
 import type { BomViewSnapshot } from './view-types.js';
 

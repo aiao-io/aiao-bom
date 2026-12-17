@@ -1,6 +1,6 @@
 /** @fileoverview 实例安装的序列必填、父链无环与事实不可改写守卫。 */
 
-import type { EntityMetadata } from '@aiao/rxdb';
+import type { EntityMetadata } from '@aiao/rx';
 import { BomInstanceNode, BomItem, BomItemRevision } from '../entities.js';
 import { BOM_INSTANCE_PREFIX } from '../types.js';
 import {
