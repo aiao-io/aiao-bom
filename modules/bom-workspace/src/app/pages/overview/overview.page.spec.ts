@@ -176,6 +176,19 @@ describe('生产改版核对首页的真实状态与操作', () => {
     expect(element(fixture).querySelector('[role=alert]')?.textContent).toContain('案例装载失败');
   });
 
+  it('不含演示物料的工作区保留用户选定的物料、变更单及条件', async () => {
+    const service = makeService(['A-42']);
+    const fixture = await mount(service);
+    const workspace = fixture.componentInstance.workspace;
+    workspace.update({ rootKey: 'A-42', plannedUom: 'kg', plannedQty: '4.5', unit: null, configSelection: {} });
+    workspace.reviewEcnId.set('change-1');
+    const original = workspace.queryParams();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    await fixture.componentInstance.enterReview();
+    expect(navigate).toHaveBeenCalledWith(['/review'], { queryParams: original });
+    expect(service.resetAndSeed).not.toHaveBeenCalled();
+  });
+
   it('开始核对显式初始化本次任务条件，不改动已有业务数据', async () => {
     const service = makeService();
     const fixture = await mount(service);

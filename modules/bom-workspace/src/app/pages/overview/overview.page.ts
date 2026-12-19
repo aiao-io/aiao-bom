@@ -29,6 +29,7 @@ export class OverviewPage {
   readonly instanceCount = computed(() => this.service.instanceRoots().length);
   readonly inventory = computed(() => [...this.itemNos().values()].sort());
   readonly materialName = materialName;
+  readonly showCase = computed(() => this.itemCount() === 0 || this.inventory().includes('SC-100'));
   readonly filter = signal('');
   readonly filteredInventory = computed(() => {
     const query = this.filter().trim().toLowerCase();
@@ -116,21 +117,34 @@ export class OverviewPage {
     await this.startChangeReview();
   }
 
-  /** 从固定案例开始一轮核对，保留当前数据库中的全部业务记录。 */
+  /** 仅演示库初始化示例条件，其他工作区继续当前任务。 */
   async startChangeReview(): Promise<void> {
     if (!this.canStart()) return;
-    this.workspace.reviewEcnId.set('');
-    this.workspace.update({
-      rootKey: 'SC-100',
-      asOfDate: '2026-10-01',
-      plannedQty: '10',
-      plannedUom: 'pcs',
-      unit: 137,
-      lot: '',
-      alternativeNo: null,
-      configSelection: { 颜色: ['红'] },
-      substituteSelections: {}
-    });
+    if (this.showCase()) {
+      this.workspace.reviewEcnId.set('');
+      this.workspace.update({
+        rootKey: 'SC-100',
+        asOfDate: '2026-10-01',
+        plannedQty: '10',
+        plannedUom: 'pcs',
+        unit: 137,
+        lot: '',
+        alternativeNo: null,
+        configSelection: { 颜色: ['红'] },
+        substituteSelections: {}
+      });
+    } else if (!this.inventory().includes(this.workspace.rootKey())) {
+      this.workspace.reviewEcnId.set('');
+      this.workspace.update({
+        rootKey: '',
+        plannedUom: '',
+        unit: null,
+        lot: '',
+        alternativeNo: null,
+        configSelection: {},
+        substituteSelections: {}
+      });
+    }
     this.workspace.guideStep.set(0);
     await this.router.navigate(['/review'], { queryParams: this.workspace.queryParams() });
   }

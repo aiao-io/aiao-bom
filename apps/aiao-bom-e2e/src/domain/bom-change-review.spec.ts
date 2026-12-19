@@ -89,6 +89,28 @@ test.describe('BOM 生产改版核对主线', () => {
     await prepare(page);
   });
 
+  test('单独核对 PCBA 时保留装配选择，摘要只归集该装配的用料', async ({ page }) => {
+    await start(page);
+    await page.getByTestId('review-root').selectOption('PCBA');
+    await expect(page.getByTestId('review-uom')).toHaveValue('pcs');
+    await expect(page).toHaveURL(/[?&]root=PCBA(?:&|$)/);
+    await page.reload();
+    await expect(page.getByTestId('review-root')).toHaveValue('PCBA');
+    const costs = await run(page);
+    await complete(page);
+    const downloading = page.waitForEvent('download');
+    await page.getByTestId('review-download').click();
+    const payload = await readDownload(await downloading);
+    expect(payload.context).toMatchObject({ rootKey: 'PCBA', plannedQty: '10', plannedUom: 'pcs' });
+    expect(payload.beforeAfterCosts).toEqual({ currency: 'CNY', ...costs });
+    const items = payload.changeRows.map(row => row.itemNo);
+    expect(items).toContain('MCU-V2');
+    expect(items).not.toContain('FRAME');
+    expect(items).not.toContain('BMS-V2');
+    await page.getByTestId('review-root').selectOption('SC-100');
+    await expect(page.getByTestId('review-download')).toBeDisabled();
+  });
+
   test('从 10 台生产任务完成改版核对，下载条件、用量与真实成本一致的结论', async ({ page }) => {
     await page.screenshot({ path: 'test-results/bom-product-task-home.png', animations: 'disabled', fullPage: true });
     await start(page);
