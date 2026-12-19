@@ -1,11 +1,11 @@
 ---
 id: BOM-US-301
 title: 导入草稿恢复、导出与实例追溯
-status: In Review
+status: Done
 priority: High
 epic: BOM-EPIC-004
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-20
 tags: [bom, data]
 dependsOn: [BOM-US-101]
 capabilities: [rx:US-519, rx:US-521, rx:US-523, rx:US-525]
@@ -49,9 +49,10 @@ capabilities: [rx:US-519, rx:US-521, rx:US-523, rx:US-525]
 
 本地应用验收通过，当前 AC 标为 ✅；证据符号包括 浏览器用例 `US-525 AC#20`、`US-525 AC#21`、`US-525 AC#22`，以及 `导入草稿离页刷新后仍在待发布清单，恢复后需明确勾选再发布`。
 
-复验命令和结果见[验收台账](../../verification-report.md)与[应用化验收记录](../../plans/application-promotion-verification.md)。story 保留 In Review，等待 PR 评审及合并后再置 Done。
+复验命令和结果见[验收台账](../../verification-report.md)与[应用化验收记录](../../plans/application-promotion-verification.md)。
 
 ## References
 
+- [工作台实现与验收 PR #129](https://github.com/aiao-io/rxdb/pull/129)
 - [应用决策](../../decisions.md)
 - [应用约定](../../CONVENTIONS.md)

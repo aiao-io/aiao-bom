@@ -1,6 +1,6 @@
 ---
 id: BOM-EPIC-004
-status: In Progress
+status: Done
 startDate: 2026-11-06
 targetDate: TBD
 owner: jimmy
@@ -14,7 +14,7 @@ owner: jimmy
 
 ## 目标
 
-- [ ] 本史诗全部当前范围故事通过应用验收与评审。
+- [x] 本史诗全部当前范围故事通过应用验收与评审。
 
 ## 故事
 

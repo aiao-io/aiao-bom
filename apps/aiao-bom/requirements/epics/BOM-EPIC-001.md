@@ -1,6 +1,6 @@
 ---
 id: BOM-EPIC-001
-status: In Progress
+status: Done
 startDate: 2026-11-06
 targetDate: TBD
 owner: jimmy
@@ -14,14 +14,13 @@ owner: jimmy
 
 ## 目标
 
-- [ ] 本史诗全部当前范围故事通过应用验收与评审。
+- [x] 本史诗全部当前范围故事通过应用验收与评审。
 
 ## 故事
 
 本清单只列范围；状态以 story YAML 和状态总览为准。
 
 - [BOM-US-001](../stories/platform/BOM-US-001-application-workspace.md)
-
 - [BOM-US-002](../stories/platform/BOM-US-002-cloudflare-deployment.md)
 
 ## 非目标

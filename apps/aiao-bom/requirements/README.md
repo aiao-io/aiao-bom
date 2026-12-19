@@ -35,4 +35,4 @@ pnpm nx run aiao-bom:requirements-check
 pnpm nx run aiao-bom:requirements-test
 ```
 
-门禁只验证文档结构和引用。故事标记 `In Review` 表示实现及本地证据待评审确认，不能从平台 Done 或既有研究中的测试计数推导为应用 Done。
+门禁只验证文档结构和引用。仍有承诺项未通过或硬依赖未关闭时才保留 `In Review`。应用故事须有自己的验收证据，按[工作流](CONVENTIONS.md#工作流)在实现 PR 中更新状态。

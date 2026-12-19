@@ -4,9 +4,9 @@
 
 | 状态           | 数量 |
 | -------------- | ---- |
-| ✅ Done        | 0    |
+| ✅ Done        | 6    |
 | 🚧 In Progress | 0    |
-| 👀 In Review   | 6    |
+| 👀 In Review   | 0    |
 | 📝 Backlog     | 1    |
 | 🚫 Blocked     | 0    |
 | **合计**       | 7    |
@@ -28,17 +28,16 @@
 
 ## 复验规则
 
-AC 标为 ✅ 仅代表表内承诺与对应证据匹配。应用故事在 PR 评审及合并前保留 In Review；平台能力 Done、研究记录中的测试数量和结构门禁均不能代替应用实测。自动化不证明首次用户三分钟理解，也不证明真实客户适用。
+AC 标为 ✅ 仅代表表内承诺与对应证据匹配。按[应用约定](CONVENTIONS.md#工作流)，当前承诺的 AC 和硬依赖全部通过后，在实现 PR 内标为 Done，合并后生效。平台能力、历史测试计数和结构门禁均不能代替应用实测。自动化不证明首次用户三分钟理解，也不证明真实客户适用。
 
 研究及旧运行记录见[产品体验研究](plans/bom-product-ux-2026-10-19.md)。工程迁移证据见[应用化验收记录](plans/application-promotion-verification.md)，实际部署地址、Worker 版本与公网验收见[Cloudflare 部署验收](plans/cloudflare-deployment-verification.md)。
 
 ## 故事索引
 
-- 👀 [BOM-US-101 结构、数量、成本与变更分析](stories/analysis/BOM-US-101-structure-cost-analysis.md)
-- 👀 [BOM-US-102 连续工作条件、结果快照与窄屏操作](stories/analysis/BOM-US-102-continuous-workflow.md)
-- 👀 [BOM-US-301 导入草稿恢复、导出与实例追溯](stories/data/BOM-US-301-data-instance-workflow.md)
-- 👀 [BOM-US-001 独立应用目录、需求与工程门禁](stories/platform/BOM-US-001-application-workspace.md)
-- 👀 [BOM-US-201 生产改版核对与人工交接摘要](stories/production/BOM-US-201-change-review.md)
+- ✅ [BOM-US-001 独立应用目录、需求与工程门禁](stories/platform/BOM-US-001-application-workspace.md)
+- ✅ [BOM-US-002 Cloudflare 静态发布与公网验收](stories/platform/BOM-US-002-cloudflare-deployment.md)
+- ✅ [BOM-US-101 结构、数量、成本与变更分析](stories/analysis/BOM-US-101-structure-cost-analysis.md)
+- ✅ [BOM-US-102 连续工作条件、结果快照与窄屏操作](stories/analysis/BOM-US-102-continuous-workflow.md)
+- ✅ [BOM-US-201 生产改版核对与人工交接摘要](stories/production/BOM-US-201-change-review.md)
 - ⬜ [BOM-US-202 真实生产样本的业务试用验收](stories/production/BOM-US-202-real-sample-pilot.md)
-
-- 👀 [BOM-US-002 Cloudflare 静态发布与公网验收](stories/platform/BOM-US-002-cloudflare-deployment.md)
+- ✅ [BOM-US-301 导入草稿恢复、导出与实例追溯](stories/data/BOM-US-301-data-instance-workflow.md)
