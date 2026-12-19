@@ -69,7 +69,7 @@ describe('BOM 工作区交互', () => {
     const { fixture, reset, service } = await mount();
     reset.click();
     await fixture.whenStable();
-    expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/清空.*演示.*恢复/s));
+    expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/清空当前.*导入.*演示.*恢复/s));
     expect(service.resetAndSeed).not.toHaveBeenCalled();
     expect(service.ready()).toBe(true);
   });

@@ -102,7 +102,6 @@ export class ReviewPage {
   readonly selectedKey = signal('');
   readonly basis = signal<Record<string, RequirementCalculationBasis>>({});
   readonly basisErrors = signal<Record<string, string>>({});
-  readonly materialLabel = materialLabel;
   readonly ecnKindLabels = {
     added: '新增需求',
     removed: '停止需求',
@@ -170,10 +169,8 @@ export class ReviewPage {
     if (requestedEcn !== null) this.selectedEcnId.set(requestedEcn);
     inject(DestroyRef).onDestroy(() => this.requestId++);
     effect(() => {
-      const ecns = this.ecns();
-      if (untracked(this.selectedEcnId)) return;
-      const example = ecns.find(ecn => ecn.ecnNo === 'ECN-2026-014');
-      if (example) this.selectedEcnId.set(example.id);
+      const example = this.service.reviewExampleId();
+      if (example && !untracked(this.selectedEcnId)) this.selectedEcnId.set(example);
     });
     effect(() => {
       const key = this.inputKey();
@@ -348,8 +345,12 @@ export class ReviewPage {
     URL.revokeObjectURL(url);
   }
 
+  materialLabel(itemNo: string): string {
+    return this.service.reviewExampleId() ? materialLabel(itemNo) : itemNo;
+  }
+
   itemLabel(id: string): string {
-    return materialLabel(this.service.itemNos().get(id) ?? id);
+    return this.materialLabel(this.service.itemNos().get(id) ?? id);
   }
   revisionLabel(line: RequirementLine): string {
     if (line.revisionId === null) return '未限定修订';
@@ -411,7 +412,9 @@ export class ReviewPage {
     const labels = line.path
       .map((_, index) => nodes.get(line.path.slice(0, index + 1).join('>')))
       .filter((id): id is string => id !== undefined);
-    return [materialLabel(this.view()!.result.context.rootKey), ...labels.map(id => this.itemLabel(id))].join(' → ');
+    return [this.materialLabel(this.view()!.result.context.rootKey), ...labels.map(id => this.itemLabel(id))].join(
+      ' → '
+    );
   }
   detailParams(date: string, itemNo?: string): Record<string, string> {
     const result = this.view()!.result;

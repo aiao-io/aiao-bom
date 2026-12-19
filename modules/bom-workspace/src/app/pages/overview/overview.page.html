@@ -140,7 +140,7 @@
         <span class="availability" [class.is-ready]="ready() && itemCount() > 0">
           {{ ready() && itemCount() > 0 ? '本地数据可用' : '等待数据就绪' }}
         </span>
-        <h2>案例数据</h2>
+        <h2>工作区数据</h2>
         <p class="panel-desc" data-testid="overview-data-status" role="status">
           @if (busy()) {
             正在准备演示数据，请稍候…
@@ -156,7 +156,7 @@
       <button
         class="btn"
         [class.btn-danger]="itemCount() > 0"
-        [disabled]="busy() || resetting()"
+        [disabled]="!connected() || busy() || resetting()"
         (click)="resetAndSeed()"
         data-testid="prepare-data"
       >
@@ -167,7 +167,11 @@
         }}
       </button>
     </div>
-    <p class="hint result-title">重新准备会清空当前演示数据，执行前需要确认。</p>
+    <p class="hint result-title">
+      重新准备将清空当前领域库，包括已导入的数据。请先前往
+      <a routerLink="/transfer">备份与迁移</a>
+      保存副本。
+    </p>
     <details class="details-panel">
       <summary>查看当前数据统计</summary>
       <div class="summary-grid">
@@ -210,7 +214,7 @@
         <h2 id="scenario-title">按业务能力探索</h2>
         <p class="panel-desc">需要查看具体依据时，可直接进入以下六个业务页面。</p>
       </div>
-      @if (ready()) {
+      @if (ready() && showCase()) {
         <div class="explore-actions explore-intro" aria-label="其他业务任务">
           <button class="btn" (click)="startWorkflow('plan')" data-testid="start-planning">
             生产 10 台，需要哪些物料？

@@ -15,6 +15,7 @@ const makeService = (names = ['SC-100', 'B-01', 'R10K'], ready = true) => {
     extRead: vi.fn().mockResolvedValue('{"rohs":"yes"}'),
     extPatch: vi.fn().mockResolvedValue({ ok: true }),
     itemNos,
+    reviewExampleId: signal(names.includes('SC-100') ? 'ecn-014' : ''),
     itemUoms: signal(new Map(names.map(name => [name, 'pcs']))),
     itemCount: computed(() => itemNos().size),
     ecns: signal(new Map<string, { ecnNo: string; state: string; effectiveDate: string }>()),
@@ -118,6 +119,9 @@ describe('生产改版核对首页的真实状态与操作', () => {
 
     expect(entry?.disabled).toBe(true);
     expect(entry?.textContent).toContain('正在连接');
+    expect(element(fixture).querySelector<HTMLButtonElement>('[data-testid=prepare-data]')?.disabled).toBe(true);
+    await fixture.componentInstance.resetAndSeed();
+    expect(confirm).not.toHaveBeenCalled();
     expect(service.resetAndSeed).not.toHaveBeenCalled();
   });
 
@@ -129,6 +133,7 @@ describe('生产改版核对首页的真实状态与操作', () => {
         new Promise<void>(resolve => {
           finish = () => {
             service.itemNos.set(new Map([['scooter', 'SC-100']]));
+            service.reviewExampleId.set('ecn-014');
             service.ready.set(true);
             resolve();
           };
@@ -176,18 +181,24 @@ describe('生产改版核对首页的真实状态与操作', () => {
     expect(element(fixture).querySelector('[role=alert]')?.textContent).toContain('案例装载失败');
   });
 
-  it('不含演示物料的工作区保留用户选定的物料、变更单及条件', async () => {
-    const service = makeService(['A-42']);
-    const fixture = await mount(service);
-    const workspace = fixture.componentInstance.workspace;
-    workspace.update({ rootKey: 'A-42', plannedUom: 'kg', plannedQty: '4.5', unit: null, configSelection: {} });
-    workspace.reviewEcnId.set('change-1');
-    const original = workspace.queryParams();
-    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    await fixture.componentInstance.enterReview();
-    expect(navigate).toHaveBeenCalledWith(['/review'], { queryParams: original });
-    expect(service.resetAndSeed).not.toHaveBeenCalled();
-  });
+  it.each([{ names: ['A-42'] }, { names: ['A-42', 'SC-100'] }])(
+    '非演示库保留用户选定的物料、变更单及条件 $names',
+    async ({ names }) => {
+      const service = makeService(names);
+      service.reviewExampleId.set('');
+      const fixture = await mount(service);
+      const workspace = fixture.componentInstance.workspace;
+      workspace.update({ rootKey: 'A-42', plannedUom: 'kg', plannedQty: '4.5', unit: null, configSelection: {} });
+      workspace.reviewEcnId.set('change-1');
+      const original = workspace.queryParams();
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+      await fixture.componentInstance.enterReview();
+      expect(navigate).toHaveBeenCalledWith(['/review'], { queryParams: original });
+      expect(element(fixture).querySelector('[data-testid=start-planning]')).toBeNull();
+      expect(element(fixture).querySelector('[data-testid=item-inventory]')?.textContent).not.toContain('电动滑板车');
+      expect(service.resetAndSeed).not.toHaveBeenCalled();
+    }
+  );
 
   it('开始核对显式初始化本次任务条件，不改动已有业务数据', async () => {
     const service = makeService();
@@ -263,7 +274,7 @@ describe('生产改版核对首页的真实状态与操作', () => {
     await fixture.componentInstance.resetAndSeed();
 
     expect(confirm).toHaveBeenCalledOnce();
-    expect(confirm.mock.calls[0][0]).toMatch(/清空|删除/);
+    expect(confirm.mock.calls[0][0]).toMatch(/清空当前.*导入/);
     expect(service.resetAndSeed).not.toHaveBeenCalled();
     expect(service.itemCount()).toBe(3);
   });

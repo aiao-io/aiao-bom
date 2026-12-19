@@ -181,6 +181,9 @@ export interface ImportedDraftSummary {
   lineCount: number;
 }
 
+export const RESET_WORKSPACE_WARNING =
+  '这会清空当前领域库中的全部数据，包括导入的记录和未备份的修改，并重新装载 SC-100 演示数据。清空后无法撤销，请先备份。确定恢复演示数据吗？';
+
 /**
  * demo 数据服务：连接（IDBBatchAtomicVFS + BOM 插件）→ 装载 SC-100 种子 →
  * explodeBom / 直连写入演示。reset 只删除当前 SQLite 文件再重装（AC#1 的两遍 seed 入口）。
@@ -218,6 +221,13 @@ export class BomDemoService {
   readonly itemCount = computed(() => this.itemNos().size);
   /** ECN 清单（阶段 C：ecnId → { ecnNo, state, effectiveDate }）。 */
   readonly ecns = signal(new Map<string, { ecnNo: string; state: string; effectiveDate: string }>());
+  /** 导入库可能使用相同的物料编码和单号，只有原案例可以自动带入生产条件。 */
+  readonly reviewExampleId = computed(() => {
+    if (this.itemNos().get(goldenItemId('SC-100')) !== 'SC-100') return '';
+    const id = deterministicId('ecn:ECN-2026-014');
+    const ecn = this.ecns().get(id);
+    return ecn?.state === 'released' && ecn.ecnNo === 'ECN-2026-014' && ecn.effectiveDate === '2026-10-01' ? id : '';
+  });
   readonly instanceRoots = signal<{ id: string; itemNo: string; serialNumber: string | null }[]>([]);
   readonly firstInstanceId = deterministicId('instance:SC-100:SN-001');
   readonly protectedInstanceSourceId = deterministicId(SCOOTER_DATASET_F.sourceOccurrenceSeed);

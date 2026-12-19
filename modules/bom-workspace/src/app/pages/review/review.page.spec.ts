@@ -110,6 +110,7 @@ const review = (): BomChangeReview => ({
 });
 const makeService = () => ({
   ready: signal(true),
+  reviewExampleId: signal('ecn-014'),
   resetting: signal(false),
   dataEpoch: signal(0),
   dataRevision: signal(0),
@@ -188,6 +189,8 @@ afterEach(() => {
 describe('生产改版核对的决策流程', () => {
   it('选择工作区物料带入库存单位，按实际条件计算并显示核对摘要', async () => {
     const { fixture, workspace, service } = await mount();
+    service.reviewExampleId.set('');
+    expect(fixture.componentInstance.materialLabel('SC-100')).toBe('SC-100');
     service.itemNos.set(new Map([['assembly', 'A-42']]));
     service.itemUoms.set(new Map([['A-42', 'kg']]));
     await fixture.whenStable();
