@@ -47,6 +47,8 @@ capabilities: [rx:US-514, rx:US-515, rx:US-525]
 
 ## 验收证据
 
+首页只有在演示物料与已发布示例变更单身份匹配时才带入案例条件。其他工作区可选择本库的根物料和计划单位，保留已有的有效选择。当前核对范围为 `org-x`、设计 BOM 和 CNY。
+
 AC#3 与 AC#4 另由 `bom-change-review.spec.ts` 单独核对 PCBA 并检查下载的物料范围。`review.page.spec.ts` 覆盖修改后恢复原值、撤销确认、单位与物料校验。已失效的结论必须重新计算和确认。以上属于可复现的功能测试，真实样本另见 [BOM-US-202](BOM-US-202-real-sample-pilot.md)。
 
 本地应用验收通过，当前 AC 标为 ✅。首页连接中禁止准备案例；空库须显式确认后准备并自动进入核对，取消或失败保留工作条件，重复点击只执行一次；已有数据直接开始核对。相关单元回归通过，首次准备与窄屏完整浏览器回归见验收台账。证据符号包括 `从 10 台生产任务完成改版核对，下载条件、用量与真实成本一致的结论`、`改为 20 台后旧结论失效，必须重算并重新确认；刷新只恢复条件`，以及 `change-review.spec.ts` 的逐修订用量和路径重排断言。
@@ -55,6 +57,7 @@ AC#3 与 AC#4 另由 `bom-change-review.spec.ts` 单独核对 PCBA 并检查下�
 
 ## References
 
+- [工作台需求复核与修复 PR #9](https://github.com/aiao-io/aiao-bom/pull/9)
 - [工作台实现与验收 PR #129](https://github.com/aiao-io/rxdb/pull/129)
 - [应用决策](../../decisions.md)
 - [应用约定](../../CONVENTIONS.md)
