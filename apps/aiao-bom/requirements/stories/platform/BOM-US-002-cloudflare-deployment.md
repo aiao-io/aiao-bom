@@ -1,11 +1,11 @@
 ---
 id: BOM-US-002
 title: Cloudflare 静态发布与公网验收
-status: In Review
+status: Done
 priority: High
 epic: BOM-EPIC-001
 created: 2026-11-06
-updated: 2026-11-07
+updated: 2026-12-20
 tags: [bom, platform, deployment]
 dependsOn: [BOM-US-001]
 capabilities: []
@@ -46,11 +46,13 @@ Cloudflare Workers Static Assets、生产产物发布、SPA 深链接、SQLite/W
 
 ## 验收证据
 
-已实际发布至 `https://aiao-bom.aiao.workers.dev`，Worker 版本 `c514c0c9-3b51-43ff-801e-0f3fd180f783`。本地 Wrangler 与真实公网 Chromium 部署验收均为 5/5，通过深链接、隔离响应头、WASM、同源持久化、改版计算及首次窄屏从主入口准备案例直达核对；64 个发布资产 SHA-256 均与本地产物一致。
+2026-12-20，提交 `d43ce4c` 的生产构建已发布至 [PR #9 独立预览](https://aiao-bom-pr-9.aiao.workers.dev)，Worker 版本 `8fdfda2a-7385-47fd-9247-6ba28df5221d`。本地 Wrangler 与公网 Chromium 同一套用例均为 6/6，99 个发布文件的长度和 SHA-256 均与本地产物一致。
 
-证据符号包括 `BOM-US-002 所有入口与深链接返回应用及隔离响应头`、`BOM-US-002 SQLite WASM 返回可编译二进制及正确 MIME`、`BOM-US-002 相同部署 origin 重开保留本地样本并完成改版计算`。完整命令、产物核对和环境边界见[Cloudflare 验收记录](../../plans/cloudflare-deployment-verification.md)。保留 In Review，等待 PR 评审和合并。
+本轮覆盖全部入口与深链接、旧 `/domain` 重定向、隔离响应头、WASM、同源重开、改版计算和窄屏首次核对。命令与数据边界见[本轮验收台账](../../verification-report.md#cloudflare-独立预览)。既有 `aiao-bom` 站点未变更，早期版本见[历史部署记录](../../plans/cloudflare-deployment-verification.md)。
 
 ## References
 
+- [工作台需求复核与修复 PR #9](https://github.com/aiao-io/aiao-bom/pull/9)
+- [工作台实现与验收 PR #129](https://github.com/aiao-io/rxdb/pull/129)
 - [应用决策](../../decisions.md)
 - [分层验收台账](../../verification-report.md)

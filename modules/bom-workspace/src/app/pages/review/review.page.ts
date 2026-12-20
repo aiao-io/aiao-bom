@@ -35,6 +35,7 @@ interface ReviewView {
   epoch: number;
   revision: number;
   confirmedAt: string | null;
+  invalidated: boolean;
 }
 
 interface CostSource {
@@ -101,7 +102,6 @@ export class ReviewPage {
   readonly selectedKey = signal('');
   readonly basis = signal<Record<string, RequirementCalculationBasis>>({});
   readonly basisErrors = signal<Record<string, string>>({});
-  readonly materialLabel = materialLabel;
   readonly ecnKindLabels = {
     added: '新增需求',
     removed: '停止需求',
@@ -117,15 +117,21 @@ export class ReviewPage {
     const view = this.view();
     return (
       view !== null &&
-      (view.key !== this.inputKey() ||
+      (view.invalidated ||
+        view.key !== this.inputKey() ||
         view.epoch !== this.service.dataEpoch() ||
         view.revision !== this.service.dataRevision() ||
         !this.ready())
     );
   });
-  readonly caseMismatch = computed(
-    () => this.workspace.rootKey() !== 'SC-100' || this.workspace.plannedUom() !== 'pcs'
-  );
+  readonly availableItems = computed(() => [...this.service.itemUoms().keys()].sort());
+  readonly knownRoot = computed(() => this.service.itemUoms().has(this.workspace.rootKey()));
+  readonly planError = computed(() => {
+    if (!this.ready()) return '';
+    if (!this.knownRoot()) return '请选择当前工作区中的根物料。';
+    if (!this.workspace.plannedUom().trim()) return '请填写计划单位。';
+    return '';
+  });
   readonly canConfirm = computed(
     () =>
       this.view() !== null && this.view()!.confirmedAt === null && !this.stale() && !this.busy() && this.acknowledged()
@@ -163,10 +169,8 @@ export class ReviewPage {
     if (requestedEcn !== null) this.selectedEcnId.set(requestedEcn);
     inject(DestroyRef).onDestroy(() => this.requestId++);
     effect(() => {
-      const ecns = this.ecns();
-      if (untracked(this.selectedEcnId)) return;
-      const example = ecns.find(ecn => ecn.ecnNo === 'ECN-2026-014');
-      if (example) this.selectedEcnId.set(example.id);
+      const example = this.service.reviewExampleId();
+      if (example && !untracked(this.selectedEcnId)) this.selectedEcnId.set(example);
     });
     effect(() => {
       const key = this.inputKey();
@@ -176,7 +180,11 @@ export class ReviewPage {
         this.busy.set(false);
       }
       const view = untracked(this.view);
-      if (view && view.key !== key) this.acknowledged.set(false);
+      if (view && view.key !== key) {
+        this.acknowledged.set(false);
+        // 恢复成原来的输入也不能复用已经撤回的结论。
+        if (!view.invalidated) this.view.set({ ...view, invalidated: true, confirmedAt: null });
+      }
     });
     effect(() => {
       const ready = this.ready();
@@ -195,25 +203,12 @@ export class ReviewPage {
     });
   }
 
-  /** 显式载入案例条件，保留数据库中的所有已有业务记录。 */
-  loadCase(): void {
-    this.workspace.update({
-      rootKey: 'SC-100',
-      asOfDate: '2026-10-01',
-      plannedQty: '10',
-      plannedUom: 'pcs',
-      unit: 137,
-      lot: '',
-      alternativeNo: null,
-      configSelection: { 颜色: ['红'] },
-      substituteSelections: {}
-    });
-    const example = this.ecns().find(ecn => ecn.ecnNo === 'ECN-2026-014');
-    this.selectedEcnId.set(example?.id ?? '');
-    this.view.set(null);
-    this.acknowledged.set(false);
-    this.phase.set('conditions');
-    this.error.set('');
+  /** 主动切换装配时采用该物料的库存单位。恢复链接时保留链接中的计划单位。 */
+  changeRoot(rootKey: string): void {
+    const plannedUom = this.service.itemUoms().get(rootKey);
+    if (plannedUom === undefined) return;
+    this.workspace.rootKey.set(rootKey);
+    this.workspace.plannedUom.set(plannedUom);
   }
 
   /** 条件与数据版本共同绑定结果，迟到的旧请求不再更新当前任务。 */
@@ -225,8 +220,8 @@ export class ReviewPage {
       this.error.set('请选择一张已发布的变更单。');
       return;
     }
-    if (this.caseMismatch()) {
-      this.error.set('这份案例使用 SC-100 整机与 pcs 计划单位，请先载入案例条件。');
+    if (this.planError()) {
+      this.error.set(this.planError());
       return;
     }
     this.workspace.asOfDate.set(ecn.effectiveDate);
@@ -263,7 +258,7 @@ export class ReviewPage {
         return;
       this.workspace.asOfDate.set(result.afterDate);
       this.pendingKey = this.inputKey();
-      this.view.set({ result, key: this.inputKey(), epoch, revision, confirmedAt: null });
+      this.view.set({ result, key: this.inputKey(), epoch, revision, confirmedAt: null, invalidated: false });
       this.selectedKey.set(result.changes[0]?.key ?? '');
       this.detailTab.set('materials');
       this.phase.set('compare');
@@ -288,7 +283,7 @@ export class ReviewPage {
   updateAcknowledgement(value: boolean): void {
     this.acknowledged.set(value);
     if (value || this.view()?.confirmedAt == null) return;
-    this.view.update(view => (view ? { ...view, confirmedAt: null } : null));
+    this.view.update(view => (view ? { ...view, confirmedAt: null, invalidated: true } : null));
     this.phase.set('compare');
   }
 
@@ -350,8 +345,12 @@ export class ReviewPage {
     URL.revokeObjectURL(url);
   }
 
+  materialLabel(itemNo: string): string {
+    return this.service.reviewExampleId() ? materialLabel(itemNo) : itemNo;
+  }
+
   itemLabel(id: string): string {
-    return materialLabel(this.service.itemNos().get(id) ?? id);
+    return this.materialLabel(this.service.itemNos().get(id) ?? id);
   }
   revisionLabel(line: RequirementLine): string {
     if (line.revisionId === null) return '未限定修订';
@@ -413,7 +412,9 @@ export class ReviewPage {
     const labels = line.path
       .map((_, index) => nodes.get(line.path.slice(0, index + 1).join('>')))
       .filter((id): id is string => id !== undefined);
-    return [materialLabel(this.view()!.result.context.rootKey), ...labels.map(id => this.itemLabel(id))].join(' → ');
+    return [this.materialLabel(this.view()!.result.context.rootKey), ...labels.map(id => this.itemLabel(id))].join(
+      ' → '
+    );
   }
   detailParams(date: string, itemNo?: string): Record<string, string> {
     const result = this.view()!.result;

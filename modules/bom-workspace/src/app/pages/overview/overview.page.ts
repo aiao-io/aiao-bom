@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { BomDemoService } from '../../bom-demo.service';
+import { BomDemoService, RESET_WORKSPACE_WARNING } from '../../bom-demo.service';
 import { BomWorkspaceState } from '../../bom-workspace-state';
 import { ExtPanel } from '../../components/ext-panel';
 import { materialName } from '../../presentation/material-label';
@@ -28,11 +28,11 @@ export class OverviewPage {
   readonly changeCount = computed(() => this.service.ecns().size);
   readonly instanceCount = computed(() => this.service.instanceRoots().length);
   readonly inventory = computed(() => [...this.itemNos().values()].sort());
-  readonly materialName = materialName;
+  readonly showCase = computed(() => this.itemCount() === 0 || !!this.service.reviewExampleId());
   readonly filter = signal('');
   readonly filteredInventory = computed(() => {
     const query = this.filter().trim().toLowerCase();
-    return this.inventory().filter(itemNo => `${materialName(itemNo)} ${itemNo}`.toLowerCase().includes(query));
+    return this.inventory().filter(itemNo => `${this.materialName(itemNo)} ${itemNo}`.toLowerCase().includes(query));
   });
   readonly seedBatchNo = this.service.seedBatchNo;
   readonly seedTimestamp = this.service.seedTimestamp;
@@ -89,8 +89,8 @@ export class OverviewPage {
 
   /** 确认清空后重新准备演示数据，阻止重复提交。 */
   async resetAndSeed(): Promise<void> {
-    if (this.busy() || this.resetting()) return;
-    if (!window.confirm('这会清空当前演示数据并重新准备示例，你的修改将不会保留。确定继续？')) return;
+    if (!this.connected() || this.busy() || this.resetting()) return;
+    if (!window.confirm(RESET_WORKSPACE_WARNING)) return;
     this.busy.set(true);
     this.resetError.set('');
     this.notice.set('');
@@ -116,21 +116,34 @@ export class OverviewPage {
     await this.startChangeReview();
   }
 
-  /** 从固定案例开始一轮核对，保留当前数据库中的全部业务记录。 */
+  /** 仅演示库初始化示例条件，其他工作区继续当前任务。 */
   async startChangeReview(): Promise<void> {
     if (!this.canStart()) return;
-    this.workspace.reviewEcnId.set('');
-    this.workspace.update({
-      rootKey: 'SC-100',
-      asOfDate: '2026-10-01',
-      plannedQty: '10',
-      plannedUom: 'pcs',
-      unit: 137,
-      lot: '',
-      alternativeNo: null,
-      configSelection: { 颜色: ['红'] },
-      substituteSelections: {}
-    });
+    if (this.showCase()) {
+      this.workspace.reviewEcnId.set(this.service.reviewExampleId());
+      this.workspace.update({
+        rootKey: 'SC-100',
+        asOfDate: '2026-10-01',
+        plannedQty: '10',
+        plannedUom: 'pcs',
+        unit: 137,
+        lot: '',
+        alternativeNo: null,
+        configSelection: { 颜色: ['红'] },
+        substituteSelections: {}
+      });
+    } else if (!this.inventory().includes(this.workspace.rootKey())) {
+      this.workspace.reviewEcnId.set('');
+      this.workspace.update({
+        rootKey: '',
+        plannedUom: '',
+        unit: null,
+        lot: '',
+        alternativeNo: null,
+        configSelection: {},
+        substituteSelections: {}
+      });
+    }
     this.workspace.guideStep.set(0);
     await this.router.navigate(['/review'], { queryParams: this.workspace.queryParams() });
   }
@@ -154,6 +167,10 @@ export class OverviewPage {
     if (kind === 'change') this.workspace.update({ asOfDate: '2026-10-15' });
     const path = { plan: '/explosion', change: '/timeline', trace: '/instances' }[kind];
     await this.router.navigate([path], { queryParams: this.workspace.queryParams() });
+  }
+
+  materialName(itemNo: string): string {
+    return this.service.reviewExampleId() ? materialName(itemNo) : '—';
   }
 
   materialParams(item: string, target: 'root' | 'item'): Record<string, string> {

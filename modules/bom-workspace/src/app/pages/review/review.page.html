@@ -1,11 +1,9 @@
 <div class="page review-page">
   <section class="review-heading">
     <div>
-      <p class="page-eyebrow">制造工程师的生产前核对 · SC-100</p>
+      <p class="page-eyebrow">制造工程师的生产前核对</p>
       <h1>生产改版核对</h1>
-      <p class="panel-desc">
-        接到整机、电控与电池组件改版通知，先确认这批要备什么料、核算成本变化多少，再交接核对结论。
-      </p>
+      <p class="panel-desc">选择装配与已发布的变更单，核对生效前后的备料和成本，再交接核对结论。</p>
     </div>
     <span class="local-badge" role="status">
       {{ online() ? '本地数据 · 保存在当前浏览器' : '当前离线 · 可继续已加载的核对' }}
@@ -41,22 +39,40 @@
   <section class="panel review-conditions" aria-labelledby="review-conditions-title">
     <div class="panel-head">
       <h2 id="review-conditions-title">这次要核对的生产计划</h2>
-      <p class="panel-desc">SC-100 电动滑板车 · 设计物料清单 · 组织 org-x</p>
+      <p class="panel-desc">设计物料清单 · 组织 org-x · CNY</p>
     </div>
-    @if (caseMismatch()) {
-      <div class="workspace-stale">
-        当前工作条件属于其他物料或计量单位。
-        <button class="btn" (click)="loadCase()">载入 10 台 SC-100 案例</button>
-      </div>
-    }
     <div class="review-form">
       <label>
-        生产数量（台）
+        根物料
+        <select
+          [disabled]="!ready() || service.resetting()"
+          [ngModel]="workspace.rootKey()"
+          (ngModelChange)="changeRoot($event)"
+          data-testid="review-root"
+        >
+          @if (!knownRoot()) {
+            <option [value]="workspace.rootKey()" disabled>{{ workspace.rootKey() || '请选择物料' }}</option>
+          }
+          @for (key of availableItems(); track key) {
+            <option [value]="key">{{ key }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        生产数量
         <input
           [(ngModel)]="workspace.plannedQty"
           [disabled]="!ready() || service.resetting()"
           data-testid="review-qty"
           inputmode="decimal"
+        />
+      </label>
+      <label>
+        计划单位
+        <input
+          [(ngModel)]="workspace.plannedUom"
+          [disabled]="!ready() || service.resetting()"
+          data-testid="review-uom"
         />
       </label>
       <label>
@@ -72,7 +88,7 @@
       </label>
       <button
         class="btn btn-primary"
-        [disabled]="busy() || !ready() || service.resetting() || caseMismatch()"
+        [disabled]="busy() || !ready() || service.resetting() || !!planError()"
         (click)="runReview()"
         data-testid="review-run"
       >
@@ -116,13 +132,17 @@
         以 {{ ecn.effectiveDate }} 的已发布结构与生效日前一天比较，两个时点使用相同的生产数量和适用条件。
       </p>
     }
+    @if (planError()) {
+      <p class="error-box" role="alert">{{ planError() }}</p>
+    }
     @if (workspace.validationError()) {
       <p class="error-box" role="alert">{{ workspace.validationError() }}</p>
     }
     @if (!ready()) {
       <div class="empty-state">
-        请先准备或连接案例数据。
-        <a class="btn" routerLink="/">返回任务首页</a>
+        请先恢复 BOM 备份或准备案例数据。
+        <a class="btn" routerLink="/transfer">恢复备份</a>
+        <a class="btn" routerLink="/bom">物料概览</a>
       </div>
     }
   </section>
@@ -137,14 +157,17 @@
   }
   @if (stale()) {
     <div class="workspace-stale" data-testid="review-stale" role="status">
-      条件或数据已变化，下方是上次核对的结果。请重新核对并确认，才能生成或下载新的结论。
+      上次核对已失效，下方保留当时的结果。请重新核对并确认，才能生成或下载新的结论。
     </div>
   }
 
   @if (result(); as result) {
     <section class="review-result-heading">
       <div>
-        <p class="page-eyebrow">同一批 {{ result.context.plannedQty }} 台 · {{ result.ecnNo }}</p>
+        <p class="page-eyebrow">
+          {{ result.context.rootKey }} · {{ result.context.plannedQty }} {{ result.context.plannedUom }} ·
+          {{ result.ecnNo }}
+        </p>
         <h2 id="review-result-title" tabindex="-1">
           {{ phase() === 'conclusion' ? '这次核对，交接什么结论？' : '这次改版，对本批有什么影响？' }}
         </h2>
@@ -197,7 +220,10 @@
           <h2 id="review-conclusion-title" tabindex="-1">
             {{ stale() ? '原结论已过期，请重新核对' : '已完成用料与成本核对' }}
           </h2>
-          <p>{{ materialLabel(result.context.rootKey) }} · {{ result.context.plannedQty }} 台 · {{ result.ecnNo }}</p>
+          <p>
+            {{ materialLabel(result.context.rootKey) }} · {{ result.context.plannedQty }}
+            {{ result.context.plannedUom }} · {{ result.ecnNo }}
+          </p>
           <p>采用 {{ result.afterDate }} 已发布的结构作为本次核对依据，前后备料与成本结果均已读取完成。</p>
           <p class="hint">
             此结论记录本次人工核对，变更的发布与批准仍按工程变更流程执行。核对生产计划不会修改已装机产品的安装历史。

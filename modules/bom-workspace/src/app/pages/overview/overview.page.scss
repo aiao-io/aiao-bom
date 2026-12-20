@@ -14,6 +14,10 @@
   background: var(--color-surface);
 }
 
+.task-hero.no-preview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .task-copy h1 {
   max-width: 13em;
   margin: 18px 0;

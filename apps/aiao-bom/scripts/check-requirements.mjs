@@ -51,6 +51,8 @@ const templatePlaceholders = [
   ['root', 'reviews/review.template.md', 'RV-<uuid>']
 ];
 const ranges = { platform: [1, 99], analysis: [101, 199], production: [201, 299], data: [301, 399] };
+const packageRanges = { domain: [1, 99], bindings: [101, 199], release: [201, 299] };
+const migratedRanges = { domain: [507, 525] };
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 async function markdownFiles(directory) {
@@ -113,7 +115,7 @@ function stringList(fm, key, file, errors) {
   return [];
 }
 
-function checkStoryFields(story, epicIds, errors) {
+function checkStoryFields(story, epicIds, domains, errors) {
   const { file, fm, id } = story;
   for (const field of REQUIRED_FRONTMATTER) {
     if (fm[field] === undefined || fm[field] === '') errors.push(`${file}: 缺少 ${field}`);
@@ -133,13 +135,18 @@ function checkStoryFields(story, epicIds, errors) {
   }
   if (fm.updated < fm.created) errors.push(`${file}: updated 早于 created`);
   if (!epicIds.has(fm.epic)) errors.push(`${file}: epic ${fm.epic} 不存在`);
-  const range = ranges[path.basename(path.dirname(file))];
+  const domain = path.basename(path.dirname(file));
+  const range = Object.hasOwn(domains, domain) ? domains[domain] : undefined;
   const number = Number(typeof id === 'string' ? id.split('-').at(-1) : NaN);
   if (!range || number < range[0] || number > range[1]) errors.push(`${file}: story 不在领域编号段内`);
-  for (const field of ['tags', 'dependsOn', 'capabilities']) stringList(fm, field, file, errors);
+  stringList(fm, 'tags', file, errors);
+  // 随迁的 19 条故事没有这两个字段。补写时仍须按新故事的合同校验。
+  for (const field of ['dependsOn', 'capabilities']) {
+    if (domains !== migratedRanges || fm[field] !== undefined) stringList(fm, field, file, errors);
+  }
 }
 
-function checkAcs({ file, fm, text }, errors) {
+function checkAcs({ file, fm, text }, statuses, errors) {
   const section = /^## 验收标准\s*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(maskCode(text))?.[1] ?? '';
   const rows = [...section.matchAll(/^\|\s*(\d+)\s*\|(.+)\|\s*$/gm)];
   if (!rows.length || rows.some((row, index) => Number(row[1]) !== index + 1))
@@ -150,12 +157,23 @@ function checkAcs({ file, fm, text }, errors) {
     new Set(candidates).size === candidates.length &&
     candidates.every(id => Number.isInteger(id) && id > 0 && id <= rows.length);
   if (!validCandidates) errors.push(`${file}: candidate_acs 必须引用存在且不重复的正整数 AC`);
+  let pending = false;
   for (const row of rows) {
     const status = row[2].split('|').at(-1).trim();
     const candidate = validCandidates && candidates.includes(Number(row[1]));
     if (!['✅', '⚠️', '⬜'].includes(status)) errors.push(`${file}: AC#${row[1]} 状态非法`);
     if (candidate && status === '✅') errors.push(`${file}: 候选 AC#${row[1]} 不得标通过`);
+    if (!candidate && status !== '✅') pending = true;
     if (fm.status === 'Done' && !candidate && status !== '✅') errors.push(`${file}: Done 的 AC#${row[1]} 未通过`);
+  }
+  const dependencies = fm.dependsOn ?? [];
+  if (
+    fm.status === 'In Review' &&
+    !pending &&
+    Array.isArray(dependencies) &&
+    dependencies.every(id => statuses.get(id) === 'Done')
+  ) {
+    errors.push(`${file}: In Review 的当前承诺 AC 已全部通过且依赖已关闭，请补 PR 链接并标为 Done`);
   }
 }
 
@@ -248,19 +266,13 @@ async function mirroredPlatformIds(workspaceRoot, errors) {
   return index.map(entry => entry.id);
 }
 
-async function checkCapabilities(stories, workspaceRoot, errors) {
-  const platformFiles = (await markdownFiles(path.join(workspaceRoot, 'requirements/stories'))).filter(
-    file => !file.endsWith('.template.md')
-  );
-  const platformIds = new Set([
-    ...(await Promise.all(platformFiles.map(async file => parseFrontmatter(await readFile(file, 'utf8'))?.id))),
-    ...(await mirroredPlatformIds(workspaceRoot, errors))
-  ]);
+function checkCapabilities(stories, platformIds, packageIds, errors) {
   for (const { file, fm } of stories) {
     const capabilities = Array.isArray(fm.capabilities) ? fm.capabilities : [];
     // rx:US-XXX：随迁的 BOM 平台故事或 aiao-io/aiao 平台故事镜像索引；PKG-US-XXX：本仓库根 requirements/ 的包故事。
     const known = id =>
-      (/^rx:US-\d{3}$/.test(id) && platformIds.has(id.slice(3))) || (/^PKG-US-\d{3}$/.test(id) && platformIds.has(id));
+      (/^rx:US-\d{3}$/.test(id) && (platformIds.has(id.slice(3)) || packageIds.has(id.slice(3)))) ||
+      (/^PKG-US-\d{3}$/.test(id) && packageIds.has(id));
     const invalid = capabilities.filter(id => typeof id !== 'string' || !known(id));
     if (invalid.length) errors.push(`${file}: capabilities 无效或故事不存在: ${invalid.join(', ')}`);
   }
@@ -349,7 +361,10 @@ function checkEpics(epics, stories, errors) {
       errors.push(`${file}: Done epic 包含未关闭故事`);
     if (fm.status === 'Backlog' && owned.some(story => story.fm.status !== 'Backlog'))
       errors.push(`${file}: Backlog epic 包含已开工故事`);
-    const linked = [...maskCode(text).matchAll(/\]\([^)]*\/(BOM-US-\d{3})-[^)]*\.md\)/g)].map(match => match[1]);
+    // epic-009 在正文中多次引用故事，只统计「故事」小节内的索引。
+    const body = maskCode(text);
+    const index = /^## 故事\s*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(body)?.[1] ?? body;
+    const linked = [...index.matchAll(/\]\([^)]*\/((?:BOM-|PKG-)?US-\d{3})-[^)]*\.md\)/g)].map(match => match[1]);
     if (
       linked.length !== owned.length ||
       new Set(linked).size !== owned.length ||
@@ -357,6 +372,24 @@ function checkEpics(epics, stories, errors) {
     )
       errors.push(`${file}: epic 故事索引与归属不一致`);
   }
+}
+
+function checkStorySet(stories, epics, isPackage, errors) {
+  checkUniqueIds(stories, isPackage ? /^(?:PKG-)?US-\d{3}$/ : /^BOM-US-\d{3}$/, errors);
+  checkUniqueIds(epics, isPackage ? /^(?:PKG-EPIC-\d{3}|epic-009-bom-domain-model)$/ : /^BOM-EPIC-\d{3}$/, errors);
+  const epicIds = new Set(epics.map(epic => epic.id));
+  const statuses = new Map(stories.map(story => [story.id, story.fm.status]));
+  for (const story of stories) {
+    const domains =
+      !isPackage ? ranges
+      : /^US-/.test(story.id) ? migratedRanges
+      : packageRanges;
+    checkStoryFields(story, epicIds, domains, errors);
+    checkAcs(story, statuses, errors);
+  }
+  checkDependencies(stories, errors);
+  checkInheritedAcs(stories, errors);
+  checkEpics(epics, stories, errors);
 }
 
 function checkView(file, text, stories, counts, errors) {
@@ -406,19 +439,19 @@ export async function checkRequirements({
   if (errors.length) return { errors, counts };
   await checkTemplates(appRoot, workspaceRoot, errors);
   await checkRxdbLinks(appRoot, workspaceRoot, errors);
-  const [stories, epics] = await Promise.all([
+  const root = path.join(workspaceRoot, 'requirements');
+  const [stories, epics, packages, packageEpics, platformIds] = await Promise.all([
     documents(path.join(directory, 'stories'), errors, true),
-    documents(path.join(directory, 'epics'), errors)
+    documents(path.join(directory, 'epics'), errors),
+    documents(path.join(root, 'stories'), errors, true),
+    documents(path.join(root, 'epics'), errors),
+    mirroredPlatformIds(workspaceRoot, errors)
   ]);
-  checkUniqueIds(stories, /^BOM-US-\d{3}$/, errors);
-  checkUniqueIds(epics, /^BOM-EPIC-\d{3}$/, errors);
-  const epicIds = new Set(epics.map(epic => epic.id));
-  stories.forEach(story => checkStoryFields(story, epicIds, errors));
-  stories.forEach(story => checkAcs(story, errors));
-  checkDependencies(stories, errors);
-  checkInheritedAcs(stories, errors);
-  await checkCapabilities(stories, workspaceRoot, errors);
-  checkEpics(epics, stories, errors);
+  checkStorySet(packages, packageEpics, true, errors);
+  checkStorySet(stories, epics, false, errors);
+  const mirrored = new Set(platformIds);
+  checkCapabilities(packages, mirrored, new Set(), errors);
+  checkCapabilities(stories, mirrored, new Set(packages.map(story => story.id)), errors);
   Object.assign(counts, countStatuses(stories.filter(story => Object.hasOwn(STATUS_EMOJI, story.fm.status))));
   for (const file of views)
     checkView(file, await readFile(path.join(directory, file), 'utf8'), stories, counts, errors);

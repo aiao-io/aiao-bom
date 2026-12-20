@@ -294,6 +294,22 @@ describe('BomDemoService', () => {
     expect(service.itemCount()).toBe(0);
   });
 
+  it('同名物料、同号变更单或未发布的变更单不能触发演示条件', () => {
+    const service = TestBed.inject(BomDemoService);
+    const id = deterministicId('ecn:ECN-2026-014');
+    const ecn = { ecnNo: 'ECN-2026-014', effectiveDate: '2026-10-01', state: 'released' };
+    service.itemNos.set(new Map([['other', 'SC-100']]));
+    service.ecns.set(new Map([[id, ecn]]));
+    expect(service.reviewExampleId()).toBe('');
+    service.itemNos.set(new Map([[goldenItemId('SC-100'), 'SC-100']]));
+    service.ecns.set(new Map([['other', ecn]]));
+    expect(service.reviewExampleId()).toBe('');
+    service.ecns.set(new Map([[id, { ...ecn, state: 'draft' }]]));
+    expect(service.reviewExampleId()).toBe('');
+    service.ecns.set(new Map([[id, ecn]]));
+    expect(service.reviewExampleId()).toBe(id);
+  });
+
   it('改版核对从真实 ECN 日期建立同一只读快照，沿用计划单位与所有筛选条件', async () => {
     const { service, adapter, executor, rxdb } = changeReviewHarness();
     vi.mocked(explodeBom).mockImplementation(async scoped =>

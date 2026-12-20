@@ -16,7 +16,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { BOM_WORKSPACE_CONFIG } from '../../config';
-import { BomDemoService } from '../bom-demo.service';
+import { BomDemoService, RESET_WORKSPACE_WARNING } from '../bom-demo.service';
 import { BomWorkspaceState } from '../bom-workspace-state';
 import { materialLabel } from '../presentation/material-label';
 import { WorkflowJourney } from './workflow-journey';
@@ -402,11 +402,7 @@ export class AppShell implements OnInit {
   }
 
   async resetAll(): Promise<void> {
-    if (
-      this.resetting() ||
-      this.serviceResetting() ||
-      !window.confirm('将清空当前演示数据中的修改，并恢复电动滑板车（SC-100）的完整示例数据。是否继续？')
-    )
+    if (this.initializing() || this.resetting() || this.serviceResetting() || !window.confirm(RESET_WORKSPACE_WARNING))
       return;
     this.resetting.set(true);
     this.connectionError.set('');

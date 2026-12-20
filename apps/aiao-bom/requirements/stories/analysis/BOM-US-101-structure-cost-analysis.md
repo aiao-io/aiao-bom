@@ -1,11 +1,11 @@
 ---
 id: BOM-US-101
 title: 结构、数量、成本与变更分析
-status: In Review
+status: Done
 priority: High
 epic: BOM-EPIC-002
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-20
 tags: [bom, analysis]
 dependsOn: [BOM-US-001]
 capabilities:
@@ -66,9 +66,10 @@ capabilities:
 
 本地应用验收通过，当前 AC 标为 ✅；证据符号包括 浏览器用例 `AC#4 WH-01 phantom 穿透`、`AC#6 M3 螺钉 where-used`，以及 `US-525 AC#7` 至 `AC#19` 的对应数量、ECN、映射与成本断言；联产入口见 `bom-coproduct.spec.ts`。
 
-复验命令和结果见[验收台账](../../verification-report.md)与[应用化验收记录](../../plans/application-promotion-verification.md)。story 保留 In Review，等待 PR 评审及合并后再置 Done。
+复验命令和结果见[验收台账](../../verification-report.md)与[应用化验收记录](../../plans/application-promotion-verification.md)。
 
 ## References
 
+- [工作台实现与验收 PR #129](https://github.com/aiao-io/rxdb/pull/129)
 - [应用决策](../../decisions.md)
 - [应用约定](../../CONVENTIONS.md)

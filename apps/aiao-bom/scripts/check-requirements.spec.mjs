@@ -42,13 +42,28 @@ const view = `# 当前需求
 `;
 
 const template = id => `---\nid: ${id}\ntitle: [标题]\n---\n# 模板\n`;
+const legacyEpic = 'epic-009-bom-domain-model';
+const legacyStory = story('US-525')
+  .replace('BOM-EPIC-001', legacyEpic)
+  .replace('dependsOn: []\ncapabilities: [rx:US-525]\n', '');
+const packageStory = story('PKG-US-001').replace('BOM-EPIC-001', 'PKG-EPIC-001').replace('rx:US-525', 'rx:US-001');
+const packageFile = 'requirements/stories/domain/PKG-US-001-x.md';
+const packageEpic = `---
+id: PKG-EPIC-001
+status: Done
+---
+## 故事
+
+- [PKG-US-001](../stories/domain/PKG-US-001-x.md)
+`;
 
 async function fixture(t) {
   const workspaceRoot = await mkdtemp(path.join(os.tmpdir(), 'bom-requirements-'));
   t.after(() => rm(workspaceRoot, { recursive: true, force: true }));
   const appRoot = path.join(workspaceRoot, 'apps/aiao-bom');
   const files = {
-    'requirements/stories/domain/US-525-x.md': '---\nid: US-525\nstatus: Done\n---\n',
+    'requirements/stories/domain/US-525-x.md': legacyStory,
+    [`requirements/epics/${legacyEpic}.md`]: `---\nid: ${legacyEpic}\nstatus: Done\n---\n## 故事\n- [US-525](../stories/domain/US-525-x.md)\n`,
     // 门禁要求镜像索引必须存在；fixture 显式给一份不含 US-525 的索引，本地故事仍是 US-525 的来源。
     'requirements/external/rx-platform-stories.json': JSON.stringify([
       { id: 'US-001', title: '定义数据模型', path: 'requirements/stories/core/US-001-x.md', url: 'https://x' }
@@ -188,6 +203,22 @@ test('硬依赖环必须拒绝', async t => {
   assert.match((await checkRequirements(f)).errors.join('\n'), /依赖环/);
 });
 
+test('承诺项全部通过时，仅有未关闭的硬依赖才能保留 In Review', async t => {
+  const f = await fixture(t);
+  const review = story('BOM-US-001', 'In Review');
+  const reason = /In Review.*全部通过/;
+  await f.put(appStory, review);
+  assert.match((await checkRequirements(f)).errors.join('\n'), reason);
+  await f.put(appStory, review.replace('✅', '⚠️'));
+  assert.doesNotMatch((await checkRequirements(f)).errors.join('\n'), reason);
+  await f.put(appStory, review.replace('dependsOn: []', 'dependsOn: [BOM-US-002]'));
+  const dep = 'apps/aiao-bom/requirements/stories/platform/BOM-US-002-next.md';
+  await f.put(dep, story('BOM-US-002', 'In Progress', '', '⬜'));
+  assert.doesNotMatch((await checkRequirements(f)).errors.join('\n'), reason);
+  await f.put(dep, story('BOM-US-002'));
+  assert.match((await checkRequirements(f)).errors.join('\n'), reason);
+});
+
 test('capabilities 校验平台命名空间与真实故事', async t => {
   const f = await fixture(t);
   for (const value of ['[US-525]', '[rx:US-9999]', '[rxdb:US-525]']) {
@@ -321,9 +352,46 @@ test('模板的 frontmatter id 必须保持占位符，不能在模板里写成�
   }
 });
 
+test('随迁包故事同样检查状态、连续编号、验收完成和领域号段', async t => {
+  const f = await fixture(t);
+  for (const [source, reason] of [
+    [legacyStory.replace('status: Done', 'status: Closed'), /非法 status/],
+    [legacyStory.replace('| 1 |', '| 2 |'), /AC 必须/],
+    [legacyStory.replace('✅', '⬜'), /Done 的 AC#1/],
+    [legacyStory.replace('US-525', 'US-526'), /非法 ID|编号段/]
+  ]) {
+    await f.put('requirements/stories/domain/US-525-x.md', source);
+    assert.match((await checkRequirements(f)).errors.join('\n'), reason);
+  }
+});
+
+test('包依赖只认包故事，平台能力只认镜像，应用状态独立', async t => {
+  const f = await fixture(t);
+  await f.put('requirements/epics/PKG-EPIC-001.md', packageEpic);
+  await f.put(packageFile, packageStory.replace('dependsOn: []', 'dependsOn: [US-525]'));
+  const valid = await checkRequirements(f);
+  assert.deepEqual(valid.errors, []);
+  assert.equal(valid.counts.total, 1);
+  for (const [source, reason] of [
+    [packageStory.replace('dependsOn: []', 'dependsOn: [PKG-US-001]'), /硬依赖环/],
+    [packageStory.replace('dependsOn: []', 'dependsOn: [BOM-US-001]'), /依赖 BOM-US-001 不存在/],
+    [packageStory.replace('dependsOn: []', ''), /dependsOn/],
+    [packageStory.replace('rx:US-001', 'rx:US-525'), /capabilities 无效/],
+    [packageStory.replace('PKG-US-001', 'PKG-US-101'), /编号段/],
+    [packageStory.replace('status: Done', 'status: Backlog'), /Done epic 包含未关闭故事/]
+  ]) {
+    await f.put(packageFile, source);
+    assert.match((await checkRequirements(f)).errors.join('\n'), reason);
+  }
+  await f.put(packageFile, packageStory.replace('dependsOn: []', 'dependsOn: [US-525]'));
+  await f.put('requirements/stories/domain/US-525-x.md', legacyStory.replace('status: Done', 'status: In Review'));
+  assert.match((await checkRequirements(f)).errors.join('\n'), /依赖 US-525 未关闭/);
+});
+
 test('capabilities 认仓库根的包故事 PKG-US-XXX，但模板本身不算故事', async t => {
   const f = await fixture(t);
-  await f.put('requirements/stories/domain/PKG-US-001-x.md', '---\nid: PKG-US-001\nstatus: Backlog\n---\n');
+  await f.put('requirements/epics/PKG-EPIC-001.md', packageEpic.replace('status: Done', 'status: Backlog'));
+  await f.put(packageFile, packageStory.replace('status: Done', 'status: Backlog'));
   await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', '[rx:US-525, PKG-US-001]'));
   assert.deepEqual((await checkRequirements(f)).errors, []);
   await f.put(appStory, story('BOM-US-001').replace('[rx:US-525]', '[PKG-US-XXX]'));

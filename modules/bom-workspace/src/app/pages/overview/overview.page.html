@@ -1,19 +1,23 @@
 <div class="page">
-  <section class="task-hero" aria-labelledby="review-task-title">
+  <section class="task-hero" [class.no-preview]="!showCase()" aria-labelledby="review-task-title">
     <div class="task-copy">
-      <p class="page-eyebrow">生产准备 · SC-100 电动滑板车</p>
+      <p class="page-eyebrow">生产准备 · {{ showCase() ? 'SC-100 电动滑板车' : '当前工作区' }}</p>
       <h1 id="review-task-title">生产前，先核对这次改版</h1>
-      <p class="task-description">
-        准备生产
-        <strong>10 台 SC-100</strong>
-        ，整机、控制板与电池组收到改版通知。 比较 ECN-2026-014 生效前后的用料与成本，确认这批生产要调整什么。
-      </p>
-      <ul class="task-conditions" aria-label="演示任务条件">
-        <li>计划 10 台</li>
-        <li>红色配置</li>
-        <li>序列 137</li>
-        <li>2026-10-01 生效</li>
-      </ul>
+      @if (showCase()) {
+        <p class="task-description">
+          准备生产
+          <strong>10 台 SC-100</strong>
+          ，整机、控制板与电池组收到改版通知。 比较 ECN-2026-014 生效前后的用料与成本，确认这批生产要调整什么。
+        </p>
+        <ul class="task-conditions" aria-label="演示任务条件">
+          <li>计划 10 台</li>
+          <li>红色配置</li>
+          <li>序列 137</li>
+          <li>2026-10-01 生效</li>
+        </ul>
+      } @else {
+        <p class="task-description">选择当前工作区中的装配与已发布的变更单，按同一批量核对生效前后的用量与成本。</p>
+      }
       <div class="task-actions">
         <button
           class="btn btn-primary"
@@ -46,7 +50,7 @@
         <p class="error-box" role="alert">案例准备失败：{{ resetError() }}。可以保留当前条件重试。</p>
       }
     </div>
-    <figure class="product-preview">
+    <figure class="product-preview" [hidden]="!showCase()">
       <div class="product-label">
         <strong>SC-100</strong>
         <span>电动滑板车 · 改版案例</span>
@@ -136,7 +140,7 @@
         <span class="availability" [class.is-ready]="ready() && itemCount() > 0">
           {{ ready() && itemCount() > 0 ? '本地数据可用' : '等待数据就绪' }}
         </span>
-        <h2>案例数据</h2>
+        <h2>工作区数据</h2>
         <p class="panel-desc" data-testid="overview-data-status" role="status">
           @if (busy()) {
             正在准备演示数据，请稍候…
@@ -152,7 +156,7 @@
       <button
         class="btn"
         [class.btn-danger]="itemCount() > 0"
-        [disabled]="busy() || resetting()"
+        [disabled]="!connected() || busy() || resetting()"
         (click)="resetAndSeed()"
         data-testid="prepare-data"
       >
@@ -163,7 +167,11 @@
         }}
       </button>
     </div>
-    <p class="hint result-title">重新准备会清空当前演示数据，执行前需要确认。</p>
+    <p class="hint result-title">
+      重新准备将清空当前领域库，包括已导入的数据。请先前往
+      <a routerLink="/transfer">备份与迁移</a>
+      保存副本。
+    </p>
     <details class="details-panel">
       <summary>查看当前数据统计</summary>
       <div class="summary-grid">
@@ -206,7 +214,7 @@
         <h2 id="scenario-title">按业务能力探索</h2>
         <p class="panel-desc">需要查看具体依据时，可直接进入以下六个业务页面。</p>
       </div>
-      @if (ready()) {
+      @if (ready() && showCase()) {
         <div class="explore-actions explore-intro" aria-label="其他业务任务">
           <button class="btn" (click)="startWorkflow('plan')" data-testid="start-planning">
             生产 10 台，需要哪些物料？

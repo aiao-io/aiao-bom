@@ -1,11 +1,11 @@
 ---
 id: BOM-US-102
 title: 连续工作条件、结果快照与窄屏操作
-status: In Review
+status: Done
 priority: High
 epic: BOM-EPIC-002
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-20
 tags: [bom, analysis]
 dependsOn: [BOM-US-001]
 capabilities: [rx:US-525]
@@ -49,9 +49,10 @@ capabilities: [rx:US-525]
 
 本地应用验收通过，当前 AC 标为 ✅；证据符号包括 `计划量从 10 改为 20 时旧结果待更新，重新展开后下载保留同一批量`、`搜索电池后快捷反查，回到结构及刷新均保留日期和计划量`、`375 像素导航进入当前链接，Tab 循环，Escape 返回打开按钮`。
 
-复验命令和结果见[验收台账](../../verification-report.md)与[应用化验收记录](../../plans/application-promotion-verification.md)。story 保留 In Review，等待 PR 评审及合并后再置 Done。
+复验命令和结果见[验收台账](../../verification-report.md)与[应用化验收记录](../../plans/application-promotion-verification.md)。
 
 ## References
 
+- [工作台实现与验收 PR #129](https://github.com/aiao-io/rxdb/pull/129)
 - [应用决策](../../decisions.md)
 - [应用约定](../../CONVENTIONS.md)

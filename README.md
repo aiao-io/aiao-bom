@@ -95,7 +95,9 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   `requirements/app-template/`; the repository-root `requirements/` (the four packages, legacy `US-507`..`US-525`
   plus new `PKG-US-XXX` / `PKG-EPIC-XXX`) got its own README, conventions and templates, and the single review
   template for the whole repository. `aiao-bom:requirements-check` requires these files, keeps the template ids as
-  placeholders, accepts `PKG-US-XXX` in `capabilities`, and checks every occurrence of
+  placeholders and checks both sets of stories for valid ids, status, numbered acceptance criteria, dependencies,
+  epic membership and capability references. Only workbench stories contribute to the four workbench status views.
+  The gate also checks every occurrence of
   `github.com/aiao-io/rxdb` or `raw.githubusercontent.com/aiao-io/rxdb` in both requirement trees (templates,
   frontmatter and code blocks included), whatever the notation and whether or not GitHub renders it as a link. Each
   line is decoded first (HTML entities, `\` → `/`, unreserved `%XX`), then every occurrence is found by position
@@ -193,11 +195,6 @@ Still open:
   (`bom:interaction` mark → table `after_render`) is p95 22–26ms, the rest is automation and paint wait. The 7763
   runners have only about 10ms of headroom, so an unusually slow host can still exceed the budget; that would be a
   real failure to investigate, not something to re-run away.
-- The root-level `requirements/` (four packages: US-507..US-525 and new PKG-US-XXX) has no derived views (`status-overview.md` etc.), so the
-  rxdb-wide `scripts/audit/requirements-consistency.mjs` gate is not run as a whole; its link check is applied to
-  that directory (through `aiao-bom:requirements-check` and the `scripts:test` regression test). The structure of
-  package stories themselves (AC numbering, statuses, dependencies) is not gated yet; only their templates, links
-  and the `capabilities` references from workbench stories are.
 - No branch protection or ruleset on `main` yet: `gate` and `pr-title` are not required checks, so a red PR can still
   be merged (maintainer to-do, see above).
 - Scripts copied from aiao-io/rxdb no longer follow upstream; fixes there have to be ported by hand. From the split

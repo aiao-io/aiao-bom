@@ -110,9 +110,16 @@ const review = (): BomChangeReview => ({
 });
 const makeService = () => ({
   ready: signal(true),
+  reviewExampleId: signal('ecn-014'),
   resetting: signal(false),
   dataEpoch: signal(0),
   dataRevision: signal(0),
+  itemUoms: signal(
+    new Map([
+      ['SC-100', 'pcs'],
+      ['R10K', 'pcs']
+    ])
+  ),
   itemNos: signal(
     new Map([
       ['scooter', 'SC-100'],
@@ -180,6 +187,55 @@ afterEach(() => {
 });
 
 describe('生产改版核对的决策流程', () => {
+  it('选择工作区物料带入库存单位，按实际条件计算并显示核对摘要', async () => {
+    const { fixture, workspace, service } = await mount();
+    service.reviewExampleId.set('');
+    expect(fixture.componentInstance.materialLabel('SC-100')).toBe('SC-100');
+    service.itemNos.set(new Map([['assembly', 'A-42']]));
+    service.itemUoms.set(new Map([['A-42', 'kg']]));
+    await fixture.whenStable();
+    const root = find<HTMLSelectElement>(fixture, 'review-root');
+    root.value = 'A-42';
+    root.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    expect(find<HTMLInputElement>(fixture, 'review-uom').value).toBe('kg');
+    expect(workspace.context()).toMatchObject({ rootKey: 'A-42', plannedUom: 'kg', plannedQty: '10' });
+    service.reviewChange.mockResolvedValue({ ...review(), context: workspace.context() });
+    await run(fixture);
+    expect(service.reviewChange).toHaveBeenCalledWith('ecn-014', workspace.context());
+    await confirm(fixture);
+    expect(find(fixture, 'review-conclusion').textContent).toContain('10 kg');
+    expect(find(fixture, 'review-conclusion').textContent).toContain('A-42');
+  });
+
+  it('修改条件再改回原值仍须重算，不能勾选确认后直接下载旧摘要', async () => {
+    const { fixture, workspace } = await mount();
+    await run(fixture);
+    await confirm(fixture);
+    workspace.plannedQty.set('12');
+    await fixture.whenStable();
+    workspace.plannedQty.set('10');
+    await fixture.whenStable();
+    find<HTMLInputElement>(fixture, 'review-ack').click();
+    await fixture.whenStable();
+    expect(find<HTMLButtonElement>(fixture, 'review-download').disabled).toBe(true);
+    expect(find<HTMLButtonElement>(fixture, 'review-complete').disabled).toBe(true);
+    expect(find(fixture, 'review-stale').textContent).toContain('重新核对');
+  });
+
+  it('不存在的物料或空白计划单位不能提交，原始输入保持可见', async () => {
+    const { fixture, workspace, service } = await mount();
+    workspace.rootKey.set('UNKNOWN');
+    await fixture.whenStable();
+    expect(find<HTMLSelectElement>(fixture, 'review-root').value).toBe('UNKNOWN');
+    await run(fixture);
+    workspace.update({ rootKey: 'SC-100', plannedUom: '  ' });
+    await fixture.whenStable();
+    await run(fixture);
+    expect(service.reviewChange).not.toHaveBeenCalled();
+    expect(find<HTMLButtonElement>(fixture, 'review-run').disabled).toBe(true);
+  });
+
   it('窄屏选择用料变化后聚焦计算依据，返回时恢复所选行与生产条件', async () => {
     vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
     const { fixture, workspace } = await mount();
@@ -422,7 +478,7 @@ describe('生产改版核对的决策流程', () => {
     });
   });
 
-  it('主动取消人工确认后撤回完成状态，重新确认后才能再次生成结论', async () => {
+  it('主动取消人工确认后撤回完成状态，重新核对并确认后才能再次生成结论', async () => {
     const { fixture } = await mount();
     await run(fixture);
     await confirm(fixture);
@@ -430,6 +486,8 @@ describe('生产改版核对的决策流程', () => {
     await fixture.whenStable();
     expect((fixture.nativeElement as HTMLElement).querySelector('[data-testid=review-conclusion]')).toBeNull();
     expect(find<HTMLButtonElement>(fixture, 'review-complete').disabled).toBe(true);
+    expect(find<HTMLInputElement>(fixture, 'review-ack').disabled).toBe(true);
+    await run(fixture);
     await confirm(fixture);
     expect(find<HTMLButtonElement>(fixture, 'review-download').disabled).toBe(false);
   });
