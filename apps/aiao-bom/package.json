@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@types/three": "0.187.0",
-    "wrangler": "4.173.1",
+    "wrangler": "4.176.0",
     "yaml": "2.9.1"
   }
 }
