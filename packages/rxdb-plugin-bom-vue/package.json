@@ -42,13 +42,13 @@
     }
   },
   "peerDependencies": {
-    "@aiao/rx": "^0.0.30",
+    "@aiao/rx": "^0.0.31",
     "@aiao/rxdb-plugin-bom": "workspace:^",
     "rxjs": "^7.8.2",
     "vue": "^3.5.43"
   },
   "devDependencies": {
-    "@aiao/rx": "0.0.30",
+    "@aiao/rx": "0.0.31",
     "@aiao/rxdb-plugin-bom": "workspace:*",
     "rxjs": "^7.8.2",
     "vue": "^3.5.44"

@@ -163,10 +163,10 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@aiao/rx@0.0.30>vitest': ~4.1.12
-  '@aiao/rx-adapter-sqlite-core@0.0.30>vitest': ~4.1.12
-  '@aiao/rx-devtools@0.0.30>vitest': ~4.1.12
-  '@aiao/rx-plugin-working-tree@0.0.30>vitest': ~4.1.12
+  '@aiao/rx@0.0.31>vitest': ~4.1.12
+  '@aiao/rx-adapter-sqlite-core@0.0.31>vitest': ~4.1.12
+  '@aiao/rx-devtools@0.0.31>vitest': ~4.1.12
+  '@aiao/rx-plugin-working-tree@0.0.31>vitest': ~4.1.12
   '@babel/core@7': ^7.29.7
   '@visactor/vtable>lodash': ^4.18.1
   brace-expansion@5: ^5.0.12
@@ -198,29 +198,29 @@ importers:
   .:
     dependencies:
       '@aiao/rx':
-        specifier: 0.0.30
-        version: 0.0.30(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(vitest@4.1.12)
       '@aiao/rx-adapter-pglite':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))
       '@aiao/rx-adapter-sqlite-core':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12)))(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12)))(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
       '@aiao/rx-adapter-wa-sqlite':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12)))(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12)))(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
       '@aiao/rx-devtools':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
       '@aiao/rx-plugin-history':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))
       '@aiao/rx-plugin-working-tree':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
       '@aiao/utils':
-        specifier: 0.0.30
-        version: 0.0.30
+        specifier: 0.0.31
+        version: 0.0.31
       '@angular/common':
         specifier: 22.3.3
         version: 22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -481,17 +481,17 @@ importers:
   apps/aiao-bom:
     dependencies:
       '@aiao/rx':
-        specifier: 0.0.30
-        version: 0.0.30(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(vitest@4.1.12)
       '@aiao/rx-adapter-wa-sqlite':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12)))(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12)))(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
       '@aiao/rx-plugin-history':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))
       '@aiao/rx-plugin-working-tree':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../../packages/rxdb-plugin-bom
@@ -520,24 +520,24 @@ importers:
   packages/rxdb-plugin-bom:
     dependencies:
       '@aiao/utils':
-        specifier: ^0.0.30
-        version: 0.0.30
+        specifier: ^0.0.31
+        version: 0.0.31
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
     devDependencies:
       '@aiao/rx':
-        specifier: 0.0.30
-        version: 0.0.30(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(vitest@4.1.12)
       '@aiao/rx-adapter-pglite':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))
       '@aiao/rx-adapter-wa-sqlite':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12)))(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12)))(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
       '@aiao/rx-plugin-history':
-        specifier: 0.0.30
-        version: 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))
+        specifier: 0.0.31
+        version: 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))
       pg:
         specifier: 8.23.1
         version: 8.23.1
@@ -551,8 +551,8 @@ importers:
   packages/rxdb-plugin-bom-angular:
     devDependencies:
       '@aiao/rx':
-        specifier: 0.0.30
-        version: 0.0.30(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(vitest@4.1.12)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../rxdb-plugin-bom
@@ -581,8 +581,8 @@ importers:
   packages/rxdb-plugin-bom-react:
     devDependencies:
       '@aiao/rx':
-        specifier: 0.0.30
-        version: 0.0.30(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(vitest@4.1.12)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../rxdb-plugin-bom
@@ -596,8 +596,8 @@ importers:
   packages/rxdb-plugin-bom-vue:
     devDependencies:
       '@aiao/rx':
-        specifier: 0.0.30
-        version: 0.0.30(vitest@4.1.12)
+        specifier: 0.0.31
+        version: 0.0.31(vitest@4.1.12)
       '@aiao/rxdb-plugin-bom':
         specifier: workspace:*
         version: link:../rxdb-plugin-bom
@@ -610,28 +610,28 @@ importers:
 
 packages:
 
-  '@aiao/rx-adapter-encrypted@0.0.30':
-    resolution: {integrity: sha512-SQW/HN25sYkzOhQ5UTqJzkSFQELSx+k0PmpLWHVjtiWtHxzw5uKacs5g8fwEK+nUISNgZ9AfDdOsAniFQMzDNw==}
+  '@aiao/rx-adapter-encrypted@0.0.31':
+    resolution: {integrity: sha512-WQgVXyeqn2/yyNGKkvGD2aW2Vne9AlTYRnDsV2gDMPkVM7Y8ZUQt599r4K7MDGd0DFTiV+mXIxvhZ+L/rA+C+Q==}
     peerDependencies:
-      '@aiao/rx': ^0.0.30
+      '@aiao/rx': ^0.0.31
       rxjs: ^7.8.0
 
-  '@aiao/rx-adapter-pglite@0.0.30':
-    resolution: {integrity: sha512-XPQcMq8IJfpeZhN17Mf5QtQoXV0eqt42iSf7p37bg7h1Zf/BE66WVIuthtIk+jBDM9rf0gSXnEDDLCrvUTwElQ==}
+  '@aiao/rx-adapter-pglite@0.0.31':
+    resolution: {integrity: sha512-Wg2/fNk5f9RrvWxmVIrqJqM6i8HVE6VOC7mxwd4S6+Dfiu90bXqHnZmzFTax/3FN7sZvBV117P4D/aLk5LZwuw==}
     peerDependencies:
-      '@aiao/rx': ^0.0.30
-      '@aiao/rx-plugin-tree': ^0.0.30
+      '@aiao/rx': ^0.0.31
+      '@aiao/rx-plugin-tree': ^0.0.31
     peerDependenciesMeta:
       '@aiao/rx-plugin-tree':
         optional: true
 
-  '@aiao/rx-adapter-sqlite-core@0.0.30':
-    resolution: {integrity: sha512-18uZncrB+xtoNnQBXGBX4FTRCEFKfxO6vQW2EbSqMzN2uIpPCsDcf+TW+/T8sxbQsc9hMZz6G07OaRLxOCbLdw==}
+  '@aiao/rx-adapter-sqlite-core@0.0.31':
+    resolution: {integrity: sha512-plQxtbCJRnG7VrUdCg9x0ndKH9AfgWzzzTpBE4TybguTD3g3TYaQ99z8p4+5JXWjI6YCTrGgWiToaJTRHM33aA==}
     peerDependencies:
-      '@aiao/rx': ^0.0.30
-      '@aiao/rx-plugin-history': ^0.0.30
-      '@aiao/rx-plugin-tree': ^0.0.30
-      '@aiao/rx-test': ^0.0.30
+      '@aiao/rx': ^0.0.31
+      '@aiao/rx-plugin-history': ^0.0.31
+      '@aiao/rx-plugin-tree': ^0.0.31
+      '@aiao/rx-test': ^0.0.31
       vitest: ~4.1.12
     peerDependenciesMeta:
       '@aiao/rx-plugin-history':
@@ -643,44 +643,44 @@ packages:
       vitest:
         optional: true
 
-  '@aiao/rx-adapter-wa-sqlite@0.0.30':
-    resolution: {integrity: sha512-yBZaVAXx+CBEKEz7hXgTtL6moaN1ux6+Vypm9gzPOucGpXaVNDZQJPp8OIYjYDCsQwzh2bMMEnfRSU24YCghZg==}
+  '@aiao/rx-adapter-wa-sqlite@0.0.31':
+    resolution: {integrity: sha512-3RBSYg+DeoJyXXUxViXqwiCk7C4JT0D47DPWIKe9S7PKtvTJN20u3s5GMyInOLb8Yciuyz+G75vcKBsd/qbzLw==}
     peerDependencies:
-      '@aiao/rx': ^0.0.30
+      '@aiao/rx': ^0.0.31
 
-  '@aiao/rx-devtools@0.0.30':
-    resolution: {integrity: sha512-A4zQhRe2fLt+Ern6cDwdpFIhBYzcRJVMIjE0q+fcsfXWjQ5k56RqZJyhn4ZJ0u3EOV8KUErcwOqAKpQImQJgZA==}
+  '@aiao/rx-devtools@0.0.31':
+    resolution: {integrity: sha512-dmeLI0aCDAnBoaU881RgnCSBZwkwUW+mZ43HeNcv6p6LM+COAB+86H+Vw3pXKhZN/3l4//h0zSg4nnP/FAF5Jg==}
     peerDependencies:
-      '@aiao/rx': ^0.0.30
+      '@aiao/rx': ^0.0.31
       vitest: ~4.1.12
     peerDependenciesMeta:
       vitest:
         optional: true
 
-  '@aiao/rx-plugin-history@0.0.30':
-    resolution: {integrity: sha512-qlnE9gmmvx0nNSqeF1XnsrarG8fGADZJhEA8yFgRkZLCqvHqCv1g1Nnfm9SKvvovRaZBv2d9K7Dqsh7zRbpraQ==}
+  '@aiao/rx-plugin-history@0.0.31':
+    resolution: {integrity: sha512-6JSj9JP0swxHrScvaqirZP9DCOGU5YyCIBFWGD4vi8ZkiDcsJWFURhUQgXL7lYb+zSbHEgXmMp5igDzsArFPUg==}
     peerDependencies:
-      '@aiao/rx': ^0.0.30
+      '@aiao/rx': ^0.0.31
 
-  '@aiao/rx-plugin-working-tree@0.0.30':
-    resolution: {integrity: sha512-jfrjAx9SiSaPN+butow8XMggIJdAWo7pySv7aSCtkD58qyYryhofrFIdd3VlIy078JWafTlhhwcawiHONWRkzA==}
+  '@aiao/rx-plugin-working-tree@0.0.31':
+    resolution: {integrity: sha512-TBVnSylSHwCP1f/l8ea24Z/is0fwlkNABgziWC3RWhYNTLtzzOO3U3K+DmRUHJE06udIa4Pdgr6yUIkdIzsX7w==}
     peerDependencies:
-      '@aiao/rx': ^0.0.30
+      '@aiao/rx': ^0.0.31
       vitest: ~4.1.12
     peerDependenciesMeta:
       vitest:
         optional: true
 
-  '@aiao/rx@0.0.30':
-    resolution: {integrity: sha512-/Vx8ik6sR3foHkHelxOSU1QsjOSJAxw+eSGH8YoSzElCZxkqmiMeRyCWDPrGyt3srgFInB3VqD3fz5TAWPylFw==}
+  '@aiao/rx@0.0.31':
+    resolution: {integrity: sha512-HqOMRXGoljZGGlM5iG5/mvBVW/7SPFyrV5sPOa+yaiAHTdh4AHwzuHFNek2Tfh+Be1z2ZbByiKF914CjIxP2lg==}
     peerDependencies:
       vitest: ~4.1.12
     peerDependenciesMeta:
       vitest:
         optional: true
 
-  '@aiao/utils@0.0.30':
-    resolution: {integrity: sha512-zHYBWchhrGxQIyflV2jac3eqC4MxTv3b+g9DBTQh3TFg8MO0KEUn/KMoe2IT3U+0VFYy0DYdzBk64vo6cWsnAA==}
+  '@aiao/utils@0.0.31':
+    resolution: {integrity: sha512-NIsuukzEK3nPaTULs5HkRnsszxhcLv5U+aJDAr5HoIdXdkpz214tZRbb4b8EWMC0A8W5Drfbplg723gybBUJww==}
 
   '@ampproject/remapping@2.3.0':
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
@@ -7118,36 +7118,36 @@ packages:
 
 snapshots:
 
-  '@aiao/rx-adapter-encrypted@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(rxjs@7.8.2)':
+  '@aiao/rx-adapter-encrypted@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(rxjs@7.8.2)':
     dependencies:
-      '@aiao/rx': 0.0.30(vitest@4.1.12)
+      '@aiao/rx': 0.0.31(vitest@4.1.12)
       rxjs: 7.8.2
 
-  '@aiao/rx-adapter-pglite@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))':
+  '@aiao/rx-adapter-pglite@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))':
     dependencies:
-      '@aiao/rx': 0.0.30(vitest@4.1.12)
-      '@aiao/rx-adapter-encrypted': 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(rxjs@7.8.2)
-      '@aiao/utils': 0.0.30
+      '@aiao/rx': 0.0.31(vitest@4.1.12)
+      '@aiao/rx-adapter-encrypted': 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(rxjs@7.8.2)
+      '@aiao/utils': 0.0.31
       '@electric-sql/pglite': 0.5.12
       rxjs: 7.8.2
       type-fest: 5.10.0
 
-  '@aiao/rx-adapter-sqlite-core@0.0.30(@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12)))(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)':
+  '@aiao/rx-adapter-sqlite-core@0.0.31(@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12)))(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)':
     dependencies:
-      '@aiao/rx': 0.0.30(vitest@4.1.12)
-      '@aiao/rx-adapter-encrypted': 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(rxjs@7.8.2)
-      '@aiao/utils': 0.0.30
+      '@aiao/rx': 0.0.31(vitest@4.1.12)
+      '@aiao/rx-adapter-encrypted': 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(rxjs@7.8.2)
+      '@aiao/utils': 0.0.31
       comlink: 4.4.2
       rxjs: 7.8.2
     optionalDependencies:
-      '@aiao/rx-plugin-history': 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))
+      '@aiao/rx-plugin-history': 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))
       vitest: 4.1.12(@types/node@26.6.12)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/rx-adapter-wa-sqlite@0.0.30(@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12)))(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)':
+  '@aiao/rx-adapter-wa-sqlite@0.0.31(@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12)))(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)':
     dependencies:
-      '@aiao/rx': 0.0.30(vitest@4.1.12)
-      '@aiao/rx-adapter-sqlite-core': 0.0.30(@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12)))(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)
-      '@aiao/utils': 0.0.30
+      '@aiao/rx': 0.0.31(vitest@4.1.12)
+      '@aiao/rx-adapter-sqlite-core': 0.0.31(@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12)))(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)
+      '@aiao/utils': 0.0.31
       wa-sqlite: https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994
     transitivePeerDependencies:
       - '@aiao/rx-plugin-history'
@@ -7155,37 +7155,37 @@ snapshots:
       - '@aiao/rx-test'
       - vitest
 
-  '@aiao/rx-devtools@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)':
+  '@aiao/rx-devtools@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)':
     dependencies:
-      '@aiao/rx': 0.0.30(vitest@4.1.12)
+      '@aiao/rx': 0.0.31(vitest@4.1.12)
     optionalDependencies:
       vitest: 4.1.12(@types/node@26.6.12)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/rx-plugin-history@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))':
+  '@aiao/rx-plugin-history@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))':
     dependencies:
-      '@aiao/rx': 0.0.30(vitest@4.1.12)
-      '@aiao/utils': 0.0.30
+      '@aiao/rx': 0.0.31(vitest@4.1.12)
+      '@aiao/utils': 0.0.31
       rxjs: 7.8.2
 
-  '@aiao/rx-plugin-working-tree@0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))(vitest@4.1.12)':
+  '@aiao/rx-plugin-working-tree@0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))(vitest@4.1.12)':
     dependencies:
-      '@aiao/rx': 0.0.30(vitest@4.1.12)
-      '@aiao/rx-plugin-history': 0.0.30(@aiao/rx@0.0.30(vitest@4.1.12))
-      '@aiao/utils': 0.0.30
+      '@aiao/rx': 0.0.31(vitest@4.1.12)
+      '@aiao/rx-plugin-history': 0.0.31(@aiao/rx@0.0.31(vitest@4.1.12))
+      '@aiao/utils': 0.0.31
       rxjs: 7.8.2
     optionalDependencies:
       vitest: 4.1.12(@types/node@26.6.12)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/rx@0.0.30(vitest@4.1.12)':
+  '@aiao/rx@0.0.31(vitest@4.1.12)':
     dependencies:
-      '@aiao/utils': 0.0.30
+      '@aiao/utils': 0.0.31
       rxjs: 7.8.2
       type-fest: 5.10.0
       uuid: 14.0.3
     optionalDependencies:
       vitest: 4.1.12(@types/node@26.6.12)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.109.0)(yaml@2.9.1))
 
-  '@aiao/utils@0.0.30':
+  '@aiao/utils@0.0.31':
     dependencies:
       fastest-levenshtein: 1.0.16
       rxjs: 7.8.2

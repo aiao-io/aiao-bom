@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildIndex } from './rx-platform-stories.mjs';
 
-const sha = '555ccb5a68171c8db7c1cc2ae2eb78eb41c8a996';
+const sha = '595bb8c7383fca991c764b31726fa9299261c511';
 const story = (id, title) => `---\nid: ${id}\ntitle: ${title}\nstatus: Done\n---\n# x\n`;
 
 test('按 ID 排序生成固定提交永久链接', () => {
