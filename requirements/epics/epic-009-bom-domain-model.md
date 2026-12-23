@@ -86,7 +86,7 @@ Reach 维护与热字段消费分别见 [spec024](../../specs/024-bom-reach/spec
 [US-518 AC#12](../stories/domain/US-518-bom-unit-lot-effectivity.md) 的 API 与直连 SQL 空批次写入守卫已实现，
 双后端新增/更新、批量回滚及旧库升级兼容回归通过。旧 `[]` 保留永不匹配的读取语义，禁止自动改成表示全部批次的 NULL。
 19 条故事及公共前置 US-030 已通过门禁，领域与公共包在 [PR #129](https://github.com/aiao-io/rxdb/pull/129) 一起合入主干。
-当前代码和待验收项见[收尾任务](../../apps/aiao-bom/requirements/plans/bom-completion-tasks.md)。
+拆分前的收尾过程见[历史检查表](../../apps/aiao-bom/requirements/plans/bom-completion-tasks.md)，当前验收状态见应用的[分层验收台账](../../apps/aiao-bom/requirements/verification-report.md)。
 
 既有功能证据见 [验收结果](../../specs/021-bom-closure/closure-map.md) 与源码测试；旧命令数字不替代最新分支门禁。
 `priority` 保持 Low，新增范围与剩余验收按 roadmap 排期；领域与公共包在同一 PR 中统一评审、验证并合并。
