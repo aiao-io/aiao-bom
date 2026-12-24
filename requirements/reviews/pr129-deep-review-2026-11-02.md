@@ -1,9 +1,9 @@
 ---
 id: PR-129-REVIEW-2026-11-02
 title: PR #129 BOM 领域闭环与三框架绑定深度评审
-status: Open
+status: Resolved
 created: 2026-11-02
-updated: 2026-11-07
+updated: 2026-12-23
 pr: https://github.com/aiao-io/rxdb/pull/129
 ---
 
@@ -93,3 +93,14 @@ pr: https://github.com/aiao-io/rxdb/pull/129
 隔离集成的原生核心 lint、strict 类型检查与构建及依赖共 6 项任务已通过。首次类型检查暴露测试索引名推宽，修正测试声明的精确类型后复验通过；原始失败与成功记录均保留。随后完整 Chromium 回归 160 文件、2852 项通过、1 项条件跳过；语句/分支/函数/行覆盖率 95.60% / 92.32% / 96.03% / 96.34%，均超过核心 90% 门槛，引导指纹模块四项均 100%。
 
 此前需求脚本经 `/tmp` 绝对路径调用时未进入主入口，退出 0 不能作为有效检查；旧两步证据已标为 superseded。原生检查暴露的 7 处派生计数漂移已按 YAML 修正，补齐四条上游进行中故事的索引后，独立原生复验通过。包组合 64 包、API 63 包/101 入口检查通过；BOM 完整回归、全工作区门禁、实际 PR 集成与部署仍未关闭。
+
+## 2026-12-23 关闭
+
+[PR #129](https://github.com/aiao-io/rxdb/pull/129) 已于 2026-12-12 合并（合并提交 `d66570586c4abf9f0ae48779505932905d41948b`），BOM 随后迁到本仓库。上文「仍待闭环」的说法都是合并前的状态，保留原样。以下在本仓库快照 `2a6c4de0ce819b9d588793ca1897e367a6c11c89` 加 `@aiao/*` 0.0.31 升级的工作树上复核：
+
+- **P1（联产成本来源绕过评估日）：已修复。** `packages/rxdb-plugin-bom/src/coproduct.ts` 的 `visibleOutputs()` 关联输出修订，要求 `childRevision` 已发布、`effectiveFrom <= asOfDate` 且属于该产出物料；发生项与逻辑行的 ECN 都走 `ecnVisibleExpr`。`findJointCostSources` 与 `readJointProduction` 共用这条查询。
+- **P2（虚拟件制费说明被后一个虚拟件覆盖）：已修复。** `packages/rxdb-plugin-bom/src/quantity/cost.ts` 只在理由仍是「无路线」时才改成「工作中心未声明制费」，已有的「按工时计」不再被覆盖。
+- 回归：`bom-coproduct.spec.ts`（含两条「P1 时点」用例）、`bom-cost.spec.ts`（含混合工作中心与混合虚拟件的顺序用例）、`bom-phantom-cost.spec.ts` 在 SQLite 与 PGlite 双后端、Chromium 中运行，3 个文件 127 例全部通过。
+- 引导指纹兼容性的修复属于平台核心包，随 PR #129 合入平台仓库，本仓库只消费发布版本，不在这里复核。
+
+本报告没有其他未关闭的发现，状态改为 `Resolved`。

@@ -123,7 +123,7 @@ Repository settings still to do (maintainer):
 
 Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
 
-- The platform packages are consumed from npm at `0.0.30`: `@aiao/rx`, `@aiao/rx-adapter-pglite`,
+- The platform packages are consumed from npm at `0.0.31`: `@aiao/rx`, `@aiao/rx-adapter-pglite`,
   `@aiao/rx-adapter-sqlite-core`, `@aiao/rx-adapter-wa-sqlite`, `@aiao/rx-devtools`, `@aiao/rx-plugin-history`,
   `@aiao/rx-plugin-working-tree`, `@aiao/utils`. The platform moved from aiao-io/rxdb to
   [aiao-io/aiao](https://github.com/aiao-io/aiao) and renamed `@aiao/rxdb*` to `@aiao/rx*` in 0.0.30 (`0.0.29` was
@@ -139,7 +139,7 @@ Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
 - Requirements: links that pointed into the old monorepo now use permanent GitHub URLs at
   aiao-io/rxdb@`3e75ddd35`. `capabilities: [rx:US-XXX]` (the platform's `rx:` prefix since 0.0.30) are checked
   against the local platform stories (`requirements/stories`, US-507..US-525) plus the frozen index
-  `requirements/external/rx-platform-stories.json` (192 stories from aiao-io/aiao at `v0.0.30`, `555ccb5a6`). The
+  `requirements/external/rx-platform-stories.json` (192 stories from aiao-io/aiao at `v0.0.31`, `595bb8c73`). The
   gate fails if the index is missing, is not valid JSON or has the wrong shape. CI regenerates the index from
   aiao-io/aiao at that commit and fails on any difference
   (`node scripts/audit/rx-platform-stories.mjs --platform <aiao-io/aiao checkout> --ref <sha>`).

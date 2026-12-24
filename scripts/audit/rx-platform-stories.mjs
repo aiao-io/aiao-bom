@@ -12,7 +12,7 @@
  *
  * @example
  * ```bash
- * node scripts/audit/rx-platform-stories.mjs --platform ../aiao --ref 555ccb5a68171c8db7c1cc2ae2eb78eb41c8a996
+ * node scripts/audit/rx-platform-stories.mjs --platform ../aiao --ref 595bb8c7383fca991c764b31726fa9299261c511
  * ```
  */
 import { execFileSync } from 'node:child_process';
