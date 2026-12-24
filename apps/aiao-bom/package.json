@@ -13,7 +13,7 @@
     "@aiao/rx-plugin-working-tree": "0.0.31",
     "@visactor/vtable": "1.26.9",
     "@visactor/vtable-editors": "1.26.9",
-    "three": "0.187.0"
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@types/three": "0.187.0",
