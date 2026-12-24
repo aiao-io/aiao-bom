@@ -44,6 +44,9 @@ updates:
       # typescript 由 overrides 统一成 6.0.3，并带 patchedDependencies 补丁（patches/typescript@6.0.3.patch）；
       # 升级必须同时重做补丁并改 override，手工进行。
       - dependency-name: typescript
+      # @electric-sql/pglite 随 @aiao/* 一起升：0.5.15 起它的文件系统改了，@aiao/rx-adapter-pglite（到 0.0.31 为止）
+      # 不支持，只能停在 0.5.12。
+      - dependency-name: '@electric-sql/pglite'
     groups:
       # @aiao/* 由 aiao-io/aiao（0.0.29 及之前是 aiao-io/rxdb）同批发版，彼此是精确版本的 peer，必须一起升。
       # Dependabot 只改 dependencies / devDependencies，不改 peerDependencies；四个发布包的
