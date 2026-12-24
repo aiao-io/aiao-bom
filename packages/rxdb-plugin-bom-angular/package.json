@@ -30,13 +30,13 @@
   "devDependencies": {
     "@aiao/rx": "0.0.31",
     "@aiao/rxdb-plugin-bom": "workspace:*",
-    "@angular/common": "22.3.3",
-    "@angular/compiler": "22.3.3",
-    "@angular/core": "22.3.3",
-    "@angular/platform-browser": "22.3.3",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
     "rxjs": "^7.8.2",
     "vite": "8.4.4",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   },
   "publishConfig": {
     "access": "public"
