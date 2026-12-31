@@ -66,7 +66,7 @@
     "@aiao/rx-adapter-wa-sqlite": "0.0.33",
     "@aiao/rx-plugin-history": "0.0.33",
     "pg": "8.23.1",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
