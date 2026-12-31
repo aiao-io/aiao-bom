@@ -19,6 +19,26 @@ test('@aiao/* peer 必须是 ^<devDependencies 里的精确版本>，Dependabot 
   ]);
 });
 
+test('发版前用候选版 x.y.z-rc.N 验证时，peer 同样要和 devDependencies 一致；别的写法仍不算精确版本', () => {
+  const manifest = (pinned, range) => ({
+    name: 'x',
+    peerDependencies: { '@aiao/rx': range },
+    devDependencies: { '@aiao/rx': pinned }
+  });
+  assert.deepEqual(aiaoPeerDrift(manifest('0.1.0-rc.1', '^0.1.0-rc.1')), []);
+  assert.deepEqual(aiaoPeerDrift(manifest('0.1.0-rc.12', '^0.1.0')), [
+    'x: peerDependencies["@aiao/rx"] 是 ^0.1.0，应为 ^0.1.0-rc.12（与 devDependencies 一致）'
+  ]);
+  const inexact = ['0.1.0-rc', '0.1.0-rc.1.2', '0.1.0-beta.1', '^0.1.0-rc.1', 'next', 'file:../rx.tgz'];
+  for (const pinned of inexact) {
+    assert.deepEqual(
+      aiaoPeerDrift(manifest(pinned, `^${pinned}`)),
+      ['x: peerDependencies["@aiao/rx"] 没有对应的 devDependencies 精确版本，构建与测试用的版本无从核对'],
+      pinned
+    );
+  }
+});
+
 test('发布清单里残留的 workspace: 协议依赖边都被列出', () => {
   assert.deepEqual(
     workspaceProtocolEdges({
