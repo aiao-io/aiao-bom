@@ -1017,6 +1017,7 @@
           "refreshView: (input: BomViewInput) => void",
           "remove: (entity: InstanceType<T>) => Promise<InstanceType<T>>",
           "reorder: (id: EntityStaticType<T, \"idType\">, target: ReorderTarget<EntityStaticType<T, \"idType\">>) => Promise<InstanceType<T>>",
+          "rereadAllQueries: () => void",
           "update: (entity: InstanceType<T>, patch: Partial<InstanceType<T>>) => Promise<InstanceType<T>>",
           "updateEntity: (entity: InstanceType<T>, update: InstanceType<T>) => void",
           "watchView: (input: BomViewInput) => Observable<BomViewSnapshot>",

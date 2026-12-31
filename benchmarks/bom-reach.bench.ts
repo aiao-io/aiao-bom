@@ -646,9 +646,13 @@ const migrationCost = async () => {
     const migration = legacySystem.createMigrations(db.entityManager).find(entry => entry.name === '0001-bom-reach');
     assert(migration !== undefined, '旧图fixture必须测真实Reach迁移');
     collectGarbage();
-    const migrationStarted = performance.now();
-    await adapter.transaction(executor => migration.up(executor), false);
-    const migrationUpMs = performance.now() - migrationStarted;
+    let migrationUpMs = 0;
+    // 带改表方法的迁移执行器只有 upgradeEntityTables 给得出来；它在迁移前后还要读目录，所以只给 up() 计时。
+    await adapter.upgradeEntityTables([], async executor => {
+      const migrationStarted = performance.now();
+      await migration.up(executor);
+      migrationUpMs = performance.now() - migrationStarted;
+    });
     const totalReachRows = await reachRows(adapter);
     assert(totalReachRows > input.edges.length, '回填没有产生传递可达对');
     return {
@@ -663,7 +667,7 @@ const migrationCost = async () => {
       migrationUpMs,
       samples: 1,
       boundary:
-        '真实system migration.up事务，含闭包回填/完整性验证/维护DDL，不含完整连接引导与水位认领；单次100物料不可外推大库'
+        '真实事务里的system migration.up，含闭包回填/完整性验证/维护DDL，不含事务开合、完整连接引导与水位认领；单次100物料不可外推大库'
     };
   } finally {
     await db.destroy();

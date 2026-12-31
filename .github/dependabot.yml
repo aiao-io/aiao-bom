@@ -44,7 +44,7 @@ updates:
       # typescript 由 overrides 统一成 6.0.3，并带 patchedDependencies 补丁（patches/typescript@6.0.3.patch）；
       # 升级必须同时重做补丁并改 override，手工进行。
       - dependency-name: typescript
-      # @electric-sql/pglite 随 @aiao/* 一起升：0.5.15 起它的文件系统改了，@aiao/rx-adapter-pglite（到 0.0.31 为止）
+      # @electric-sql/pglite 随 @aiao/* 一起升：0.5.15 起它的文件系统改了，@aiao/rx-adapter-pglite（到 0.0.33 为止）
       # 不支持，只能停在 0.5.12。
       - dependency-name: '@electric-sql/pglite'
     groups:

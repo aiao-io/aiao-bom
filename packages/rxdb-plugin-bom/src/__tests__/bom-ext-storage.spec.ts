@@ -7,8 +7,8 @@ import {
   getEntityMetadata,
   getEntityStorageMetadata,
   type EntityStorageOverride,
-  type MigrationType,
-  type TransactionExecutor
+  type MigrationExecutor,
+  type MigrationType
 } from '@aiao/rx';
 import { describe, expect, it } from 'vitest';
 import { BOM_ENTITIES, BomItem } from '../entities.js';
@@ -53,7 +53,7 @@ const measureMigration = (migration: MigrationType, backend: string): MigrationT
     let auditFinished: number | undefined;
     let indexesStarted: number | undefined;
     const samples: { sql: string; ms: number }[] = [];
-    const measured: TransactionExecutor = new Proxy(executor, {
+    const measured: MigrationExecutor = new Proxy(executor, {
       get(target, key) {
         if (key !== 'query') {
           const value: unknown = Reflect.get(target, key, target);

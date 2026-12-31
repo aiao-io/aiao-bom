@@ -134,9 +134,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # requirements/external/rx-platform-stories.json 冻结在 aiao-io/aiao 的这个提交（v0.0.31）；
+      # requirements/external/rx-platform-stories.json 冻结在 aiao-io/aiao 的这个提交（v0.0.33）；
       # 改 SHA 必须同时重新生成索引。
-      PLATFORM_SHA: 595bb8c7383fca991c764b31726fa9299261c511
+      PLATFORM_SHA: fcdf6ee033cdcac0062c91829dc30669dbb0e14c
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
