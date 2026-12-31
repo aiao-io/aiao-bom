@@ -3,10 +3,11 @@
  *
  * @remarks
  * 1. `peers`：四包对 aiao-io/rxdb 发布的 `@aiao/*` 声明 `peerDependencies: "^<版本>"`，构建与测试用的是
- *    `devDependencies` 里的精确版本。0.0.x 下 `^0.0.29` 只匹配 0.0.29 本身，而 Dependabot 升级 `@aiao/*` 时只改
- *    `devDependencies`，不改 `peerDependencies`；不同步的话发布出去的包会拒绝实际测过的 `@aiao/*` 版本。
+ *    `devDependencies` 里的精确版本。0.0.x 下 `^0.0.29` 只匹配 0.0.29 本身，`^0.1.0` 只匹配 0.1.x，而 Dependabot
+ *    升级 `@aiao/*` 时只改 `devDependencies`，不改 `peerDependencies`；不同步的话，发布出去的包会拒绝实际测过的
+ *    `@aiao/*` 版本，或放行没测过的旧版本。
  *    这道检查要求 peer 恰好是 `^<devDependencies 版本>`，让 Dependabot 的 aiao 组 PR 先红，手工同步 peer 后再绿。
- *    范围沿用 rxdb 的约定（`workspace:^` 发布成 `^<版本>`），不放宽成跨多个 0.0.x 的区间：0.0.x 之间有破坏性改动。
+ *    范围沿用 rxdb 的约定（`workspace:^` 发布成 `^<版本>`），不放宽成跨多个版本线的区间：1.0 之前换次版本也会有破坏性改动。
  *    平台发版前的候选版 `x.y.z-rc.N` 也算精确版本：本仓库先升到候选版、跑完自己的 CI，平台才发正式版。
  * 2. `packed <tarball…>`：发布 tarball 里的 package.json 不得残留 `workspace:` 协议（dependencies、
  *    peerDependencies、optionalDependencies），否则 npm 上的消费者装不上；tarball 里也不得带测试产物

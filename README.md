@@ -157,9 +157,9 @@ Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
 
   `pnpm nx release <patch|minor|x.y.z>` forces a version when the commits would not bump one. The `@aiao/*`
   peers of the packages are `^<version>` of the `devDependencies` they are built and tested with (rxdb's
-  `workspace:^` convention; under 0.0.x that matches exactly one version). Dependabot does not touch
-  `peerDependencies`, so an `@aiao/*` bump must update them in the same PR — `scripts:release-peers` fails CI
-  until it does. CI runs `nx release patch --dry-run --skip-publish` (version and changelog),
+  `workspace:^` convention; under 0.0.x that matches exactly one version, `^0.1.0` matches every 0.1.x). Dependabot
+  does not touch `peerDependencies`, so an `@aiao/*` bump must update them in the same PR — `scripts:release-peers`
+  fails CI until it does. CI runs `nx release patch --dry-run --skip-publish` (version and changelog),
   `nx release publish --dry-run`, and checks the packed tarballs for leftover `workspace:` ranges and test files.
 
 - Publishing to npm: there is no publish workflow yet. The plan is npm trusted publishing (GitHub OIDC, no npm
