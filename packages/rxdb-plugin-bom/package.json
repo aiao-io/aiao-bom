@@ -57,19 +57,19 @@
     ]
   },
   "dependencies": {
-    "@aiao/utils": "^0.0.33",
+    "@aiao/utils": "0.1.0-rc.1",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@aiao/rx": "0.0.33",
-    "@aiao/rx-adapter-pglite": "0.0.33",
-    "@aiao/rx-adapter-wa-sqlite": "0.0.33",
-    "@aiao/rx-plugin-history": "0.0.33",
+    "@aiao/rx": "0.1.0-rc.1",
+    "@aiao/rx-adapter-pglite": "0.1.0-rc.1",
+    "@aiao/rx-adapter-wa-sqlite": "0.1.0-rc.1",
+    "@aiao/rx-plugin-history": "0.1.0-rc.1",
     "pg": "8.23.1",
     "vite": "8.4.6",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@aiao/rx": "^0.0.33"
+    "@aiao/rx": "^0.1.0-rc.1"
   }
 }

@@ -124,7 +124,7 @@ Repository settings still to do (maintainer):
 
 Dependencies and CI were brought up to date on branch `chore/deps-0.0.29-ci`:
 
-- The platform packages are consumed from npm at `0.0.33`: `@aiao/rx`, `@aiao/rx-adapter-pglite`,
+- The platform packages are consumed from npm at `0.1.0-rc.1`: `@aiao/rx`, `@aiao/rx-adapter-pglite`,
   `@aiao/rx-adapter-sqlite-core`, `@aiao/rx-adapter-wa-sqlite`, `@aiao/rx-devtools`, `@aiao/rx-plugin-history`,
   `@aiao/rx-plugin-working-tree`, `@aiao/utils`. The platform moved from aiao-io/rxdb to
   [aiao-io/aiao](https://github.com/aiao-io/aiao) and renamed `@aiao/rxdb*` to `@aiao/rx*` in 0.0.30 (`0.0.29` was

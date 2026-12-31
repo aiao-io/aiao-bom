@@ -22,13 +22,13 @@
   },
   "type": "module",
   "peerDependencies": {
-    "@aiao/rx": "^0.0.33",
+    "@aiao/rx": "^0.1.0-rc.1",
     "@aiao/rxdb-plugin-bom": "workspace:^",
     "@angular/core": "^22.3.3",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@aiao/rx": "0.0.33",
+    "@aiao/rx": "0.1.0-rc.1",
     "@aiao/rxdb-plugin-bom": "workspace:*",
     "@angular/common": "22.3.4",
     "@angular/compiler": "22.3.4",
