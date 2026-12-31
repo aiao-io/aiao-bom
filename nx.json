@@ -89,6 +89,7 @@
     },
     {
       "options": {
+        "installBrowsers": false,
         "targetName": "e2e"
       },
       "plugin": "@nx/playwright/plugin"
